@@ -24,6 +24,22 @@ link_config() {
   ln -sT -- "$source_file" "$link_path"
 }
 
+copy_wallpapers() {
+  local source_dir="$1"
+  local target_dir="$2"
+  local source_file target_file
+
+  mkdir -p -- "$target_dir"
+
+  for source_file in "$source_dir"/*; do
+    target_file="$target_dir/$(basename -- "$source_file")"
+    if [[ -e "$target_file" ]]; then
+      continue
+    fi
+    cp -- "$source_file" "$target_file"
+  done
+}
+
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 config_dir="$HOME/.config"
 
@@ -35,7 +51,13 @@ link_config fastfetch "$repo_dir/fastfetch/config.jsonc" "$config_dir/fastfetch/
 link_config btop "$repo_dir/btop/btop.conf" "$config_dir/btop/btop.conf"
 link_config fc-match "$repo_dir/fontconfig/fonts.conf" "$config_dir/fontconfig/fonts.conf"
 link_config fastfetch "$repo_dir/fastfetch/logo.ansi" "$config_dir/fastfetch/logo.ansi"
-link_config fc-match "$repo_dir/fontconfig/conf.d/20-chrome-grayscale.conf" "$config_dir/fontconfig/conf.d/20-chrome-grayscale.conf"
 link_config btop "$repo_dir/btop/themes/catppuccin-mocha.theme" "$config_dir/btop/themes/catppuccin-mocha.theme"
 link_config starship "$repo_dir/starship.toml" "$config_dir/starship.toml"
 link_config lazygit "$repo_dir/lazygit.yml" "$config_dir/lazygit/config.yml"
+link_config brave "$repo_dir/brave-flags.conf" "$config_dir/brave-flags.conf"
+link_config hyprland "$repo_dir/hypr/hyprland.lua" "$config_dir/hypr/hyprland.lua"
+link_config hyprpaper "$repo_dir/hypr/hyprpaper.conf" "$config_dir/hypr/hyprpaper.conf"
+link_config hypridle "$repo_dir/hypr/hypridle.conf" "$config_dir/hypr/hypridle.conf"
+link_config hyprlock "$repo_dir/hypr/hyprlock.conf" "$config_dir/hypr/hyprlock.conf"
+
+copy_wallpapers "$repo_dir/wallpapers" "$HOME/Pictures/wallpapers"
