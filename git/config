@@ -1,0 +1,29 @@
+# Shared CLI git diff styling in Catppuccin Mocha.
+# Personal settings (user.name, user.email, includeIf, ...) stay in ~/.gitconfig.
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	dark = true
+	line-numbers = true
+	# Changed lines get a tint of Red or Green over the background,
+	# changed words a stronger one.
+	syntax-theme = Catppuccin Mocha
+	minus-style = syntax "#33293a"
+	minus-emph-style = bold syntax "#53394d"
+	plus-style = syntax "#2c323a"
+	plus-emph-style = bold syntax "#404f4b"
+	line-numbers-minus-style = bold "#f38ba8"
+	line-numbers-plus-style = bold "#a6e3a1"
+	line-numbers-zero-style = "#7f849c"
+	line-numbers-left-style = "#7f849c"
+	line-numbers-right-style = "#7f849c"
+	file-style = bold "#cdd6f4"
+	file-decoration-style = "#7f849c" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-decoration-style = "#7f849c" box ul
+	hunk-header-line-number-style = bold "#7f849c"

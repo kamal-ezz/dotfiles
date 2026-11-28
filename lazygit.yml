@@ -1,0 +1,26 @@
+git:
+  diffRenderers:
+    - name: delta
+      # Colors from the [delta] section of git/config
+      command: delta --dark --paging=never --side-by-side --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    - type: rawGit
+os:
+  # Inside Neovim (<leader>gg) files open in that Neovim; elsewhere in plain nvim
+  editPreset: nvim-remote
+gui:
+  # Catppuccin Mocha. Panel titles take the border color, so inactive
+  # borders use Overlay 1 rather than the dimmer Surface 1.
+  theme:
+    activeBorderColor: ["#89b4fa", bold]
+    inactiveBorderColor: ["#7f849c"]
+    searchingActiveBorderColor: ["#f9e2af", bold]
+    optionsTextColor: ["#89b4fa"]
+    selectedLineBgColor: ["#313244"]
+    cherryPickedCommitFgColor: ["#89b4fa"]
+    cherryPickedCommitBgColor: ["#45475a"]
+    markedBaseCommitFgColor: ["#1e1e2e"]
+    markedBaseCommitBgColor: ["#f9e2af"]
+    unstagedChangesColor: ["#f38ba8"]
+    defaultFgColor: ["#cdd6f4"]
+    authorColors:
+      "*": "#cba6f7"

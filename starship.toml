@@ -1,0 +1,71 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "catppuccin_mocha"
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$cmd_duration\
+$line_break\
+$python\
+$character"""
+
+scan_timeout = 100
+
+# Colors are palette roles, defined in [palettes.catppuccin_mocha] at the end.
+[directory]
+style = "bold accent"
+
+[character]
+success_symbol = "[❯](accent2)"
+error_symbol = "[❯](error)"
+vimcmd_symbol = "[❮](info)"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "muted"
+
+[git_status]
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](accent2)( $ahead_behind$stashed) ]($style)"
+style = "info"
+conflicted = "\u200b"
+untracked = "\u200b"
+modified = "\u200b"
+staged = "\u200b"
+renamed = "\u200b"
+deleted = "\u200b"
+stashed = "≡"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "muted"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "warn"
+
+[python]
+format = "[$virtualenv]($style) "
+style = "muted"
+detect_extensions = []
+detect_files = []
+
+[palettes.catppuccin_mocha]
+bg = "#1e1e2e"
+bg_dim = "#11111b"
+surface = "#181825"
+overlay = "#313244"
+border = "#45475a"
+fg = "#cdd6f4"
+muted = "#7f849c"
+accent = "#89b4fa"
+accent2 = "#cba6f7"
+info = "#94e2d5"
+warn = "#f9e2af"
+alert = "#fab387"
+error = "#f38ba8"
+success = "#a6e3a1"

@@ -1,0 +1,4 @@
+lazy-lock.json
+nvim/nvim-pack-lock.json
+/dist/
+__pycache__/

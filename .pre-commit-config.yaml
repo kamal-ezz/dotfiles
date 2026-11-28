@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-setup-shell
+        name: Check setup.sh syntax and formatting
+        files: '^setup\.sh$'
+        language: unsupported
+        entry: >-
+          bash -c '
+          bash -n "$1" || exit 1;
+          if command -v shfmt >/dev/null 2>&1; then
+            shfmt -ln bash -i 2 -d "$1";
+          fi
+          ' --

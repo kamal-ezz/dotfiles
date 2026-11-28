@@ -1,0 +1,56 @@
+// Blue Hour. The logo is an Arch emblem in a Catppuccin Mocha gradient (Teal
+// through Blue to Mauve); every other color is one of the terminal's 16, which kitty sets to Catppuccin Mocha.
+// Preview: fastfetch --config fastfetch/config.jsonc
+{
+  "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.68.1/doc/json_schema.json",
+  "logo": {
+    // fastfetch/logo.ansi (setup.sh links it here). Without it fastfetch falls
+    // back to the distribution's own logo.
+    "type": "file-raw",
+    "source": "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/logo.ansi",
+    "position": "left",
+    "padding": { "top": 1, "left": 1, "right": 3 }
+  },
+  "display": {
+    "separator": "  ",
+    "key": { "width": 16 },
+    "color": {
+      "keys": "34",
+      "title": "default",
+      "output": "default",
+      "separator": "90"
+    },
+    "bar": {
+      "char": { "elapsed": "━", "total": "─" },
+      "border": null,
+      "width": 8,
+      "color": { "elapsed": "36", "total": "90" }
+    },
+    "percent": { "type": ["num", "bar", "bar-monochrome"] },
+    "size": { "ndigits": 1 },
+    "duration": { "abbreviation": true }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "key": " ", "format": "{user-name-colored}{at-symbol-colored}{host-name-colored}" },
+    { "type": "custom", "key": "╭─ SYSTEM ─────────────────────────", "keyColor": "34" },
+    { "type": "os", "key": "│   OS", "format": "{name} {version-id} · {arch}" },
+    { "type": "kernel", "key": "│   Kernel", "format": "{release}" },
+    { "type": "uptime", "key": "│ 󰅐  Uptime" },
+    { "type": "disk", "key": "│ 󰔚  OS age", "folders": "/", "format": "{?create-time}{days}d{?}{/create-time}unknown{/}" },
+    { "type": "packages", "key": "│ 󰏖  Packages" },
+    { "type": "custom", "key": "├─ SESSION ────────────────────────", "keyColor": "36" },
+    { "type": "de", "key": "│ 󰧨  Desktop", "keyColor": "36" },
+    { "type": "wm", "key": "│   WM", "keyColor": "36" },
+    { "type": "terminal", "key": "│   Terminal", "keyColor": "36" },
+    { "type": "shell", "key": "│   Shell", "keyColor": "36" },
+    { "type": "custom", "key": "├─ HARDWARE ───────────────────────", "keyColor": "35" },
+    { "type": "cpu", "key": "│   CPU", "keyColor": "35", "format": "{name} · {cores-logical} threads" },
+    { "type": "gpu", "key": "│ 󰍛  GPU", "keyColor": "35", "format": "{name}" },
+    { "type": "memory", "key": "│ 󰘚  Memory", "keyColor": "35", "format": "{percentage-bar}  {used} / {total}" },
+    { "type": "disk", "key": "│ 󰋊  Root", "keyColor": "35", "folders": "/", "format": "{size-percentage-bar}  {size-used} / {size-total}" },
+    { "type": "custom", "key": "╰──────────────────────────────────", "keyColor": "90" },
+    { "type": "custom", "format": "\u001b[34m●  \u001b[94m●  \u001b[36m●  \u001b[35m●  \u001b[95m●  \u001b[37m●\u001b[0m" },
+    "break"
+  ]
+}
