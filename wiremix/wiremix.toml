@@ -1,0 +1,3 @@
+tab = "output"
+tabs = ["output", "playback"]
+peaks = "off"

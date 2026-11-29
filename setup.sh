@@ -24,22 +24,6 @@ link_config() {
   ln -sT -- "$source_file" "$link_path"
 }
 
-copy_wallpapers() {
-  local source_dir="$1"
-  local target_dir="$2"
-  local source_file target_file
-
-  mkdir -p -- "$target_dir"
-
-  for source_file in "$source_dir"/*; do
-    target_file="$target_dir/$(basename -- "$source_file")"
-    if [[ -e "$target_file" ]]; then
-      continue
-    fi
-    cp -- "$source_file" "$target_file"
-  done
-}
-
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 config_dir="$HOME/.config"
 
@@ -59,5 +43,18 @@ link_config hyprland "$repo_dir/hypr/hyprland.lua" "$config_dir/hypr/hyprland.lu
 link_config hyprpaper "$repo_dir/hypr/hyprpaper.conf" "$config_dir/hypr/hyprpaper.conf"
 link_config hypridle "$repo_dir/hypr/hypridle.conf" "$config_dir/hypr/hypridle.conf"
 link_config hyprlock "$repo_dir/hypr/hyprlock.conf" "$config_dir/hypr/hyprlock.conf"
-
-copy_wallpapers "$repo_dir/wallpapers" "$HOME/Pictures/wallpapers"
+link_config hyprland "$repo_dir/hypr/screenshot.sh" "$config_dir/hypr/screenshot.sh"
+link_config waybar "$repo_dir/waybar/config.jsonc" "$config_dir/waybar/config.jsonc"
+link_config waybar "$repo_dir/waybar/style.css" "$config_dir/waybar/style.css"
+link_config waybar "$repo_dir/waybar/power_menu.xml" "$config_dir/waybar/power_menu.xml"
+link_config waybar "$repo_dir/waybar/popup.sh" "$config_dir/waybar/popup.sh"
+link_config waybar "$repo_dir/waybar/power-panel.py" "$config_dir/waybar/power-panel.py"
+link_config waybar "$repo_dir/start-menu-logos/archlinux-logo-blue.svg" "$config_dir/waybar/start-logo.svg"
+link_config fuzzel "$repo_dir/fuzzel/fuzzel.ini" "$config_dir/fuzzel/fuzzel.ini"
+link_config gsimplecal "$repo_dir/gsimplecal/config" "$config_dir/gsimplecal/config"
+link_config gsimplecal "$repo_dir/gsimplecal/gtk.css" "$HOME/.local/share/themes/gsimplecal-mocha/gtk-3.0/gtk.css"
+link_config wiremix "$repo_dir/wiremix/wiremix.toml" "$config_dir/wiremix/wiremix.toml"
+link_config bluetui "$repo_dir/bluetui/config.toml" "$config_dir/bluetui/config.toml"
+link_config networkmanager_dmenu "$repo_dir/networkmanager-dmenu/config.ini" "$config_dir/networkmanager-dmenu/config.ini"
+link_config networkmanager_dmenu "$repo_dir/networkmanager-dmenu/bin/fuzzel" "$config_dir/networkmanager-dmenu/bin/fuzzel"
+link_config mako "$repo_dir/mako/config" "$config_dir/mako/config"
