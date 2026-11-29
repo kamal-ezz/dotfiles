@@ -11,6 +11,7 @@
         "idle_inhibitor"
     ],
     "modules-right": [
+        "hyprland/language",
         "pulseaudio",
         "network",
         "bluetooth",
@@ -30,6 +31,11 @@
     "hyprland/window": {
         "max-length": 30,
         "tooltip-format": "{title}"
+    },
+    "hyprland/language": {
+        "format": "{shortDescription}",
+        "tooltip-format": "{long} · Click or press Alt+Shift to switch",
+        "on-click": "hyprctl switchxkblayout all next"
     },
     "idle_inhibitor": {
         "format": "{icon}",
