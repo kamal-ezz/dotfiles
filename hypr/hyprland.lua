@@ -6,7 +6,8 @@ hl.monitor({
 })
 
 local terminal    = "kitty"
-local fileManager = "dolphin"
+-- Dolphin 26.08 can cache light-theme file labels before applying its dark palette.
+local fileManager = "env QT_QPA_PLATFORMTHEME=kde dolphin"
 local menu        = "$HOME/.config/waybar/popup.sh start"
 local browser     = "brave"
 
@@ -140,6 +141,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + Tab", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
@@ -230,6 +232,14 @@ hl.window_rule({
 
     float = true,
     move  = "monitor_w-window_w-8 38",
+})
+
+hl.window_rule({
+    name  = "file-chooser-dialog",
+    match = { class = "^org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde$" },
+
+    float  = true,
+    center = true,
 })
 
 hl.window_rule({

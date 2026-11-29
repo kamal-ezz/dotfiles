@@ -58,6 +58,8 @@
             "critical": 15
         },
         "format": "{icon}",
+        "format-discharging-warning": "{icon} {capacity}%",
+        "format-discharging-critical": "󰂃 {capacity}%",
         "format-charging": "",
         "format-plugged": "",
         "tooltip-format": "Battery: {capacity}% ({timeTo})",
@@ -103,7 +105,7 @@
         "on-click": "$HOME/.config/waybar/popup.sh volume"
     },
     "custom/power": {
-        "format": "⏻",
+        "format": "",
         "tooltip": false,
         "menu": "on-click",
         "menu-file": "$HOME/.config/waybar/power_menu.xml",

@@ -61,6 +61,14 @@ button:hover {
     color: #ffffff;
 }
 
+#custom-power {
+    padding-right: 16px;
+}
+
+#window {
+    font-family: "JetBrainsMono Nerd Font", "Noto Naskh Arabic UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
 #window,
 #workspaces {
     margin: 0 4px;
@@ -84,8 +92,12 @@ button:hover {
     }
 }
 
-#battery.critical:not(.charging) {
-    color: #f53c3c;
+#battery.warning.discharging {
+    color: #f9e2af;
+}
+
+#battery.critical.discharging {
+    color: #f38ba8;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);
