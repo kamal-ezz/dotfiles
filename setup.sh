@@ -26,41 +26,56 @@ link_config() {
 
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 config_dir="$HOME/.config"
+data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
 
-link_config kitty "$repo_dir/mocha.conf" "$config_dir/kitty/mocha.conf"
-link_config kitty "$repo_dir/kitty.conf" "$config_dir/kitty/kitty.conf"
-link_config tmux "$repo_dir/.tmux.conf" "$HOME/.tmux.conf"
-link_config git "$repo_dir/git/config" "$config_dir/git/config"
-link_config fastfetch "$repo_dir/fastfetch/config.jsonc" "$config_dir/fastfetch/config.jsonc"
-link_config btop "$repo_dir/btop/btop.conf" "$config_dir/btop/btop.conf"
-link_config fc-match "$repo_dir/fontconfig/fonts.conf" "$config_dir/fontconfig/fonts.conf"
-link_config fastfetch "$repo_dir/fastfetch/logo.ansi" "$config_dir/fastfetch/logo.ansi"
-link_config btop "$repo_dir/btop/themes/catppuccin-mocha.theme" "$config_dir/btop/themes/catppuccin-mocha.theme"
-link_config starship "$repo_dir/starship.toml" "$config_dir/starship.toml"
-link_config lazygit "$repo_dir/lazygit.yml" "$config_dir/lazygit/config.yml"
-link_config brave "$repo_dir/brave-flags.conf" "$config_dir/brave-flags.conf"
-link_config hyprland "$repo_dir/hypr/hyprland.lua" "$config_dir/hypr/hyprland.lua"
-link_config hyprpaper "$repo_dir/hypr/hyprpaper.conf" "$config_dir/hypr/hyprpaper.conf"
-link_config hypridle "$repo_dir/hypr/hypridle.conf" "$config_dir/hypr/hypridle.conf"
-link_config hyprlock "$repo_dir/hypr/hyprlock.conf" "$config_dir/hypr/hyprlock.conf"
-link_config hyprland "$repo_dir/hypr/screenshot.sh" "$config_dir/hypr/screenshot.sh"
-link_config hyprland "$repo_dir/icons/default/index.theme" "${XDG_DATA_HOME:-$HOME/.local/share}/icons/default/index.theme"
-link_config hyprland "$repo_dir/xdg-desktop-portal/hyprland-portals.conf" "$config_dir/xdg-desktop-portal/hyprland-portals.conf"
-link_config hyprland "$repo_dir/xdg-desktop-portal/kde-theme.conf" "$config_dir/systemd/user/plasma-xdg-desktop-portal-kde.service.d/theme.conf"
-link_config hyprland "$repo_dir/dolphin/CatppuccinMochaBlue.colors" "$config_dir/xdg-desktop-portal-kde/kdeglobals"
-link_config dolphin "$repo_dir/dolphin/CatppuccinMochaBlue.colors" "${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/CatppuccinMochaBlue.colors"
-link_config dolphin "$repo_dir/dolphin/org.kde.dolphin.desktop" "${XDG_DATA_HOME:-$HOME/.local/share}/applications/org.kde.dolphin.desktop"
-link_config waybar "$repo_dir/waybar/config.jsonc" "$config_dir/waybar/config.jsonc"
-link_config waybar "$repo_dir/waybar/style.css" "$config_dir/waybar/style.css"
-link_config waybar "$repo_dir/waybar/power_menu.xml" "$config_dir/waybar/power_menu.xml"
-link_config waybar "$repo_dir/waybar/popup.sh" "$config_dir/waybar/popup.sh"
-link_config waybar "$repo_dir/waybar/power-panel.py" "$config_dir/waybar/power-panel.py"
-link_config waybar "$repo_dir/start-menu-logos/archlinux-logo-blue.svg" "$config_dir/waybar/start-logo.svg"
-link_config fuzzel "$repo_dir/fuzzel/fuzzel.ini" "$config_dir/fuzzel/fuzzel.ini"
-link_config gsimplecal "$repo_dir/gsimplecal/config" "$config_dir/gsimplecal/config"
-link_config gsimplecal "$repo_dir/gsimplecal/gtk.css" "$HOME/.local/share/themes/gsimplecal-mocha/gtk-3.0/gtk.css"
-link_config wiremix "$repo_dir/wiremix/wiremix.toml" "$config_dir/wiremix/wiremix.toml"
-link_config bluetui "$repo_dir/bluetui/config.toml" "$config_dir/bluetui/config.toml"
-link_config networkmanager_dmenu "$repo_dir/networkmanager-dmenu/config.ini" "$config_dir/networkmanager-dmenu/config.ini"
-link_config networkmanager_dmenu "$repo_dir/networkmanager-dmenu/bin/fuzzel" "$config_dir/networkmanager-dmenu/bin/fuzzel"
-link_config mako "$repo_dir/mako/config" "$config_dir/mako/config"
+# One link per line: <command> <source, relative to repo> <target>.
+# A link is skipped when <command> isn't installed.
+while read -r command source target; do
+  [[ -z "$command" || "$command" == \#* ]] && continue
+  link_config "$command" "$repo_dir/$source" "$target"
+done <<LINKS
+# Terminal & CLI
+kitty                 kitty.conf                                $config_dir/kitty/kitty.conf
+kitty                 mocha.conf                                $config_dir/kitty/mocha.conf
+tmux                  .tmux.conf                                $HOME/.tmux.conf
+starship              starship.toml                             $config_dir/starship.toml
+git                   git/config                                $config_dir/git/config
+lazygit               lazygit.yml                               $config_dir/lazygit/config.yml
+fastfetch             fastfetch/config.jsonc                    $config_dir/fastfetch/config.jsonc
+fastfetch             fastfetch/logo.ansi                       $config_dir/fastfetch/logo.ansi
+btop                  btop/btop.conf                            $config_dir/btop/btop.conf
+btop                  btop/themes/catppuccin-mocha.theme        $config_dir/btop/themes/catppuccin-mocha.theme
+fc-match              fontconfig/fonts.conf                     $config_dir/fontconfig/fonts.conf
+brave                 brave-flags.conf                          $config_dir/brave-flags.conf
+
+# Hyprland
+hyprland              hypr/hyprland.lua                         $config_dir/hypr/hyprland.lua
+hyprland              hypr/screenshot.sh                        $config_dir/hypr/screenshot.sh
+hyprpaper             hypr/hyprpaper.conf                       $config_dir/hypr/hyprpaper.conf
+hypridle              hypr/hypridle.conf                        $config_dir/hypr/hypridle.conf
+hyprlock              hypr/hyprlock.conf                        $config_dir/hypr/hyprlock.conf
+hyprland              icons/default/index.theme                 $data_dir/icons/default/index.theme
+hyprland              xdg-desktop-portal/hyprland-portals.conf  $config_dir/xdg-desktop-portal/hyprland-portals.conf
+hyprland              xdg-desktop-portal/kde-theme.conf         $config_dir/systemd/user/plasma-xdg-desktop-portal-kde.service.d/theme.conf
+hyprland              dolphin/CatppuccinMochaBlue.colors        $config_dir/xdg-desktop-portal-kde/kdeglobals
+
+# Dolphin
+dolphin               dolphin/CatppuccinMochaBlue.colors        $data_dir/color-schemes/CatppuccinMochaBlue.colors
+dolphin               dolphin/org.kde.dolphin.desktop           $data_dir/applications/org.kde.dolphin.desktop
+
+# Waybar & desktop tools
+waybar                waybar/config.jsonc                       $config_dir/waybar/config.jsonc
+waybar                waybar/style.css                          $config_dir/waybar/style.css
+waybar                waybar/power_menu.xml                     $config_dir/waybar/power_menu.xml
+waybar                waybar/popup.sh                           $config_dir/waybar/popup.sh
+waybar                waybar/power-panel.py                     $config_dir/waybar/power-panel.py
+waybar                start-menu-logos/archlinux-logo-blue.svg  $config_dir/waybar/start-logo.svg
+fuzzel                fuzzel/fuzzel.ini                         $config_dir/fuzzel/fuzzel.ini
+mako                  mako/config                               $config_dir/mako/config
+gsimplecal            gsimplecal/config                         $config_dir/gsimplecal/config
+gsimplecal            gsimplecal/gtk.css                        $data_dir/themes/gsimplecal-mocha/gtk-3.0/gtk.css
+wiremix               wiremix/wiremix.toml                      $config_dir/wiremix/wiremix.toml
+bluetui               bluetui/config.toml                       $config_dir/bluetui/config.toml
+networkmanager_dmenu  networkmanager-dmenu/config.ini           $config_dir/networkmanager-dmenu/config.ini
+networkmanager_dmenu  networkmanager-dmenu/bin/fuzzel           $config_dir/networkmanager-dmenu/bin/fuzzel
+LINKS
