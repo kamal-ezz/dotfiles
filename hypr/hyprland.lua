@@ -100,6 +100,13 @@ hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 hl.config({
+    misc = {
+        disable_splash_rendering = true,
+        disable_hyprland_logo    = true,
+    },
+})
+
+hl.config({
     dwindle = {
         preserve_split = true,
     },
