@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-set -eu
-
-hidden='(Enable|Disable) (WWAN|WiFi|Networking|Bluetooth)|Launch Connection Manager|Delete a Connection|Show WiFi password|Saved connections'
-
-exec /usr/bin/fuzzel "$@" < <(grep -v -x -E "[[:space:]]*($hidden)[[:space:]]*|[^[:alnum:]]*" || true)

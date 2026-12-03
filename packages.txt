@@ -7,21 +7,15 @@ xdg-desktop-portal-kde
 xdg-desktop-portal-gtk
 
 # Desktop tools
-fuzzel
 libnotify
 networkmanager
-networkmanager-dmenu
 nm-connection-editor
-bluetui
-wiremix
-gsimplecal
 
 # Hardware and clipboard tools
 wireplumber
 brightnessctl
 playerctl
 wl-clipboard
-cliphist
 
 # Apps
 kitty

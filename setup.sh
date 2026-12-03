@@ -47,21 +47,6 @@ link_config() {
   fi
 }
 
-enable_service() {
-  local command="$1" unit="$2"
-  command_available "$command" "$unit" || return 0
-
-  if systemctl --user is-enabled --quiet "$unit" 2>/dev/null; then
-    return 0
-  fi
-
-  if systemctl --user enable --quiet "$unit"; then
-    printf 'Enabled %s (starts with the next graphical session)\n' "$unit"
-  else
-    failures=$((failures + 1))
-  fi
-}
-
 # One link per line: <command> <source, relative to repo> <target>.
 while read -r command source target; do
   [[ -z "$command" || "$command" == \#* ]] && continue
@@ -80,25 +65,12 @@ btop                  btop/btop.conf                            $config_dir/btop
 btop                  btop/themes/catppuccin-mocha.theme        $config_dir/btop/themes/catppuccin-mocha.theme
 fc-match              fontconfig/fonts.conf                     $config_dir/fontconfig/fonts.conf
 
-# Plasma and desktop integration
-cliphist                              systemd/cliphist.service                  $config_dir/systemd/user/cliphist.service
-kwin_wayland                          icons/default/index.theme                 $data_dir/icons/default/index.theme
+# Plasma
+kwin_wayland          icons/default/index.theme                 $data_dir/icons/default/index.theme
 
 # Dolphin
 dolphin               dolphin/CatppuccinMochaBlue.colors        $data_dir/color-schemes/CatppuccinMochaBlue.colors
-
-# Desktop tools
-fuzzel                fuzzel/fuzzel.ini                         $config_dir/fuzzel/fuzzel.ini
-gsimplecal            gsimplecal/config                         $config_dir/gsimplecal/config
-gsimplecal            gsimplecal/gtk.css                        $data_dir/themes/gsimplecal-mocha/gtk-3.0/gtk.css
-wiremix               wiremix/wiremix.toml                      $config_dir/wiremix/wiremix.toml
-bluetui               bluetui/config.toml                       $config_dir/bluetui/config.toml
-networkmanager_dmenu  networkmanager-dmenu/config.ini           $config_dir/networkmanager-dmenu/config.ini
-networkmanager_dmenu  networkmanager-dmenu/bin/fuzzel           $config_dir/networkmanager-dmenu/bin/fuzzel
 LINKS
-
-systemctl --user daemon-reload
-enable_service cliphist cliphist.service
 
 if command -v pacman >/dev/null 2>&1; then
   mapfile -t missing < <(grep -Evh '^[[:space:]]*(#|$)' "$repo_dir/packages.txt" | xargs pacman -T)
