@@ -79,7 +79,6 @@ fastfetch             fastfetch/logo.ansi                       $config_dir/fast
 btop                  btop/btop.conf                            $config_dir/btop/btop.conf
 btop                  btop/themes/catppuccin-mocha.theme        $config_dir/btop/themes/catppuccin-mocha.theme
 fc-match              fontconfig/fonts.conf                     $config_dir/fontconfig/fonts.conf
-brave                 brave-flags.conf                          $config_dir/brave-flags.conf
 
 # Hyprland
 hyprland              hypr/hyprland.lua                         $config_dir/hypr/hyprland.lua
