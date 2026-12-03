@@ -55,6 +55,7 @@ done <<LINKS
 # Shell, terminal & CLI
 kitty                 kitty.conf                                $config_dir/kitty/kitty.conf
 kitty                 mocha.conf                                $config_dir/kitty/mocha.conf
+ghostty               ghostty.conf                              $config_dir/ghostty/config.ghostty
 tmux                  .tmux.conf                                $HOME/.tmux.conf
 starship              starship.toml                             $config_dir/starship.toml
 git                   git/config                                $config_dir/git/config
