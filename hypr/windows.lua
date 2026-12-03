@@ -107,7 +107,7 @@ hl.layer_rule({
 
 hl.layer_rule({
     name  = "translucent-blur",
-    match = { namespace = "^(waybar|launcher|clipboard|notifications)$" },
+    match = { namespace = "^(waybar|launcher|clipboard|notifications|menu-.*)$" },
 
     blur         = true,
     ignore_alpha = 0.5,

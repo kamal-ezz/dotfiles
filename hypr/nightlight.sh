@@ -4,7 +4,7 @@ set -u
 step=500
 warmest=2500
 neutral=6000
-waybar_signal=8
+waybar_signal=9
 conf="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprsunset.conf"
 
 sunset() { hyprctl hyprsunset "$@" 2>/dev/null; }
@@ -79,8 +79,11 @@ auto)
   refresh_bar
   osd "$(current || echo "$neutral")"
   ;;
-status)
-  t="$(current)" || exit 0
+summary)
+  if ! t="$(current)"; then
+    echo "off scheduled unavailable"
+    exit 0
+  fi
   wanted="$(scheduled)"
   if ((t < neutral)); then
     state=on text="$t K"
@@ -88,15 +91,14 @@ status)
     state=off text="off"
   fi
   if ((t < neutral || wanted < neutral)) && ((t != wanted)); then
-    mode=manual hint="Manual until the next scheduled change\\nRight-click: back to schedule"
+    mode=manual
   else
-    mode=scheduled hint="Following the schedule"
+    mode=scheduled
   fi
-  printf '{"text": "󰖔", "class": ["%s", "%s"], "tooltip": "Night light: %s\\n%s\\nClick: on/off · Scroll: up cooler, down warmer"}\n' \
-    "$state" "$mode" "$text" "$hint"
+  printf '%s %s %s\n' "$state" "$mode" "$text"
   ;;
 *)
-  printf 'Usage: %s toggle|warmer|cooler|auto|status\n' "$0" >&2
+  printf 'Usage: %s toggle|warmer|cooler|auto|summary\n' "$0" >&2
   exit 2
   ;;
 esac

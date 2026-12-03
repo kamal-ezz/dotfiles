@@ -23,6 +23,14 @@ osd() {
 }
 
 case "${1:-}" in
+get)
+  level
+  ;;
+set)
+  brightnessctl -q -e4 -n2 set "${2:?percent}%"
+  refresh_bar
+  osd
+  ;;
 up | down)
   [[ "$1" == up ]] && sign=+ || sign=-
   brightnessctl -q -e4 -n2 set "$step%$sign"
@@ -43,10 +51,22 @@ restore)
   ;;
 status)
   pct="$(level)"
-  printf '{"percentage": %d, "tooltip": "Brightness %d%%\\nScroll to adjust"}\n' "$pct" "$pct"
+  read -r night mode text < <("$(dirname -- "$0")/nightlight.sh" summary)
+  if [[ "$night" == on ]]; then
+    icon=󰖔 class=night
+  elif ((pct < 34)); then
+    icon=󰃞 class=day
+  elif ((pct < 67)); then
+    icon=󰃟 class=day
+  else
+    icon=󰃠 class=day
+  fi
+  [[ "$mode" == manual ]] && text="$text, until the next scheduled change"
+  printf '{"text": "%s", "class": "%s", "tooltip": "Brightness %d%%\\nNight light: %s\\nClick: menu · Scroll: brightness · Right-click: night light"}\n' \
+    "$icon" "$class" "$pct" "$text"
   ;;
 *)
-  printf 'Usage: %s up|down [step]|dim|restore|status\n' "$0" >&2
+  printf 'Usage: %s get|set <percent>|up|down [step]|dim|restore|status\n' "$0" >&2
   exit 2
   ;;
 esac

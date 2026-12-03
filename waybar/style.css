@@ -72,9 +72,11 @@ button:hover {
 #pulseaudio,
 #tray,
 #custom-power,
-#custom-brightness,
-#custom-nightlight,
-#idle_inhibitor {
+#custom-expand,
+#custom-clipboard,
+#custom-dnd,
+#custom-display,
+#custom-keepawake {
     padding: 0 10px;
     color: @text;
 }
@@ -94,7 +96,8 @@ label#window,
 }
 
 #battery.charging,
-#battery.plugged {
+#battery.plugged,
+#battery.full {
     color: @green;
 }
 
@@ -140,16 +143,19 @@ label:focus {
     -gtk-icon-effect: highlight;
 }
 
-#idle_inhibitor.activated {
+#custom-keepawake {
     color: @peach;
 }
 
-#custom-nightlight.on {
+#custom-display.night {
     color: @yellow;
 }
 
+#custom-dnd.on {
+    color: @red;
+}
+
 #pulseaudio.muted,
-#custom-nightlight.off,
 #bluetooth.off,
 #bluetooth.disabled {
     color: @overlay0;

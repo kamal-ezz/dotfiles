@@ -63,6 +63,8 @@ It is safe to rerun at any time.
 | `SUPER + J` | Toggle split direction |
 | `F11` | Toggle fullscreen |
 | `SUPER + N` / `SUPER + SHIFT + N` | Dismiss latest / all notifications |
+| `SUPER + D` | Do Not Disturb (critical alerts still show) |
+| `SUPER + W` | Night light on / off |
 | `SUPER + ←↑→↓` | Move focus |
 | `SUPER + SHIFT + ←↑→↓` | Move window |
 | `SUPER + CTRL + ←↑→↓` | Resize window (hold to repeat) |
@@ -85,18 +87,30 @@ Fullscreen apps get their own workspace, whether they launch fullscreen or
 enter it later. Exiting fullscreen returns the window to its original workspace.
 
 Volume, brightness and media keys work as labelled, including on the lock
-screen.
+screen, and show a short popup.
 
 ## Waybar
 
 Clicking a module opens its popup, and clicking again (or opening another)
 closes it: the Arch logo opens the launcher, the clock a calendar, volume
-`wiremix`, Bluetooth `bluetui` and network a Wi-Fi picker. `waybar/popup.sh`
-handles the toggling.
+`wiremix`, Bluetooth `bluetui`, network a Wi-Fi picker, and the bell,
+brightness and battery their menus. `waybar/popup.sh` handles the toggling.
 
-Scroll the brightness icon to adjust it. The moon toggles the night light on
-click, changes its temperature on scroll and returns to the schedule on
-right-click.
+As in Plasma's system tray, each icon gathers related controls:
+
+| Icon | Menu | Right-click |
+| --- | --- | --- |
+| Bell | Do Not Disturb, clear all, show last | Do Not Disturb |
+| Brightness (a moon while night light is on) | Brightness, night light, warmer / cooler, schedule | Night light |
+| Battery | Power profile, block sleep and screen locking | |
+
+A coffee cup appears next to the battery while sleep is blocked. The arrow on
+the left reveals the clipboard, Bluetooth and tray apps. Scroll brightness or
+volume to adjust them.
+
+The battery shows its level and turns green on the charger; hover for time
+left, power draw and health. Warnings pop up at 20%, 10% and 5% and clear once
+you plug in. The lock screen shows the level too.
 
 ## Night light
 

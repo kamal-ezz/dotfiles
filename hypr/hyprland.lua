@@ -19,7 +19,7 @@ hl.env("XDG_SESSION_TYPE", "wayland", true)
 hl.env("XCURSOR_THEME", cursor_theme)
 hl.env("XCURSOR_SIZE", tostring(cursor_size))
 hl.env("HYPRCURSOR_SIZE", tostring(cursor_size))
-hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.25")
+hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.5")
 
 hl.config({
     xwayland = {

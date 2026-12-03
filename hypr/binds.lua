@@ -8,6 +8,8 @@ local browser     = "brave"
 local screenshot  = "$HOME/.config/hypr/screenshot.sh"
 local brightness  = "$HOME/.config/hypr/brightness.sh"
 local nightlight  = "$HOME/.config/hypr/nightlight.sh"
+local volume      = "$HOME/.config/hypr/volume.sh"
+local dnd         = "$HOME/.config/hypr/dnd.sh"
 
 -- Core applications & session
 hl.bind(mainMod .. " + K",         hl.dsp.exec_cmd(terminal))
@@ -29,6 +31,8 @@ hl.bind("F11",                     hl.dsp.window.fullscreen())
 
 hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("makoctl dismiss"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl dismiss --all"))
+hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd(dnd .. " toggle"))
+hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(nightlight .. " toggle"))
 
 -- Arrows: focus, SHIFT moves the window, CTRL resizes it.
 local resizeStep = 40
@@ -64,10 +68,10 @@ hl.bind(mainMod .. " + mouse:272",  hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273",  hl.dsp.window.resize(), { mouse = true })
 
 -- Hardware audio, brightness, and media keys (active on lock screen too)
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
-hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true })
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd(volume .. " up"),       { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd(volume .. " down"),     { locked = true, repeating = true })
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd(volume .. " mute"),     { locked = true })
+hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd(volume .. " mic-mute"), { locked = true })
 hl.bind("XF86MonBrightnessUp",                 hl.dsp.exec_cmd(brightness .. " up"),     { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",               hl.dsp.exec_cmd(brightness .. " down"),   { locked = true, repeating = true })
 hl.bind("SHIFT + XF86MonBrightnessUp",         hl.dsp.exec_cmd(brightness .. " up 1"),   { locked = true, repeating = true })

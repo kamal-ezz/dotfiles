@@ -31,3 +31,12 @@ history=0
 [urgency=critical]
 border-color=#fab387
 default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1
+
+[mode=do-not-disturb urgency=critical]
+invisible=0
+
+[mode=do-not-disturb app-name=osd]
+invisible=0

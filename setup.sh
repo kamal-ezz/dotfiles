@@ -91,6 +91,10 @@ hyprland              hypr/windows.lua                          $config_dir/hypr
 hyprland              hypr/screenshot.sh                        $config_dir/hypr/screenshot.sh
 brightnessctl         hypr/brightness.sh                        $config_dir/hypr/brightness.sh
 hyprsunset            hypr/nightlight.sh                        $config_dir/hypr/nightlight.sh
+waybar                hypr/battery.sh                           $config_dir/hypr/battery.sh
+wpctl                 hypr/volume.sh                            $config_dir/hypr/volume.sh
+mako                  hypr/dnd.sh                               $config_dir/hypr/dnd.sh
+systemd-inhibit       hypr/keepawake.sh                         $config_dir/hypr/keepawake.sh
 hyprpaper             hypr/hyprpaper.conf                       $config_dir/hypr/hyprpaper.conf
 hyprpaper             wallpapers                                $HOME/Pictures/wallpapers
 hypridle              hypr/hypridle.conf                        $config_dir/hypr/hypridle.conf

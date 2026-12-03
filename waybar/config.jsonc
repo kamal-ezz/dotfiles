@@ -7,20 +7,59 @@
         "hyprland/window"
     ],
     "modules-center": [
-        "clock",
-        "idle_inhibitor",
-        "custom/nightlight"
+        "clock"
     ],
     "modules-right": [
+        "group/hidden",
         "hyprland/language",
-        "custom/brightness",
-        "pulseaudio",
+        "custom/dnd",
         "network",
-        "bluetooth",
+        "pulseaudio",
+        "custom/display",
+        "custom/keepawake",
         "battery",
-        "tray",
         "custom/power"
     ],
+    "group/hidden": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 250,
+            "transition-left-to-right": false,
+            "click-to-reveal": true
+        },
+        "modules": [
+            "custom/expand",
+            "custom/clipboard",
+            "bluetooth",
+            "tray"
+        ]
+    },
+    "custom/expand": {
+        "format": "󰅁",
+        "tooltip-format": "Show hidden icons"
+    },
+    "custom/clipboard": {
+        "format": "󰅌",
+        "tooltip-format": "Clipboard history",
+        "on-click": "$HOME/.config/waybar/popup.sh clipboard"
+    },
+    "custom/display": {
+        "exec": "$HOME/.config/hypr/brightness.sh status",
+        "return-type": "json",
+        "interval": 60,
+        "signal": 9,
+        "on-click": "$HOME/.config/waybar/popup.sh display",
+        "on-click-right": "$HOME/.config/hypr/nightlight.sh toggle",
+        "on-scroll-up": "$HOME/.config/hypr/brightness.sh up",
+        "on-scroll-down": "$HOME/.config/hypr/brightness.sh down"
+    },
+    "custom/keepawake": {
+        "exec": "$HOME/.config/hypr/keepawake.sh status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 11,
+        "on-click": "$HOME/.config/hypr/keepawake.sh toggle"
+    },
     "image#start": {
         "exec": "echo \"$HOME/.config/waybar/start-logo.svg\"",
         "size": 18,
@@ -43,34 +82,13 @@
         "tooltip-format": "{long} · Click or press Alt+Shift to switch",
         "on-click": "hyprctl switchxkblayout all next"
     },
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "tooltip-format-activated": "Idle inhibitor active · Click to allow sleep",
-        "tooltip-format-deactivated": "Idle inhibitor off · Click to keep screen awake",
-        "format-icons": {
-            "activated": "󰅶",
-            "deactivated": "󰾪"
-        }
-    },
-    "custom/brightness": {
-        "exec": "$HOME/.config/hypr/brightness.sh status",
+    "custom/dnd": {
+        "exec": "$HOME/.config/hypr/dnd.sh status",
         "return-type": "json",
         "interval": "once",
-        "signal": 9,
-        "format": "{icon}",
-        "format-icons": ["󰃞", "󰃟", "󰃠"],
-        "on-scroll-up": "$HOME/.config/hypr/brightness.sh up",
-        "on-scroll-down": "$HOME/.config/hypr/brightness.sh down"
-    },
-    "custom/nightlight": {
-        "exec": "$HOME/.config/hypr/nightlight.sh status",
-        "return-type": "json",
-        "interval": 60,
-        "signal": 8,
-        "on-click": "$HOME/.config/hypr/nightlight.sh toggle",
-        "on-click-right": "$HOME/.config/hypr/nightlight.sh auto",
-        "on-scroll-up": "$HOME/.config/hypr/nightlight.sh cooler",
-        "on-scroll-down": "$HOME/.config/hypr/nightlight.sh warmer"
+        "signal": 10,
+        "on-click": "$HOME/.config/waybar/popup.sh notifications",
+        "on-click-right": "$HOME/.config/hypr/dnd.sh toggle"
     },
     "tray": {
         "spacing": 12
@@ -81,17 +99,25 @@
         "on-click": "$HOME/.config/waybar/popup.sh calendar"
     },
     "battery": {
+        "interval": 30,
+        "smooth-power": true,
         "states": {
             "low": 20,
             "critical": 10
         },
-        "format": "{icon}",
-        "format-discharging-low": "{icon} {capacity}%",
+        "format": "{icon} {capacity}%",
         "format-discharging-critical": "󰂃 {capacity}%",
-        "format-charging": "",
-        "format-plugged": "",
-        "tooltip-format": "Battery: {capacity}% ({timeTo})",
-        "format-icons": ["", "", "", "", ""]
+        "format-icons": {
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        },
+        "tooltip-format": "{capacity}% · {timeTo}\nHealth {health}%",
+        "tooltip-format-discharging": "{capacity}% · {time} left, until {eta}\nUsing {power:.1f} W\nHealth {health}%",
+        "tooltip-format-charging": "{capacity}% · Full in {time}, at {eta}\nCharging at {power:.1f} W\nHealth {health}%",
+        "tooltip-format-plugged": "{capacity}% · Plugged in, not charging\nHealth {health}%",
+        "tooltip-format-full": "Full · Plugged in\nHealth {health}%",
+        "on-click": "$HOME/.config/waybar/popup.sh power",
+        "on-update": "$HOME/.config/hypr/battery.sh"
     },
     "network": {
         "format-wifi": "",
@@ -129,9 +155,10 @@
             "car": "",
             "default": ["", "", ""]
         },
-        "scroll-step": 5,
         "on-click": "$HOME/.config/waybar/popup.sh volume",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        "on-click-right": "$HOME/.config/hypr/volume.sh mute",
+        "on-scroll-up": "$HOME/.config/hypr/volume.sh up",
+        "on-scroll-down": "$HOME/.config/hypr/volume.sh down"
     },
     "custom/power": {
         "format": "",
