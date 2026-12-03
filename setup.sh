@@ -56,7 +56,7 @@ enable_service() {
   fi
 
   if systemctl --user enable --quiet "$unit"; then
-    printf 'Enabled %s (starts with the next Hyprland session)\n' "$unit"
+    printf 'Enabled %s (starts with the next graphical session)\n' "$unit"
   else
     failures=$((failures + 1))
   fi
@@ -81,37 +81,18 @@ btop                  btop/themes/catppuccin-mocha.theme        $config_dir/btop
 fc-match              fontconfig/fonts.conf                     $config_dir/fontconfig/fonts.conf
 brave                 brave-flags.conf                          $config_dir/brave-flags.conf
 
-# Hyprland
-hyprland              hypr/hyprland.lua                         $config_dir/hypr/hyprland.lua
-hyprland              hypr/appearance.lua                       $config_dir/hypr/appearance.lua
-hyprland              hypr/animations.lua                       $config_dir/hypr/animations.lua
-hyprland              hypr/input.lua                            $config_dir/hypr/input.lua
-hyprland              hypr/binds.lua                            $config_dir/hypr/binds.lua
-hyprland              hypr/windows.lua                          $config_dir/hypr/windows.lua
-hyprland              hypr/screenshot.sh                        $config_dir/hypr/screenshot.sh
-hyprpaper             hypr/hyprpaper.conf                       $config_dir/hypr/hyprpaper.conf
-hyprpaper             wallpapers                                $HOME/Pictures/wallpapers
-hypridle              hypr/hypridle.conf                        $config_dir/hypr/hypridle.conf
-hyprlock              hypr/hyprlock.conf                        $config_dir/hypr/hyprlock.conf
-hyprsunset            hypr/hyprsunset.conf                      $config_dir/hypr/hyprsunset.conf
-cliphist              systemd/cliphist.service                  $config_dir/systemd/user/cliphist.service
-hyprland              icons/default/index.theme                 $data_dir/icons/default/index.theme
-hyprland              xdg-desktop-portal/hyprland-portals.conf  $config_dir/xdg-desktop-portal/hyprland-portals.conf
-hyprland              xdg-desktop-portal/kde-theme.conf         $config_dir/systemd/user/plasma-xdg-desktop-portal-kde.service.d/theme.conf
-hyprland              dolphin/CatppuccinMochaBlue.colors        $config_dir/xdg-desktop-portal-kde/kdeglobals
+# Plasma and desktop integration
+cliphist                              systemd/cliphist.service                  $config_dir/systemd/user/cliphist.service
+kwin_wayland                          icons/default/index.theme                 $data_dir/icons/default/index.theme
+/usr/lib/xdg-desktop-portal-kde       xdg-desktop-portal/kde-theme.conf          $config_dir/systemd/user/plasma-xdg-desktop-portal-kde.service.d/theme.conf
+/usr/lib/xdg-desktop-portal-kde       dolphin/CatppuccinMochaBlue.colors         $config_dir/xdg-desktop-portal-kde/kdeglobals
 
 # Dolphin
 dolphin               dolphin/CatppuccinMochaBlue.colors        $data_dir/color-schemes/CatppuccinMochaBlue.colors
 dolphin               dolphin/org.kde.dolphin.desktop           $data_dir/applications/org.kde.dolphin.desktop
 
-# Waybar & desktop tools
-waybar                waybar/config.jsonc                       $config_dir/waybar/config.jsonc
-waybar                waybar/style.css                          $config_dir/waybar/style.css
-waybar                waybar/power_menu.xml                     $config_dir/waybar/power_menu.xml
-waybar                waybar/popup.sh                           $config_dir/waybar/popup.sh
-waybar                start-menu-logos/archlinux-logo-blue.svg  $config_dir/waybar/start-logo.svg
+# Desktop tools
 fuzzel                fuzzel/fuzzel.ini                         $config_dir/fuzzel/fuzzel.ini
-mako                  mako/config                               $config_dir/mako/config
 gsimplecal            gsimplecal/config                         $config_dir/gsimplecal/config
 gsimplecal            gsimplecal/gtk.css                        $data_dir/themes/gsimplecal-mocha/gtk-3.0/gtk.css
 wiremix               wiremix/wiremix.toml                      $config_dir/wiremix/wiremix.toml
@@ -120,22 +101,8 @@ networkmanager_dmenu  networkmanager-dmenu/config.ini           $config_dir/netw
 networkmanager_dmenu  networkmanager-dmenu/bin/fuzzel           $config_dir/networkmanager-dmenu/bin/fuzzel
 LINKS
 
-# User services started by Hyprland's graphical-session.target, so they come up
-# with the session, restart if they crash and stop on logout.
-# One service per line: <command> <unit>.
 systemctl --user daemon-reload
-enable_service gnome-keyring-daemon gnome-keyring-daemon.service
-while read -r command unit; do
-  [[ -z "$command" || "$command" == \#* ]] && continue
-  enable_service "$command" "$unit"
-done <<SERVICES
-waybar                                    waybar.service
-hyprpaper                                 hyprpaper.service
-hypridle                                  hypridle.service
-hyprsunset                                hyprsunset.service
-/usr/lib/hyprpolkitagent/hyprpolkitagent  hyprpolkitagent.service
-cliphist                                  cliphist.service
-SERVICES
+enable_service cliphist cliphist.service
 
 if command -v pacman >/dev/null 2>&1; then
   mapfile -t missing < <(grep -Evh '^[[:space:]]*(#|$)' "$repo_dir/packages.txt" | xargs pacman -T)

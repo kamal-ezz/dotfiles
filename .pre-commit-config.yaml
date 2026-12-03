@@ -9,13 +9,3 @@ repos:
     hooks:
       - id: shfmt
         args: [-w, -i, "2"]
-
-  # Hyprland reloads hyprland.lua as soon as it changes, so catch syntax errors
-  # before they reach the running session.
-  - repo: local
-    hooks:
-      - id: lua-syntax
-        name: Check Lua syntax
-        language: unsupported
-        entry: luac -p
-        files: \.lua$

@@ -1,22 +1,13 @@
 # Official-repo packages these configs use. setup.sh lists any that are missing.
 # AUR extras are listed in README.md.
 
-# Hyprland session
-hyprland
-hyprpaper
-hypridle
-hyprlock
-hyprsunset
-hyprpolkitagent
-xdg-desktop-portal-hyprland
+# Plasma session
+plasma-meta
 xdg-desktop-portal-kde
 xdg-desktop-portal-gtk
-gnome-keyring
 
-# Bar, launcher, notifications and popups
-waybar
+# Desktop tools
 fuzzel
-mako
 libnotify
 networkmanager
 networkmanager-dmenu
@@ -25,12 +16,10 @@ bluetui
 wiremix
 gsimplecal
 
-# Hardware keys, screenshots and clipboard
+# Hardware and clipboard tools
 wireplumber
 brightnessctl
 playerctl
-grim
-slurp
 wl-clipboard
 cliphist
 

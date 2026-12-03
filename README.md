@@ -1,6 +1,6 @@
 # Dotfiles
 
-Personal configuration for an Arch Linux + Hyprland desktop, themed with
+Personal configuration for an Arch Linux and KDE Plasma, themed with
 Catppuccin Mocha throughout.
 
 ## Install
@@ -21,7 +21,7 @@ paru -S brave-bin
 pre-commit install
 ```
 
-Then log out and back in so Hyprland starts the services.
+Log out and back in to start the clipboard history service.
 
 The fuzzel launcher uses the *Breeze Chameleon Dark* icon theme, installed by
 hand into `~/.local/share/icons`. Without it fuzzel falls back to the default
@@ -35,70 +35,11 @@ icon theme.
 - **Moves conflicts aside.** If a real file (or a link pointing elsewhere) is
   in the way, it is renamed to `<target>.bak.<timestamp>`, and the list is
   printed at the end. Nothing is overwritten.
-- **Enables user services** that Hyprland's `graphical-session.target` starts
-  with the session, restarts if they crash and stops on logout:
-  `waybar`, `hyprpaper`, `hypridle`, `hyprsunset`, `hyprpolkitagent` and
-  `cliphist`. Restart one with `systemctl --user restart waybar`.
-- **Enables GNOME Keyring** for Brave and the Secrets portal.
+- **Enables clipboard history** through the `cliphist` user service.
 - **Reports missing packages** from `packages.txt`.
 
 It is safe to rerun at any time.
 
-## Keybindings
-
-`SUPER` is the main modifier.
-
-| Keys | Action |
-| --- | --- |
-| `SUPER + SPACE` | App launcher (fuzzel) |
-| `SUPER + K` | Terminal (kitty) |
-| `SUPER + B` | Browser (Brave) |
-| `SUPER + F` | File manager (Dolphin) |
-| `SUPER + SHIFT + V` | Clipboard history |
-| `SUPER + Q` | Close window |
-| `SUPER + V` | Toggle floating |
-| `SUPER + C` | Center floating window |
-| `SUPER + P` | Pseudo-tile |
-| `SUPER + SHIFT + P` | Pin floating window across workspaces |
-| `SUPER + J` | Toggle split direction |
-| `F11` | Toggle fullscreen |
-| `SUPER + N` / `SUPER + SHIFT + N` | Dismiss latest / all notifications |
-| `SUPER + ←↑→↓` | Move focus |
-| `SUPER + SHIFT + ←↑→↓` | Move window |
-| `SUPER + CTRL + ←↑→↓` | Resize window (hold to repeat) |
-| `SUPER + 1…0` | Go to workspace 1–10 |
-| `SUPER + SHIFT + 1…0` | Send window to workspace 1–10 |
-| `SUPER + Tab` / `SUPER + SHIFT + Tab` / `SUPER + scroll` | Next / previous workspace |
-| Three-finger swipe | Switch workspace |
-| `SUPER + S` | Show or hide the scratchpad |
-| `SUPER + CTRL + S` | Send window to the scratchpad |
-| `SUPER + drag` / `SUPER + right-drag` | Move / resize with the mouse |
-| `SUPER + L` | Lock screen |
-| `SUPER + M` | Log out |
-| `Print` or `SUPER + SHIFT + S` | Screenshot an area (saved to `~/Pictures/Screenshots` and copied) |
-| `SHIFT + Print` | Screenshot the whole screen (saved to `~/Pictures/Screenshots` and copied) |
-| `ALT + SHIFT` | Switch keyboard layout (English / Arabic) |
-
-Fullscreen apps get their own workspace, whether they launch fullscreen or
-enter it later. Exiting fullscreen returns the window to its original workspace.
-
-Volume, brightness and media keys work as labelled, including on the lock
-screen.
-
-## Waybar
-
-Clicking a module opens its popup, and clicking again (or opening another)
-closes it: the Arch logo opens the launcher, the clock a calendar, volume
-`wiremix`, Bluetooth `bluetui` and network a Wi-Fi picker. `waybar/popup.sh`
-handles the toggling.
-
-## Night light
-
-`hypr/hyprsunset.conf` defaults to 4500 K from 20:00 to 07:00 (local time).
-Edit the profiles to change the schedule.
-
 ## Repo hooks
 
-`pre-commit` runs `shellcheck` and `shfmt` on the shell scripts and a Lua
-syntax check on `hypr/*.lua`. Hyprland reloads its config as soon as it
-changes, so a syntax error would otherwise reach the running session.
+`pre-commit` runs `shellcheck` and `shfmt` on the shell scripts.
