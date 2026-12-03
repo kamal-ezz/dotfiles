@@ -84,12 +84,9 @@ brave                 brave-flags.conf                          $config_dir/brav
 # Plasma and desktop integration
 cliphist                              systemd/cliphist.service                  $config_dir/systemd/user/cliphist.service
 kwin_wayland                          icons/default/index.theme                 $data_dir/icons/default/index.theme
-/usr/lib/xdg-desktop-portal-kde       xdg-desktop-portal/kde-theme.conf          $config_dir/systemd/user/plasma-xdg-desktop-portal-kde.service.d/theme.conf
-/usr/lib/xdg-desktop-portal-kde       dolphin/CatppuccinMochaBlue.colors         $config_dir/xdg-desktop-portal-kde/kdeglobals
 
 # Dolphin
 dolphin               dolphin/CatppuccinMochaBlue.colors        $data_dir/color-schemes/CatppuccinMochaBlue.colors
-dolphin               dolphin/org.kde.dolphin.desktop           $data_dir/applications/org.kde.dolphin.desktop
 
 # Desktop tools
 fuzzel                fuzzel/fuzzel.ini                         $config_dir/fuzzel/fuzzel.ini
