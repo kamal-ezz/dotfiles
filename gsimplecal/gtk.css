@@ -22,10 +22,7 @@ calendar.button {
     box-shadow: none;
 }
 
-calendar.button:hover {
-    color: #89b4fa;
-}
-
+calendar.button:hover,
 calendar.highlight {
     color: #89b4fa;
 }

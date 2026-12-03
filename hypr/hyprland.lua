@@ -1,27 +1,24 @@
+local cursor_theme = "breeze_cursors"
+local cursor_size = 24
+
 hl.monitor({
-    output   = "",
+    output   = "eDP-1",
     mode     = "preferred",
     position = "auto",
     scale    = 1.2,
 })
 
-local terminal    = "kitty"
--- Dolphin 26.08 can cache light-theme file labels before applying its dark palette.
-local fileManager = "env QT_QPA_PLATFORMTHEME=kde dolphin"
-local menu        = "$HOME/.config/waybar/popup.sh start"
-local browser     = "brave"
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "auto",
+})
 
-hl.on("hyprland.start", function ()
-  hl.exec_cmd("/usr/lib/pam_kwallet_init")
-  hl.exec_cmd("hyprctl setcursor breeze_cursors 24")
-  hl.exec_cmd("hyprpaper")
-  hl.exec_cmd("hypridle")
-  hl.exec_cmd("waybar")
-end)
-
-hl.env("XCURSOR_THEME", "breeze_cursors")
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XDG_SESSION_TYPE", "wayland", true)
+hl.env("XCURSOR_THEME", cursor_theme)
+hl.env("XCURSOR_SIZE", tostring(cursor_size))
+hl.env("HYPRCURSOR_SIZE", tostring(cursor_size))
 hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.25")
 
 hl.config({
@@ -30,270 +27,14 @@ hl.config({
     },
 })
 
-hl.config({
-    general = {
-        gaps_in  = 3,
-        gaps_out = 8,
-
-        border_size = 2,
-
-        col = {
-            active_border   = "rgb(89b4fa)",
-            inactive_border = "rgb(45475a)",
-        },
-
-        resize_on_border = false,
-
-        allow_tearing = false,
-
-        layout = "dwindle",
-    },
-
-    decoration = {
-        rounding       = 10,
-        rounding_power = 2,
-
-        shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
-        },
-
-        blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
-        },
-    },
-
-    animations = {
-        enabled = true,
-    },
-})
-
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
-hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
-hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
-
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
-
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
-
-hl.config({
-    misc = {
-        disable_splash_rendering = true,
-        disable_hyprland_logo    = true,
-    },
-})
-
-hl.config({
-    dwindle = {
-        preserve_split = true,
-    },
-})
-
-hl.config({
-    layers = {
-        allow_new_top_layers_over_existing_fullscreen = true,
-    },
-})
-
-hl.config({
-    input = {
-        kb_layout = "us,ara",
-        kb_options = "grp:alt_shift_toggle",
-
-        follow_mouse = 2,
-
-        sensitivity = 0,
-
-        touchpad = {
-            natural_scroll = false,
-        },
-    },
-})
-
-hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace"
-})
-
-local mainMod = "SUPER"
-
-hl.bind(mainMod .. " + K", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + Tab", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
-hl.bind("F11", hl.dsp.window.fullscreen())
-
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
-
-for i = 1, 10 do
-    local key = i % 10
-    hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
-end
-
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
-
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
-
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-
-hl.bind("Print",         hl.dsp.exec_cmd("$HOME/.config/hypr/screenshot.sh area"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("$HOME/.config/hypr/screenshot.sh full"))
-
-hl.window_rule({
-    name  = "suppress-maximize-events",
-    match = { class = ".*" },
-
-    suppress_event = "maximize",
-})
-
-hl.window_rule({
-    name  = "fix-xwayland-drags",
-    match = {
-        class      = "^$",
-        title      = "^$",
-        xwayland   = true,
-        float      = true,
-        fullscreen = false,
-        pin        = false,
-    },
-
-    no_focus = true,
-})
-
-hl.window_rule({
-    name  = "gsimplecal-popup",
-    match = { class = "gsimplecal" },
-
-    float = true,
-    move  = "monitor_w*0.5-window_w*0.5 38",
-})
-
-hl.window_rule({
-    name  = "wiremix-popup",
-    match = { class = "^wiremix$" },
-
-    float = true,
-    size  = "560 240",
-    move  = "monitor_w-window_w-8 38",
-})
-
-hl.window_rule({
-    name  = "bluetui-popup",
-    match = { class = "^bluetui$" },
-
-    float = true,
-    size  = "1000 420",
-    move  = "monitor_w*0.5-window_w*0.5 monitor_h*0.5-window_h*0.5",
-})
-
-hl.window_rule({
-    name  = "power-panel-popup",
-    match = { class = "^local\\.PowerPanel$" },
-
-    float = true,
-    move  = "monitor_w-window_w-8 38",
-})
-
-hl.window_rule({
-    name  = "file-chooser-dialog",
-    match = { class = "^org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde$" },
-
-    float  = true,
-    center = true,
-})
-
-hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
-
-    move  = "20 monitor_h-120",
-    float = true,
-})
-
-local fullscreenOrigin = {}
-local movingFullscreen = {}
-
-local function moveWindow(window, workspace)
-    movingFullscreen[window.address] = true
-    hl.dispatch(hl.dsp.window.move({ workspace = workspace, window = "address:" .. window.address }))
-    movingFullscreen[window.address] = nil
-end
-
-hl.on("window.fullscreen", function(window)
-    if not window or movingFullscreen[window.address] then
-        return
-    end
-
-    local address = window.address
-    if (window.fullscreen or 0) > 0 then
-        local workspace = window.workspace
-        if fullscreenOrigin[address] or not workspace or workspace.special or workspace.windows <= 1 then
-            return
-        end
-        fullscreenOrigin[address] = workspace.id
-        moveWindow(window, "empty")
-    elseif fullscreenOrigin[address] then
-        local origin = fullscreenOrigin[address]
-        fullscreenOrigin[address] = nil
-        moveWindow(window, origin)
-    end
+-- waybar, hyprpaper, hypridle, hyprsunset, hyprpolkitagent and cliphist run as
+-- systemd user services (enabled by setup.sh).
+hl.on("hyprland.start", function()
+    hl.exec_cmd(("hyprctl setcursor %s %d"):format(cursor_theme, cursor_size))
 end)
 
-hl.on("window.close", function(window)
-    if not window or not fullscreenOrigin[window.address] then
-        return
-    end
-
-    local origin = fullscreenOrigin[window.address]
-    fullscreenOrigin[window.address] = nil
-    if window.workspace and window.workspace.active then
-        hl.dispatch(hl.dsp.focus({ workspace = origin }))
-    end
-end)
+require("appearance")
+require("animations")
+require("input")
+require("binds")
+require("windows")

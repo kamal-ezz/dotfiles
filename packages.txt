@@ -1,0 +1,61 @@
+# Official-repo packages these configs use. setup.sh lists any that are missing.
+# AUR extras are listed in README.md.
+
+# Hyprland session
+hyprland
+hyprpaper
+hypridle
+hyprlock
+hyprsunset
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-kde
+xdg-desktop-portal-gtk
+gnome-keyring
+
+# Bar, launcher, notifications and popups
+waybar
+fuzzel
+mako
+libnotify
+networkmanager
+networkmanager-dmenu
+nm-connection-editor
+bluetui
+wiremix
+gsimplecal
+
+# Hardware keys, screenshots and clipboard
+wireplumber
+brightnessctl
+playerctl
+grim
+slurp
+wl-clipboard
+cliphist
+
+# Apps
+kitty
+dolphin
+
+# Look and feel
+breeze-cursors
+ttf-jetbrains-mono-nerd
+noto-fonts
+
+# Shell and CLI tools
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+eza
+zoxide
+tmux
+git
+git-delta
+lazygit
+fastfetch
+btop
+
+# Repo tooling
+pre-commit

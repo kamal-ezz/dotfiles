@@ -1,14 +1,21 @@
 repos:
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.14.1-1
+    hooks:
+      - id: shfmt
+        args: [-w, -i, "2"]
+
+  # Hyprland reloads hyprland.lua as soon as it changes, so catch syntax errors
+  # before they reach the running session.
   - repo: local
     hooks:
-      - id: check-setup-shell
-        name: Check setup.sh syntax and formatting
-        files: '^setup\.sh$'
+      - id: lua-syntax
+        name: Check Lua syntax
         language: unsupported
-        entry: >-
-          bash -c '
-          bash -n "$1" || exit 1;
-          if command -v shfmt >/dev/null 2>&1; then
-            shfmt -ln bash -i 2 -d "$1";
-          fi
-          ' --
+        entry: luac -p
+        files: \.lua$

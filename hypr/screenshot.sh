@@ -9,7 +9,7 @@ mkdir -p -- "$dir"
 
 case "$mode" in
 area)
-  if ! geometry="$(slurp)"; then
+  if ! geometry="$(slurp -b '#1e1e2e88' -c '#89b4fa' -s '#89b4fa22' -w 2)"; then
     exit 0
   fi
   grim -g "$geometry" "$file"

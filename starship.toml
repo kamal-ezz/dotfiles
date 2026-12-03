@@ -16,7 +16,6 @@ $character"""
 
 scan_timeout = 100
 
-# Colors are palette roles, defined in [palettes.catppuccin_mocha] at the end.
 [directory]
 style = "bold accent"
 

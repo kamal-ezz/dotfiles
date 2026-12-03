@@ -1,5 +1,3 @@
-// Blue Hour. The logo is an Arch emblem in a Catppuccin Mocha gradient (Teal
-// through Blue to Mauve); every other color is one of the terminal's 16, which kitty sets to Catppuccin Mocha.
 // Preview: fastfetch --config fastfetch/config.jsonc
 {
   "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.68.1/doc/json_schema.json",

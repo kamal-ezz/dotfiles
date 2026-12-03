@@ -1,0 +1,81 @@
+@define-color base #1e1e2e;
+@define-color mantle #181825;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color text #cdd6f4;
+@define-color blue #89b4fa;
+@define-color red #f38ba8;
+
+window {
+    background-color: @base;
+    color: @text;
+}
+
+overlay > picture {
+    filter: brightness(0.64);
+}
+
+frame.background {
+    background-color: @base;
+    color: @text;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px alpha(black, 0.38);
+}
+
+frame.background > border {
+    border: 1px solid @surface1;
+    border-radius: inherit;
+}
+
+frame.background > grid {
+    padding: 12px;
+}
+
+frame.background > grid > label:first-child {
+    font-size: 20px;
+}
+
+frame.background > label {
+    padding: 10px 20px;
+    font-family: "JetBrainsMono Nerd Font Mono", monospace;
+    font-size: 15px;
+}
+
+button,
+entry {
+    min-height: 34px;
+    background: @mantle;
+    border: 1px solid @surface1;
+    border-radius: 8px;
+    color: @text;
+}
+
+button:hover,
+button:checked {
+    background: @surface0;
+}
+
+button:focus-visible,
+entry:focus-within {
+    outline: 2px solid @blue;
+    outline-offset: 2px;
+}
+
+button.suggested-action {
+    background: @blue;
+    border-color: @blue;
+    color: @base;
+    font-weight: bold;
+}
+
+button.suggested-action:hover {
+    background: shade(@blue, 1.1);
+}
+
+button.destructive-action {
+    color: @red;
+}
+
+button:disabled {
+    opacity: 0.65;
+}

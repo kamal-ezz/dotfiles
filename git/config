@@ -1,4 +1,3 @@
-# Shared CLI git diff styling in Catppuccin Mocha.
 # Personal settings (user.name, user.email, includeIf, ...) stay in ~/.gitconfig.
 [core]
 	pager = delta

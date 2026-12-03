@@ -30,7 +30,11 @@
     },
     "hyprland/window": {
         "max-length": 30,
-        "tooltip-format": "{title}"
+        "tooltip-format": "{title}",
+        "rewrite": {
+            // Brave wraps RTL titles in LTR marks. Use RTL marks so GTK truncates on the left.
+            "^\u200e(\u202b.+\u202c)\u200e$": "\u200f$1\u200f"
+        }
     },
     "hyprland/language": {
         "format": "{shortDescription}",
@@ -39,13 +43,15 @@
     },
     "idle_inhibitor": {
         "format": "{icon}",
+        "tooltip-format-activated": "Idle inhibitor active · Click to allow sleep",
+        "tooltip-format-deactivated": "Idle inhibitor off · Click to keep screen awake",
         "format-icons": {
             "activated": "󰅶",
             "deactivated": "󰾪"
         }
     },
     "tray": {
-        "spacing": 20
+        "spacing": 12
     },
     "clock": {
         "format": "{:%a %d %b  %H:%M}",
@@ -54,16 +60,15 @@
     },
     "battery": {
         "states": {
-            "warning": 30,
-            "critical": 15
+            "low": 20,
+            "critical": 10
         },
         "format": "{icon}",
-        "format-discharging-warning": "{icon} {capacity}%",
+        "format-discharging-low": "{icon} {capacity}%",
         "format-discharging-critical": "󰂃 {capacity}%",
         "format-charging": "",
         "format-plugged": "",
         "tooltip-format": "Battery: {capacity}% ({timeTo})",
-        "on-click": "$HOME/.config/waybar/popup.sh power",
         "format-icons": ["", "", "", "", ""]
     },
     "network": {
@@ -102,7 +107,9 @@
             "car": "",
             "default": ["", "", ""]
         },
-        "on-click": "$HOME/.config/waybar/popup.sh volume"
+        "scroll-step": 5,
+        "on-click": "$HOME/.config/waybar/popup.sh volume",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "custom/power": {
         "format": "",
@@ -114,7 +121,7 @@
             "reboot": "systemctl reboot",
             "suspend": "systemctl suspend",
             "lock": "loginctl lock-session",
-            "logout": "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
+            "logout": "if command -v hyprshutdown >/dev/null 2>&1; then exec hyprshutdown; else exec hyprctl dispatch 'hl.dsp.exit()'; fi"
         }
     }
 }
