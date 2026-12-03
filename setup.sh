@@ -89,6 +89,8 @@ hyprland              hypr/input.lua                            $config_dir/hypr
 hyprland              hypr/binds.lua                            $config_dir/hypr/binds.lua
 hyprland              hypr/windows.lua                          $config_dir/hypr/windows.lua
 hyprland              hypr/screenshot.sh                        $config_dir/hypr/screenshot.sh
+brightnessctl         hypr/brightness.sh                        $config_dir/hypr/brightness.sh
+hyprsunset            hypr/nightlight.sh                        $config_dir/hypr/nightlight.sh
 hyprpaper             hypr/hyprpaper.conf                       $config_dir/hypr/hyprpaper.conf
 hyprpaper             wallpapers                                $HOME/Pictures/wallpapers
 hypridle              hypr/hypridle.conf                        $config_dir/hypr/hypridle.conf

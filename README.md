@@ -78,6 +78,8 @@ It is safe to rerun at any time.
 | `Print` or `SUPER + SHIFT + S` | Screenshot an area (saved to `~/Pictures/Screenshots` and copied) |
 | `SHIFT + Print` | Screenshot the whole screen (saved to `~/Pictures/Screenshots` and copied) |
 | `ALT + SHIFT` | Switch keyboard layout (English / Arabic) |
+| Brightness keys / `SHIFT +` brightness keys | Brightness in 5% / 1% steps |
+| `SUPER +` brightness keys | Night light cooler / warmer |
 
 Fullscreen apps get their own workspace, whether they launch fullscreen or
 enter it later. Exiting fullscreen returns the window to its original workspace.
@@ -92,10 +94,14 @@ closes it: the Arch logo opens the launcher, the clock a calendar, volume
 `wiremix`, Bluetooth `bluetui` and network a Wi-Fi picker. `waybar/popup.sh`
 handles the toggling.
 
+Scroll the brightness icon to adjust it. The moon toggles the night light on
+click, changes its temperature on scroll and returns to the schedule on
+right-click.
+
 ## Night light
 
-`hypr/hyprsunset.conf` defaults to 4500 K from 20:00 to 07:00 (local time).
-Edit the profiles to change the schedule.
+`hypr/hyprsunset.conf` sets 3500 K from 20:00 to 07:00 (local time). Manual
+changes last until the next scheduled switch.
 
 ## Repo hooks
 

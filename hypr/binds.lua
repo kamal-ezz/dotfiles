@@ -6,6 +6,8 @@ local fileManager = "env QT_QPA_PLATFORMTHEME=kde dolphin"
 local menu        = "$HOME/.config/waybar/popup.sh start"
 local browser     = "brave"
 local screenshot  = "$HOME/.config/hypr/screenshot.sh"
+local brightness  = "$HOME/.config/hypr/brightness.sh"
+local nightlight  = "$HOME/.config/hypr/nightlight.sh"
 
 -- Core applications & session
 hl.bind(mainMod .. " + K",         hl.dsp.exec_cmd(terminal))
@@ -66,8 +68,12 @@ hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT
 hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
 hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",                 hl.dsp.exec_cmd(brightness .. " up"),     { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown",               hl.dsp.exec_cmd(brightness .. " down"),   { locked = true, repeating = true })
+hl.bind("SHIFT + XF86MonBrightnessUp",         hl.dsp.exec_cmd(brightness .. " up 1"),   { locked = true, repeating = true })
+hl.bind("SHIFT + XF86MonBrightnessDown",       hl.dsp.exec_cmd(brightness .. " down 1"), { locked = true, repeating = true })
+hl.bind(mainMod .. " + XF86MonBrightnessUp",   hl.dsp.exec_cmd(nightlight .. " cooler"), { locked = true, repeating = true })
+hl.bind(mainMod .. " + XF86MonBrightnessDown", hl.dsp.exec_cmd(nightlight .. " warmer"), { locked = true, repeating = true })
 
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })

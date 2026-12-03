@@ -20,6 +20,14 @@ on-button-middle=dismiss-all
 [urgency=low]
 border-color=#45475a
 
+[app-name=osd]
+anchor=bottom-center
+margin=0,0,64
+width=300
+format=<b>%s</b>
+default-timeout=1500
+history=0
+
 [urgency=critical]
 border-color=#fab387
 default-timeout=0

@@ -72,6 +72,8 @@ button:hover {
 #pulseaudio,
 #tray,
 #custom-power,
+#custom-brightness,
+#custom-nightlight,
 #idle_inhibitor {
     padding: 0 10px;
     color: @text;
@@ -142,7 +144,12 @@ label:focus {
     color: @peach;
 }
 
+#custom-nightlight.on {
+    color: @yellow;
+}
+
 #pulseaudio.muted,
+#custom-nightlight.off,
 #bluetooth.off,
 #bluetooth.disabled {
     color: @overlay0;

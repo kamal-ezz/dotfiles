@@ -8,10 +8,12 @@
     ],
     "modules-center": [
         "clock",
-        "idle_inhibitor"
+        "idle_inhibitor",
+        "custom/nightlight"
     ],
     "modules-right": [
         "hyprland/language",
+        "custom/brightness",
         "pulseaudio",
         "network",
         "bluetooth",
@@ -49,6 +51,26 @@
             "activated": "󰅶",
             "deactivated": "󰾪"
         }
+    },
+    "custom/brightness": {
+        "exec": "$HOME/.config/hypr/brightness.sh status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "format": "{icon}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "on-scroll-up": "$HOME/.config/hypr/brightness.sh up",
+        "on-scroll-down": "$HOME/.config/hypr/brightness.sh down"
+    },
+    "custom/nightlight": {
+        "exec": "$HOME/.config/hypr/nightlight.sh status",
+        "return-type": "json",
+        "interval": 60,
+        "signal": 8,
+        "on-click": "$HOME/.config/hypr/nightlight.sh toggle",
+        "on-click-right": "$HOME/.config/hypr/nightlight.sh auto",
+        "on-scroll-up": "$HOME/.config/hypr/nightlight.sh cooler",
+        "on-scroll-down": "$HOME/.config/hypr/nightlight.sh warmer"
     },
     "tray": {
         "spacing": 12
