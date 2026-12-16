@@ -1,0 +1,13 @@
+[Unit]
+Description=USB connection notifications
+PartOf=graphical-session.target
+After=graphical-session.target mako.service
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.config/hypr/usb_notify.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

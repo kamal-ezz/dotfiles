@@ -1,0 +1,73 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "catppuccin_mocha"
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$cmd_duration\
+$line_break\
+$python\
+$character"""
+
+scan_timeout = 100
+
+[directory]
+format = "[](accent)[󰉋  $path$read_only]($style)[](accent) "
+style = "bold fg:base bg:accent"
+read_only_style = "fg:base bg:accent"
+
+[character]
+success_symbol = "[❯](accent)[❯](pink)[❯](cyan)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](cyan)"
+
+[git_branch]
+format = "[](pink)[ $branch]($style)[](pink) "
+style = "bold fg:base bg:pink"
+
+[git_status]
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](pink)( $ahead_behind$stashed) ]($style)"
+style = "cyan"
+conflicted = "\u200b"
+untracked = "\u200b"
+modified = "\u200b"
+staged = "\u200b"
+renamed = "\u200b"
+deleted = "\u200b"
+stashed = "≡"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "overlay1"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "yellow"
+
+[python]
+format = "[$virtualenv]($style) "
+style = "overlay1"
+detect_extensions = []
+detect_files = []
+
+# Named as in palette.txt
+[palettes.catppuccin_mocha]
+crust = "#11111b"
+mantle = "#181825"
+base = "#1e1e2e"
+surface0 = "#313244"
+surface1 = "#45475a"
+overlay1 = "#7f849c"
+text = "#cdd6f4"
+accent = "#89b4fa"
+pink = "#f5c2e7"
+cyan = "#94e2d5"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+peach = "#fab387"
+red = "#f38ba8"

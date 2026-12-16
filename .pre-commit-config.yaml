@@ -1,0 +1,44 @@
+repos:
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+        # Follow the files a script sources
+        args: [-x]
+
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.14.1-1
+    hooks:
+      - id: shfmt
+        args: [-w, -i, "2"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.0
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  # The configs are linked into place, so Hyprland loads a file as soon as it's
+  # saved: this can't protect the running session, but keeps a broken config
+  # out of the repo (and off other machines).
+  - repo: local
+    hooks:
+      - id: lua-syntax
+        name: Check Lua syntax
+        language: unsupported
+        entry: luac -p
+        files: \.lua$
+
+      - id: qmllint
+        name: Lint QML
+        language: unsupported
+        entry: ./check_qml.sh
+        files: ^(quickshell/.*\.qml|check_qml\.sh)$
+        pass_filenames: false
+
+      - id: palette
+        name: Check colours against palette.txt
+        language: unsupported
+        entry: python3 check_palette.py
+        types: [text]
+        exclude: ^palette\.txt$

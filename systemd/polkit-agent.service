@@ -1,0 +1,14 @@
+# KDE's polkit agent for the Hyprland session: the password prompt for admin
+# actions. Plasma's own unit (plasma-polkit-agent.service) starts before the
+# compositor is up, so under Hyprland it crashes for want of a display.
+[Unit]
+Description=KDE polkit authentication agent
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=dbus
+BusName=org.kde.polkit-kde-authentication-agent-1
+ExecStart=/usr/lib/polkit-kde-authentication-agent-1
+Restart=on-failure

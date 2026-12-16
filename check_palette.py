@@ -1,0 +1,39 @@
+"""Fail on colours that aren't in palette.txt (a pre-commit hook)."""
+
+import re
+import sys
+from pathlib import Path
+
+PALETTE = Path(__file__).with_name("palette.txt")
+# Six hex digits, then an optional alpha
+HEX = r"([0-9A-Fa-f]{6})(?:[0-9A-Fa-f]{2})?"
+FORMS = [
+    # #rrggbb, in most configs and in QML
+    re.compile(rf"#{HEX}\b"),
+    # Hyprland's and hyprlock's rgb(rrggbb) and rgba(rrggbbaa)
+    re.compile(rf"\brgba?\({HEX}\)"),
+    # A bare key=rrggbbaa (fuzzel, hypr/battery.sh). It has to have a letter,
+    # so a plain number isn't taken for a colour.
+    re.compile(rf"=\s*(?=[0-9]*[A-Fa-f]){HEX}\s*$"),
+]
+
+
+def main(paths):
+    palette = set(re.findall(r"^\w+\s+#([0-9a-f]{6})$", PALETTE.read_text(), re.M))
+    strays = 0
+    for path in paths:
+        try:
+            lines = Path(path).read_text().splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for number, line in enumerate(lines, 1):
+            for form in FORMS:
+                for match in form.finditer(line):
+                    if match.group(1).lower() not in palette:
+                        print(f"{path}:{number}: {match.group(0).strip('= ')} is not in palette.txt")
+                        strays += 1
+    return 1 if strays else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

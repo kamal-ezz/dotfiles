@@ -1,0 +1,14 @@
+[Unit]
+Description=Moonlight desktop shell
+PartOf=graphical-session.target
+After=graphical-session.target
+Before=xdg-desktop-autostart.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/qs --no-duplicate
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=wayland-session-xdg-autostart@hyprland.desktop.target

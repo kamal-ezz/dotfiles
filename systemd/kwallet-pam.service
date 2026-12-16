@@ -1,0 +1,31 @@
+# Unlocks KWallet with the login password under Hyprland, as Plasma's own
+# plasma-kwallet-pam.service does in Plasma.
+#
+# At login, pam_kwallet starts the wallet (ksecretd) with the password, but it
+# only joins the session once pam_kwallet_init hands it the session's
+# environment. Plasma does that from its own startup, and the autostart entry
+# is marked X-systemd-skip, so under Hyprland nothing did: the first app to ask
+# for a secret then started a second, locked wallet, which asked for the
+# password.
+#
+# The wallet connects to the display as soon as it gets the environment, so
+# this has to wait for Hyprland: run earlier, the wallet found no display and
+# crashed. setup.sh adds it to UWSM's Hyprland autostart target, after the
+# compositor is up; it runs before the autostarted apps, which might ask for a
+# secret.
+
+[Unit]
+Description=Unlock KWallet with the login password
+PartOf=graphical-session.target
+After=graphical-session.target
+Before=xdg-desktop-autostart.target
+# PAM_KWALLET5_LOGIN: the wallet pam_kwallet started is waiting.
+ConditionEnvironment=PAM_KWALLET5_LOGIN
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/pam_kwallet_init
+# Don't let a stuck socket hold up the session.
+TimeoutStartSec=5
+Slice=background.slice

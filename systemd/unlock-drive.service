@@ -1,0 +1,14 @@
+# The passphrase prompt for encrypted drives in Dolphin, in place of Plasma's
+# (hypr/unlock_drive.py).
+[Unit]
+Description=Encrypted drive passphrase prompt
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=dbus
+BusName=org.kde.kded6
+ExecStart=/usr/bin/python3 %h/.config/hypr/unlock_drive.py
+Restart=on-failure
+RestartSec=2

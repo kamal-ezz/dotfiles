@@ -1,0 +1,224 @@
+/* ReGreet in Catppuccin Mocha, styled like hyprlock: the big clock over the
+   date at the top, and below it a dark card where only what has focus takes
+   the accent, as Hyprland's window borders do. ReGreet's layout is fixed in
+   its code, so all of this is CSS over GTK's dark Adwaita.
+
+   The widget tree: window > overlay > picture (the wallpaper), then
+   frame (the login card), frame (the clock), box (notifications over the
+   Reboot and Power Off buttons). */
+
+@define-color crust    #11111b;
+@define-color mantle   #181825;
+@define-color base     #1e1e2e;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color overlay0 #6c7086;
+@define-color overlay1 #7f849c;
+@define-color subtext  #bac2de;
+@define-color text     #cdd6f4;
+@define-color lavender #b4befe;
+@define-color accent   #89b4fa;
+@define-color peach    #fab387;
+@define-color red      #f38ba8;
+
+window {
+  background-color: @crust;
+  color: @text;
+}
+
+/* The clock: no frame, just the time and date, as hyprlock shows them. */
+overlay > frame.background:nth-child(3) {
+  margin-top: 190px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+frame > label {
+  color: @text;
+}
+
+/* The login card, just under the clock: together they sit a little above
+   the middle of the screen. */
+overlay > frame.background:nth-child(2) {
+  margin-top: 100px;
+  padding: 10px 14px 6px;
+  background-color: alpha(@crust, 0.72);
+  border: 1px solid alpha(@overlay0, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px alpha(@crust, 0.4);
+}
+
+/* "Welcome back", then greetd's prompts. */
+grid > label:first-child {
+  color: @text;
+  font-size: 15pt;
+}
+
+/* "User:", "Session:", "Password:" */
+grid > label {
+  color: @overlay1;
+  font-size: 11pt;
+}
+
+/* Fields: hyprlock's input, a pill with its accent ring on focus. */
+entry,
+combobox button.combo {
+  min-height: 44px;
+  padding: 0 14px;
+  background-color: alpha(@base, 0.85);
+  background-image: none;
+  border: 2px solid @surface1;
+  border-radius: 999px;
+  box-shadow: none;
+  outline-width: 0;
+  color: @text;
+  caret-color: @accent;
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+combobox button.combo:hover,
+entry:hover {
+  border-color: @overlay0;
+}
+
+entry:focus-within,
+combobox button.combo:focus-visible,
+combobox button.combo:checked {
+  border-color: @accent;
+  background-color: alpha(@base, 0.95);
+}
+
+entry > text > selection {
+  background-color: alpha(@accent, 0.35);
+  color: @text;
+}
+
+entry > image {
+  color: @overlay1;
+}
+
+entry > image:hover {
+  color: @text;
+}
+
+/* The pencils that switch to typing a user or a session. */
+grid > button.toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @overlay1;
+  transition: all 180ms ease-out;
+}
+
+grid > button.toggle:hover {
+  background-color: alpha(@surface0, 0.7);
+  color: @text;
+}
+
+grid > button.toggle:checked {
+  border-color: alpha(@accent, 0.6);
+  color: @accent;
+}
+
+/* Cancel and Login. */
+grid > box > button {
+  min-height: 40px;
+  padding: 0 22px;
+  background: none;
+  background-image: none;
+  border: 2px solid @surface1;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @subtext;
+  font-weight: 600;
+  transition: all 180ms ease-out;
+}
+
+grid > box > button:hover {
+  background-color: alpha(@surface0, 0.7);
+  color: @text;
+}
+
+grid > box > button.suggested-action {
+  background-color: @accent;
+  background-image: none;
+  border-color: @accent;
+  color: @crust;
+}
+
+grid > box > button.suggested-action:hover {
+  background-color: @lavender;
+  border-color: @lavender;
+}
+
+grid > box > button:disabled {
+  opacity: 0.4;
+}
+
+button:focus-visible {
+  outline: 2px solid @lavender;
+  outline-offset: 2px;
+}
+
+/* Reboot and Power Off: quiet pills that only colour on hover. */
+overlay > box > box > button {
+  min-height: 34px;
+  padding: 0 18px;
+  background-color: alpha(@crust, 0.55);
+  background-image: none;
+  border: 1px solid alpha(@overlay0, 0.5);
+  border-radius: 999px;
+  box-shadow: none;
+  color: @subtext;
+  font-size: 10pt;
+  transition: all 180ms ease-out;
+}
+
+overlay > box > box > button:first-child:hover {
+  border-color: alpha(@peach, 0.7);
+  color: @peach;
+}
+
+overlay > box > box > button:last-child:hover {
+  border-color: alpha(@red, 0.7);
+  color: @red;
+}
+
+/* Notifications, such as a wrong password. */
+infobar > revealer > box {
+  background-color: alpha(@crust, 0.8);
+  border: 1px solid @surface1;
+  border-radius: 12px;
+  color: @text;
+}
+
+infobar.error > revealer > box {
+  border-color: alpha(@red, 0.7);
+  color: @red;
+}
+
+/* The user and session lists. */
+popover > contents {
+  background-color: @mantle;
+  border: 1px solid @surface1;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px alpha(@crust, 0.6);
+  color: @text;
+}
+
+popover :hover,
+popover :selected {
+  background-color: alpha(@accent, 0.18);
+}
+
+tooltip {
+  background-color: @crust;
+  border: 1px solid @surface1;
+  border-radius: 6px;
+  color: @text;
+}

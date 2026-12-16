@@ -1,0 +1,14 @@
+[Unit]
+Description=Notification log for the bar's notification center
+PartOf=graphical-session.target
+After=graphical-session.target mako.service
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.config/quickshell/notification_log.py
+# It exits when mako restarts, to follow the new one.
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

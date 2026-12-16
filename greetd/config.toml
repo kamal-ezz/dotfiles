@@ -1,0 +1,11 @@
+# greetd, the login manager. It runs ReGreet in Sway, a kiosk compositor,
+# as Arch's greeter user; ReGreet then starts the session picked there
+# (Hyprland through UWSM). setup.sh copies this to /etc/greetd.
+
+[terminal]
+vt = 1
+
+[default_session]
+# Session overrides are visible only to the greeter.
+command = "env XDG_DATA_DIRS=/etc/greetd/data:/usr/share sway --config /etc/greetd/sway.conf"
+user = "greeter"

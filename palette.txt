@@ -1,0 +1,49 @@
+# Catppuccin Mocha: every colour these configs use, by name. Theme.qml,
+# regreet.css, starship.toml and hypr/appearance.lua name them so too, and
+# check_palette.py, a pre-commit hook, fails on a colour that isn't here.
+# The names are Catppuccin's, but for accent (its Blue), cyan (Teal) and
+# subtext (Subtext 1).
+# An alpha suffix is fine: #1e1e2ee6 is base, 90% opaque.
+
+# Backgrounds, darkest first, up to the text
+crust     #11111b
+mantle    #181825
+base      #1e1e2e
+surface0  #313244
+surface1  #45475a
+surface2  #585b70
+overlay0  #6c7086
+overlay1  #7f849c
+overlay2  #9399b2
+subtext0  #a6adc8
+subtext   #bac2de
+text      #cdd6f4
+
+# Accents
+accent    #89b4fa
+lavender  #b4befe
+pink      #f5c2e7
+cyan      #94e2d5
+green     #a6e3a1
+yellow    #f9e2af
+peach     #fab387
+red       #f38ba8
+
+# The terminals' bright colours (9 to 14), as in Ghostty's theme
+bright_accent  #aeccfc
+bright_pink    #f398da
+bright_cyan    #b1eae1
+bright_green   #c2ecbf
+bright_yellow  #fcd682
+bright_red     #f7aec2
+
+# Diffs (git/config's delta): removed and added lines, and the changed words
+diff_red           #34293a
+diff_red_strong    #53394c
+diff_green         #2c3239
+diff_green_strong  #404f4a
+
+# Corner radii, by what they round:
+#   6     windows, the bar and its panels, and controls inside the cards below
+#   12    floating cards: notifications, the launcher, the login card
+#   pill  the lock and login screens' fields and buttons

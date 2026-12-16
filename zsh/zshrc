@@ -1,0 +1,87 @@
+# Keep command history for autosuggestions.
+HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt APPEND_HISTORY HIST_IGNORE_DUPS
+
+# Initialize fnm and switch Node versions when entering a project.
+if (( $+commands[fnm] )); then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
+autoload -Uz compinit
+compinit
+zstyle ':completion:*' menu select
+
+if (( $+commands[starship] )); then
+  # Embedded terminals can draw Powerline caps shorter than the cell background.
+  # Keep the rounded prompt in Ghostty, Kitty and tmux.
+  remove_powerline_caps() {
+    sed -E \
+      -e 's/\[\]\((accent|pink)\)\[/[ /g' \
+      -e 's/\]\(\$style\)\[\]\((accent|pink)\)/ ]($style)/g' "$1"
+  }
+
+  () {
+    local config="${XDG_CONFIG_HOME:-$HOME/.config}/starship.toml"
+    local cache="${XDG_CACHE_HOME:-$HOME/.cache}/starship-embedded.toml"
+    [[ $STARSHIP_CONFIG == "$cache" ]] && unset STARSHIP_CONFIG
+    [[ -z $STARSHIP_CONFIG && -r $config ]] || return
+    case $TERM in
+      xterm-ghostty|xterm-kitty|tmux*|screen*) return ;;
+    esac
+    if [[ ! -f $cache || $config -nt $cache ]]; then
+      mkdir -p "${cache:h}" || return
+      remove_powerline_caps "$config" > "$cache.$$" &&
+        mv -f "$cache.$$" "$cache" || return
+    fi
+    export STARSHIP_CONFIG="$cache"
+  }
+  unfunction remove_powerline_caps
+  eval "$(starship init zsh)"
+fi
+
+if [[ -r /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
+# Load syntax highlighting after the other ZLE setup.
+if [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+
+# bun, if installed (its installer puts it in ~/.bun), and its completions.
+if [[ -d "$HOME/.bun" ]]; then
+  export BUN_INSTALL="$HOME/.bun"
+  path=("$BUN_INSTALL/bin" $path)
+  [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
+fi
+
+# eza in place of ls: folders first, with icons (the terminals use a Nerd
+# Font) when the output is a terminal.
+if (( $+commands[eza] )); then
+  alias ls='eza --group-directories-first --icons=auto'
+  alias ll='ls -l --git --time-style=relative'   # long, with each file's git status
+  alias la='ll -a'                               # long, hidden files too
+  alias lt='ls --tree --level=2'                 # tree, two levels deep
+fi
+
+# Leave room for the hardware details in narrow panes.
+if (( $+commands[fastfetch] )); then
+  fastfetch() {
+    if [[ -t 1 ]] && (( COLUMNS > 0 && COLUMNS < 80 )); then
+      command fastfetch --logo none "$@"
+    else
+      command fastfetch "$@"
+    fi
+  }
+fi
+
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+fi
+
+export PATH="$PATH:$HOME/go/bin"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
