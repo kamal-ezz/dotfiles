@@ -326,6 +326,7 @@ link_configs() {
 zsh                   zsh/zshrc                                 $HOME/.zshrc
 zsh                   zsh/zshenv                                $HOME/.zshenv
 ghostty               ghostty/config.ghostty                    $config_dir/ghostty/config.ghostty
+ghostty               ghostty/tabs.css                          $config_dir/ghostty/tabs.css
 kitty                 kitty.conf                                $config_dir/kitty/kitty.conf
 kitty                 catppuccin-mocha.conf                     $config_dir/kitty/catppuccin-mocha.conf
 tmux                  .tmux.conf                                $HOME/.tmux.conf

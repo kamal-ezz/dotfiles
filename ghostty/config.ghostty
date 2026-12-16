@@ -5,6 +5,8 @@ theme = Catppuccin Mocha
 background-opacity = 0.9
 # Tabs take the theme's colours too.
 window-theme = ghostty
+gtk-wide-tabs = false
+gtk-custom-css = tabs.css
 
 # The Mono variant keeps Nerd Font icons one cell wide, so columns line up.
 font-family = JetBrainsMono Nerd Font Mono
