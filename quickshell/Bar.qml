@@ -45,19 +45,23 @@ PanelWindow {
         Repeater {
             model: [1,2,3,4,5].concat(Hyprland.workspaces.values.map(w => w.id).filter(n => n > 5).sort((a,b) => a-b))
             delegate: Action {
-                id: dot
                 required property int modelData
                 readonly property var ws: Hyprland.workspaces.values.find(w => w.id === modelData)
                 readonly property bool current: bar.monitor?.activeWorkspace?.id === modelData
-                width: current ? 40 : 18
-                Behavior on width { NumberAnimation { duration: 180 } }
+                readonly property bool highlighted: current || !!ws?.urgent
+                readonly property bool occupied: (ws?.toplevels.values.length ?? 0) > 0
+                width: Math.max(28, implicitWidth)
+                height: 24
+                anchors.verticalCenter: parent.verticalCenter
+                radius: 7
+                compact: true
+                text: String(modelData)
+                bold: highlighted || occupied
+                ink: highlighted ? Theme.crust : hovered || occupied ? Theme.text : Theme.overlay2
+                color: ws?.urgent ? Theme.red : current ? Theme.accent
+                     : hovered ? Theme.surface1 : "transparent"
+                Behavior on color { ColorAnimation { duration: 140 } }
                 onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + modelData + " })")
-                Rectangle {
-                    anchors.centerIn: parent
-                    height: 10; width: parent.width - 8; radius: 5
-                    color: dot.ws?.urgent ? Theme.red : dot.hovered ? Theme.green : dot.current ? Theme.accent
-                         : dot.ws?.toplevels.values.length ? Theme.pink : Theme.surface2
-                }
             }
         }
     }
