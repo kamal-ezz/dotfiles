@@ -12,12 +12,11 @@ PanelWindow {
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onClicked: Desktop.close() }
     Rectangle {
         id: frame
-        y: 8
+        readonly property bool centered: Desktop.page === "wallpaper"
+        y: centered ? (parent.height - height) / 2 : 8
         width: Math.min(parent.width - 16, (content.width || 340) + 32)
         height: Math.min(parent.height - 16, content.implicitHeight + 28)
-        // Under what opened it: wallpapers on the left, the calendar in the
-        // middle, the rest on the right
-        x: ({wallpaper: 8, calendar: (parent.width - width) / 2})[Desktop.page] ?? parent.width - width - 8
+        x: centered || Desktop.page === "calendar" ? (parent.width - width) / 2 : parent.width - width - 8
         radius: Theme.windowRadius
         color: Qt.alpha(Theme.base, .94)
         border.width: 2; border.color: Theme.accent

@@ -12,4 +12,4 @@ Review `setup.sh` before running `./setup.sh`. It can upgrade the system,
 switch the login manager to greetd, change your shell and default apps,
 and move existing configs to timestamped backups. Helium needs `paru` or `yay`.
 
-Put wallpapers in `~/Pictures/Wallpapers` and press **Super + Shift + W**.
+Put wallpapers in `~/Pictures/Wallpapers`. Right-click an empty area of the desktop or press **Super + W** to open the wallpaper picker. **Super + Shift + W** toggles Night Light.

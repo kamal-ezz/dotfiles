@@ -38,9 +38,8 @@ PanelWindow {
             text: ""
             size: 19
             ink: Theme.accent
-            tip: "Applications · Right-click for wallpapers"
+            tip: "Applications"
             onClicked: bar.open("start")
-            onSecondary: bar.open("wallpaper")
         }
         Repeater {
             model: [1,2,3,4,5].concat(Hyprland.workspaces.values.map(w => w.id).filter(n => n > 5).sort((a,b) => a-b))
@@ -172,6 +171,20 @@ PanelWindow {
             height: 26; y: 3
             fill: Theme.surface0; ink: Theme.accent; text: ""
             onClicked: bar.open("power")
+        }
+    }
+    // Above hyprpaper, below application windows.
+    PanelWindow {
+        screen: bar.screen
+        anchors { top: true; bottom: true; left: true; right: true }
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Bottom
+        WlrLayershell.namespace: "moonlight-desktop"
+        color: "transparent"
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: bar.open("wallpaper")
         }
     }
     Loader {

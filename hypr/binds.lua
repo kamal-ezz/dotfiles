@@ -18,7 +18,7 @@ hl.bind(mainMod .. " + T",         hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F",         hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SPACE",     hl.dsp.exec_cmd(shell .. "start"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(shell .. "wallpaper"))
+hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(shell .. "wallpaper"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(shell .. "clipboard"))
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mainMod .. " + M",         hl.dsp.exec_cmd(session .. " logout"))
@@ -35,7 +35,7 @@ hl.bind("F11",                     hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("makoctl dismiss"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl dismiss --all"))
 hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd(dnd .. " toggle"))
-hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(nightlight .. " toggle"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(nightlight .. " toggle"))
 
 -- Arrows: focus, SHIFT moves the window, CTRL resizes it.
 local resizeStep = 40
