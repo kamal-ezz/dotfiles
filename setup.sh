@@ -539,6 +539,15 @@ replace_uosc() {
   fi
 }
 
+# uosc groups all three window controls. Keep its native close button and
+# let the title bar handle positioning, clicks and fading.
+configure_uosc_buttons() {
+  local bar="$1/elements/TopBar.lua"
+  grep -Fq 'self.buttons = {close}' "$bar" && return 0
+  sed -i "s/self\.buttons = options\.top_bar_controls == 'left' and {close, max, min} or {min, max, close}/self.buttons = {close}/" "$bar" &&
+    grep -Fq 'self.buttons = {close}' "$bar"
+}
+
 fetch_mpv_scripts() {
   local mpv_dir="$config_dir/mpv" tmp
   [[ ${1:-} == --image ]] || command_available mpv "uosc and thumbfast" || return 0
@@ -559,6 +568,7 @@ fetch_mpv_scripts() {
       sha256sum --quiet -c <<<"$uosc_sha256  $tmp/uosc.zip" &&
       unzip -q "$tmp/uosc.zip" -d "$tmp" &&
       [[ -s "$tmp/scripts/uosc/main.lua" ]] &&
+      configure_uosc_buttons "$tmp/scripts/uosc" &&
       printf '%s\n' "$uosc_version" >"$tmp/scripts/uosc/.version" &&
       install -Dm644 -t "$mpv_dir/fonts" -- "$tmp"/fonts/* &&
       replace_uosc "$tmp/scripts/uosc" "$mpv_dir/scripts/uosc"; then
@@ -568,6 +578,9 @@ fetch_mpv_scripts() {
       record_failure
     fi
     rm -rf -- "$tmp"
+  elif ! configure_uosc_buttons "$mpv_dir/scripts/uosc"; then
+    printf 'Could not configure uosc window controls\n' >&2
+    record_failure
   fi
 
   if [[ ! -s "$mpv_dir/scripts/thumbfast.lua" || "$(cat "$mpv_dir/scripts/.thumbfast-version" 2>/dev/null)" != "$thumbfast_commit" ]]; then
