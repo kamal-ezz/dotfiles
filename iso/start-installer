@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ $EUID == 0 && -d /sys/firmware/efi && -f /run/archiso/bootmnt/arch/x86_64/airootfs.sfs ]]
+for socket in /run/user/"$(id -u live)"/wayland-*; do
+  [[ -S $socket ]] || continue
+  export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland
+  # Only one installer may configure the live overlay at a time.
+  exec 9>/run/arch-installer.lock
+  flock -n 9 || exit 1
+  desktop=$(runuser -u live -- /usr/bin/kdialog --title "Install Arch Linux" \
+    --radiolist "Choose the desktop for the installed system" \
+    hyprland "Hyprland with Quickshell" on kde "KDE Plasma" off) || exit 1
+  case "$desktop" in
+    hyprland|kde) ;;
+    *) exit 1 ;;
+  esac
+  # Accept a previous choice when reopening a cancelled installer.
+  python - "$desktop" <<'PY'
+import sys
+from pathlib import Path
+import yaml
+
+path = Path("/etc/calamares/modules/shellprocess.conf")
+config = yaml.safe_load(path.read_text())
+command = "/usr/local/lib/prepare-target"
+allowed = [[command], [command + " hyprland"], [command + " kde"]]
+if config.get("dontChroot") is not False or config.get("script") not in allowed:
+    raise SystemExit("Unexpected Calamares target configuration")
+config["script"] = [command + " " + sys.argv[1]]
+temp = path.with_suffix(".tmp")
+temp.write_text(yaml.safe_dump(config, sort_keys=False))
+temp.replace(path)
+if yaml.safe_load(path.read_text()) != config:
+    raise SystemExit("Could not verify the Calamares desktop selection")
+PY
+  /usr/bin/calamares
+  exit 0
+done
+echo "No live Wayland display found." >&2
+exit 1

@@ -86,7 +86,10 @@ session_service() {
 
 # The packages these configs use, from Arch's repos. setup.sh installs what's
 # missing. One per line.
-mapfile -t packages < <(
+# The ISO builder sources this file and uses the Hyprland defaults.
+desktop=hyprland
+kde_packages=(plasma-meta plasma-login-manager)
+mapfile -t hyprland_packages < <(
   grep -Ev '^[[:space:]]*(#|$)' <<'PACKAGES'
 # The file chooser, Qt apps' theme, the polkit agent, and KWallet unlocked by
 # the login password. Not xdg-desktop-portal-kde or plasma-integration: on
@@ -94,23 +97,9 @@ mapfile -t packages < <(
 xdg-desktop-portal-gtk
 qt6ct
 polkit-kde-agent
-kwallet
-kwallet-pam
-kwalletmanager
 # Dolphin's "Open With" list: the menu file KDE finds apps through (see
 # XDG_MENU_PREFIX in uwsm/env-hyprland)
 archlinux-xdg-menu
-
-# System services behind the bar's panels: network, Bluetooth, sound, battery
-# and power profiles; udisks2 mounts drives in Dolphin
-networkmanager
-bluez
-bluez-utils
-pipewire
-pipewire-pulse
-upower
-power-profiles-daemon
-udisks2
 
 # Login screen: greetd running ReGreet in Sway, its background made with
 # ImageMagick
@@ -130,32 +119,51 @@ hyprsunset
 xdg-desktop-portal-hyprland
 # Sets X11 apps' scale (Xft.dpi): see hypr/hyprland.lua
 xorg-xrdb
-# GTK's settings: theme_gtk_apps below, and hypr/hyprland.lua
-gsettings-desktop-schemas
-dconf
 
 # Bar, launcher, notifications and popups
 quickshell
 # WebP wallpapers in the picker
 qt6-imageformats
-jq
-xdg-user-dirs
 fuzzel
 mako
 libnotify
 # BlueZ pairing agent and USB device notifications
 python-gobject
 python-pyudev
-xdg-utils
 
 # Hardware keys, screenshots and clipboard
-wireplumber
 brightnessctl
-playerctl
 grim
 slurp
-wl-clipboard
 cliphist
+
+PACKAGES
+)
+
+mapfile -t common_packages < <(
+  grep -Ev '^[[:space:]]*(#|$)' <<'PACKAGES'
+# System services behind the bar's panels: network, Bluetooth, sound, battery
+# and power profiles; udisks2 mounts drives in Dolphin
+networkmanager
+bluez
+bluez-utils
+pipewire
+pipewire-pulse
+upower
+power-profiles-daemon
+udisks2
+
+wireplumber
+xdg-utils
+xdg-user-dirs
+wl-clipboard
+jq
+playerctl
+gsettings-desktop-schemas
+dconf
+kwallet
+kwallet-pam
+kwalletmanager
 
 # Apps (Helium, the browser, is in aur_packages below). mpv-mpris lets the
 # media keys (playerctl) reach mpv; unzip unpacks mpv's interface, uosc, in
@@ -164,10 +172,20 @@ ghostty
 kitty
 mpv
 mpv-mpris
+fnm
+zathura
+zathura-pdf-poppler
 curl
 unzip
 # AppImages load libfuse.so.2 (FUSE 2): without it they exit at launch
 fuse2
+
+# Games and the Radeon Vulkan drivers (Steam needs multilib).
+steam
+wine
+lutris
+vulkan-radeon
+lib32-vulkan-radeon
 
 # The file manager, Dolphin, with its thumbnails and remote folders
 dolphin
@@ -217,8 +235,20 @@ lua
 qt6-declarative
 PACKAGES
 )
+packages=("${common_packages[@]}" "${hyprland_packages[@]}")
 
-# From the AUR, installed with paru or yay.
+
+# Build Paru as the invoking user. makepkg asks before installing.
+bootstrap_paru() (
+  command -v paru >/dev/null && return 0
+  local dir
+  dir=$(mktemp -d) || return 1
+  trap 'rm -r -- "$dir"' EXIT
+  git clone --depth 1 https://aur.archlinux.org/paru.git "$dir/paru" &&
+    cd "$dir/paru" && makepkg -si
+)
+
+# From the AUR, installed with Paru.
 aur_packages=(helium-browser-bin)
 
 # Packages first, as each link below is skipped while its app is missing.
@@ -228,8 +258,16 @@ aur_packages=(helium-browser-bin)
 # Declining or failing stops setup.sh: going on would link configs whose apps
 # are missing, over ones that work.
 install_packages() {
-  local missing helper output
+  local missing output
   command_available pacman "the packages" || exit 1
+  if ! pacman-conf --repo-list | grep -Fxq multilib; then
+    printf 'Enable [multilib] in /etc/pacman.conf for Steam and rerun setup.\n' >&2
+    exit 1
+  fi
+  command -v paru >/dev/null || packages+=(base-devel)
+  if ! command -v pipx >/dev/null; then
+    packages+=(python-pipx)
+  fi
   # pacman -T returns 127 for missing dependencies. A database error must
   # stop installation instead of looking like an empty package list.
   output=$(pacman -T "${packages[@]}") || [[ $? == 127 ]] || exit 1
@@ -242,16 +280,11 @@ install_packages() {
     fi
   fi
 
+  bootstrap_paru || { record_failure; return; }
   output=$(pacman -T "${aur_packages[@]}") || [[ $? == 127 ]] || exit 1
   mapfile -t missing < <(printf '%s' "$output")
   ((${#missing[@]})) || return 0
-  for helper in paru yay; do
-    command -v "$helper" >/dev/null || continue
-    printf 'Installing from the AUR: %s\n' "${missing[*]}"
-    "$helper" -S --needed "${missing[@]}" || record_failure
-    return 0
-  done
-  printf 'Skipping %s: it needs an AUR helper (paru or yay)\n' "${missing[*]}" >&2
+  paru -S --needed "${missing[@]}" || record_failure
 }
 
 # Arch enables no service on install. These are the ones the bar's panels
@@ -321,7 +354,11 @@ link_configs() {
     else
       printf 'Would link %s\n' "$target"
     fi
-  done <<LINKS
+  done < <(config_links)
+}
+
+config_links() {
+  cat <<LINKS
 # Shell, terminal & CLI
 zsh                   zsh/zshrc                                 $HOME/.zshrc
 zsh                   zsh/zshenv                                $HOME/.zshenv
@@ -339,17 +376,26 @@ btop                  btop/btop.conf                            $config_dir/btop
 btop                  btop/themes/catppuccin-mocha.theme        $config_dir/btop/themes/catppuccin-mocha.theme
 fc-match              fontconfig/fonts.conf                     $config_dir/fontconfig/fonts.conf
 
-# Qt and KDE apps: the cursor for apps that don't get it from Hyprland, and
-# their colours (theme_kde_apps also puts them in kdeglobals, for Dolphin)
-qt6ct                 qt6ct/qt6ct.conf                          $config_dir/qt6ct/qt6ct.conf
-qt6ct                 qt6ct/colors/catppuccin-mocha.conf        $config_dir/qt6ct/colors/catppuccin-mocha.conf
-hyprland              icons/default/index.theme                 $data_dir/icons/default/index.theme
 dolphin               dolphin/CatppuccinMocha.colors            $data_dir/color-schemes/CatppuccinMocha.colors
 
 # GTK apps' colours
 gsettings             gtk/gtk.css                               $config_dir/gtk-3.0/gtk.css
 gsettings             gtk/gtk.css                               $config_dir/gtk-4.0/gtk.css
 
+# mpv
+mpv                   mpv/mpv.conf                              $config_dir/mpv/mpv.conf
+mpv                   mpv/input.conf                            $config_dir/mpv/input.conf
+mpv                   mpv/script-opts/uosc.conf                 $config_dir/mpv/script-opts/uosc.conf
+mpv                   mpv/scripts/playlists.lua                 $config_dir/mpv/scripts/playlists.lua
+mpv                   mpv/scripts/desktop.lua                   $config_dir/mpv/scripts/desktop.lua
+LINKS
+  [[ $desktop == hyprland ]] || return 0
+  cat <<LINKS
+# Qt and KDE apps: the cursor for apps that don't get it from Hyprland, and
+# their colours (theme_kde_apps also puts them in kdeglobals, for Dolphin)
+qt6ct                 qt6ct/qt6ct.conf                          $config_dir/qt6ct/qt6ct.conf
+qt6ct                 qt6ct/colors/catppuccin-mocha.conf        $config_dir/qt6ct/colors/catppuccin-mocha.conf
+hyprland              icons/default/index.theme                 $data_dir/icons/default/index.theme
 # Hyprland
 hyprland              hypr/hyprland.lua                         $config_dir/hypr/hyprland.lua
 hyprland              hypr/appearance.lua                       $config_dir/hypr/appearance.lua
@@ -388,12 +434,6 @@ mako                  systemd/usb-notify.service                $config_dir/syst
 fuzzel                systemd/unlock-drive.service              $config_dir/systemd/user/unlock-drive.service
 fuzzel                fuzzel/fuzzel.ini                         $config_dir/fuzzel/fuzzel.ini
 mako                  mako/config                               $config_dir/mako/config
-
-# mpv
-mpv                   mpv/mpv.conf                              $config_dir/mpv/mpv.conf
-mpv                   mpv/input.conf                            $config_dir/mpv/input.conf
-mpv                   mpv/script-opts/uosc.conf                 $config_dir/mpv/script-opts/uosc.conf
-mpv                   mpv/scripts/playlists.lua                 $config_dir/mpv/scripts/playlists.lua
 LINKS
 }
 
@@ -401,14 +441,35 @@ LINKS
 # The greeter files are copied as root and the two directories are linked whole.
 check_sources() {
   local source
+  local sources=(nvim/init.lua)
   link_configs "$1"
-  for source in greetd/{config.toml,hidden-session.desktop,pam,regreet.css,regreet.toml,sway.conf} \
-    nvim/init.lua quickshell/{shell.qml,notification_log.py,charge.sh,clipboard.sh,wallpaper.sh}; do
+  if [[ $desktop == hyprland ]]; then
+    sources+=(greetd/{config.toml,hidden-session.desktop,pam,regreet.css,regreet.toml,sway.conf} \
+      wallpapers/851.jpg quickshell/{shell.qml,notification_log.py,charge.sh,clipboard.sh,wallpaper.sh})
+  fi
+  for source in "${sources[@]}"; do
     if [[ ! -s "$repo_dir/$source" ]]; then
       printf 'Missing or empty source: %s\n' "$source" >&2
       record_failure
     fi
   done
+}
+
+# Seed the picker without replacing a user's wallpaper or selection.
+install_wallpaper() {
+  local pictures image
+  pictures=$(xdg-user-dir PICTURES) || { record_failure; return; }
+  image="$pictures/Wallpapers/851.jpg"
+  if [[ ! -e "$image" ]]; then
+    if ! mkdir -p -- "$pictures/Wallpapers" ||
+      ! cp -nT -- "$repo_dir/wallpapers/851.jpg" "$image"; then
+      record_failure
+      return
+    fi
+  fi
+  if [[ ! -e "$wallpaper" ]]; then
+    link_config hyprpaper "$image" "$wallpaper"
+  fi
 }
 
 # KDE apps also take colours, icons and their terminal from kdeglobals, which
@@ -480,7 +541,7 @@ replace_uosc() {
 
 fetch_mpv_scripts() {
   local mpv_dir="$config_dir/mpv" tmp
-  command_available mpv "uosc and thumbfast" || return 0
+  [[ ${1:-} == --image ]] || command_available mpv "uosc and thumbfast" || return 0
   command_available unzip "uosc" || return 0
   mkdir -p -- "$mpv_dir/scripts" || {
     record_failure
@@ -582,7 +643,12 @@ enable_session_services() {
     while read -r command unit target; do
       [[ -z "$command" || "$command" == \#* ]] && continue
       session_service "$command" "$unit" "$target"
-    done <<SERVICES
+    done < <(session_units)
+  fi
+}
+
+session_units() {
+  cat <<SERVICES
 qs                                                  moonlight-shell.service
 hyprpaper                                           hyprpaper.service
 hypridle                                            hypridle.service
@@ -596,7 +662,6 @@ mako                                                notification-log.service
 mako                                                usb-notify.service
 /usr/lib/pam_kwallet_init                           kwallet-pam.service
 SERVICES
-  fi
 }
 
 # The login screen: greetd running ReGreet in Sway, styled like hyprlock
@@ -693,34 +758,115 @@ report_results() {
   fi
 }
 
-main() {
-  if (($#)); then
-    if [[ $# == 1 && $1 == --check ]]; then
-      check_sources --check
-      prune_links --check
-      report_results
-      return 0
+install_yt_dlp() {
+  # curl-cffi provides browser impersonation, Deno handles YouTube challenges.
+  if [[ -d "$(pipx environment --value PIPX_LOCAL_VENVS)/yt-dlp" ]]; then
+    if ! pipx runpip yt-dlp show curl-cffi >/dev/null 2>&1; then
+      pipx inject yt-dlp curl-cffi || record_failure
     fi
-    printf 'Usage: %s [--check]\n' "$0" >&2
-    return 2
+  else
+    pipx install 'yt-dlp[default,curl-cffi,deno]' || record_failure
+  fi
+}
+
+install_node_lts() {
+  local fnm_env version
+  command_available fnm "Node.js LTS" || return 0
+  if ! (fnm_env=$(fnm env --shell bash) &&
+        eval "$fnm_env" &&
+        fnm install --lts --use &&
+        version=$(fnm current) &&
+        fnm default "$version"); then
+    record_failure
+  fi
+}
+
+install_bun() {
+  local dir="${BUN_INSTALL:-$HOME/.bun}"
+  [[ -x "$dir/bin/bun" ]] && return 0
+
+  # Let the installer find Bun after extraction so it skips editing .zshrc.
+  if ! curl -fsSL https://bun.sh/install |
+    BUN_INSTALL="$dir" PATH="$dir/bin:$PATH" SHELL=/bin/zsh bash; then
+    record_failure
+  fi
+}
+
+main() {
+  if [[ $# == 1 && $1 == --plymouth ]]; then
+    sudo bash "$repo_dir/plymouth/install.sh"
+    return $?
+  fi
+  local choice="" check=0 arg
+  for arg in "$@"; do
+    case "$arg" in
+      --check) check=1 ;;
+      --hyprland|--kde)
+        if [[ -n $choice ]]; then
+          printf 'Choose only one desktop.\n' >&2
+          return 2
+        fi
+        choice=${arg#--} ;;
+      *) printf 'Usage: %s [--check] [--hyprland | --kde] or %s --plymouth\n' "$0" "$0" >&2
+         return 2 ;;
+    esac
+  done
+  if ((check)) && [[ -z $choice ]]; then
+    choice=hyprland
+  fi
+  while [[ -z $choice ]]; do
+    printf 'Choose desktop [1] Hyprland or [2] KDE Plasma: ' >&2
+    read -r choice || return 1
+    case "${choice,,}" in
+      1|hyprland) choice=hyprland ;;
+      2|kde|plasma) choice=kde ;;
+      *) printf 'Enter 1 or 2.\n' >&2; choice="" ;;
+    esac
+  done
+  desktop=$choice
+  if [[ $desktop == kde ]]; then
+    packages=("${common_packages[@]}" "${kde_packages[@]}")
+  fi
+  if ((check)); then
+    check_sources --check
+    prune_links --check
+    report_results
+    return 0
   fi
   check_sources --validate
   ((failures == 0)) || report_results
   install_packages
+  install_yt_dlp
+  install_node_lts
+  install_bun
   enable_system_services
   login_shell
   prune_links
   link_configs
+  if [[ $desktop == hyprland ]]; then
+    install_wallpaper
+  fi
   theme_kde_apps
   theme_gtk_apps
   fetch_mpv_scripts
   default_browser
   default_player
-  vscode_password_store
-  enable_session_services
-  login_screen
-  if ((failures == 0)); then
-    remove_sddm
+  if command_available zathura "the PDF reader"; then
+    xdg-mime default org.pwmt.zathura-pdf-poppler.desktop application/pdf || record_failure
+  fi
+  if [[ $desktop == hyprland ]]; then
+    vscode_password_store
+    enable_session_services
+    login_screen
+    if ((failures == 0)); then
+      remove_sddm
+    fi
+  elif ! systemctl is-enabled --quiet plasmalogin.service; then
+    if sudo systemctl enable --force plasmalogin.service; then
+      printf 'Plasma Login Manager will start on the next boot.\n'
+    else
+      record_failure
+    fi
   fi
   report_results
 }

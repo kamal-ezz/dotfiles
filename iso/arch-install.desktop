@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Arch Linux
+Exec=sudo -n /usr/local/bin/start-installer
+Icon=system-software-install
+Categories=System;
+Terminal=false

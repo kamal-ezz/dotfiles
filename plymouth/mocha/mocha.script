@@ -1,0 +1,81 @@
+Window.SetBackgroundTopColor(30/255, 30/255, 46/255);
+Window.SetBackgroundBottomColor(30/255, 30/255, 46/255);
+
+cx = Window.GetX() + Window.GetWidth()/2;
+cy = Window.GetY() + Window.GetHeight()/2;
+arch = Image("arch.png");
+arch = arch.Scale(140, 133);
+logo = Sprite(arch);
+logo.SetPosition(cx - arch.GetWidth()/2, cy - 41 - arch.GetHeight(), 1);
+box = Image("field.png");
+field = Sprite(box);
+field.SetPosition(cx - box.GetWidth()/2, cy + 28, 2);
+dot = Image("dot.png");
+label = Sprite();
+note = Sprite();
+answer = Sprite();
+phase = 0;
+fade = 1;
+count = 0;
+active = 0;
+
+fun centered(sprite, image, y) {
+    sprite.SetImage(image);
+    sprite.SetPosition(cx - image.GetWidth()/2, y - image.GetHeight()/2, 4);
+    sprite.SetOpacity(1);
+}
+
+fun clear_prompt() {
+    global.active = 0;
+    field.SetOpacity(0);
+    label.SetOpacity(0);
+    answer.SetOpacity(0);
+    for (i = 0; i < count; i++) dots[i].SetOpacity(0);
+    global.count = 0;
+}
+
+fun password(prompt, bullets) {
+    if (!active) {
+        centered(label, Image.Text(prompt, 0.804, 0.839, 0.957), cy);
+        field.SetOpacity(1);
+        global.active = 1;
+    }
+    if (bullets > 22) bullets = 22;
+    for (i = bullets; i < count; i++) dots[i].SetOpacity(0);
+    for (i = 0; i < bullets; i++) {
+        if (!dots[i]) global.dots[i] = Sprite(dot);
+        dots[i].SetPosition(cx + (i - (bullets-1)/2)*14 - 6, cy + 46, 3);
+        dots[i].SetOpacity(1);
+    }
+    if (bullets > count) global.fade = 0.25;
+    global.count = bullets;
+}
+
+fun question(prompt, text) {
+    clear_prompt();
+    centered(label, Image.Text(prompt, 0.804, 0.839, 0.957), cy);
+    centered(answer, Image.Text(text, 0.537, 0.706, 0.980), cy + 52);
+}
+
+fun refresh() {
+    global.phase += 0.05;
+    if (active) logo.SetOpacity(1);
+    else logo.SetOpacity(0.85 + 0.15 * Math.Cos(phase));
+    if (count > 0 && fade < 1) {
+        global.fade += 0.15;
+        dots[count-1].SetOpacity(fade);
+    }
+}
+
+fun message(text) {
+    centered(note, Image.Text(text, 0.953, 0.545, 0.659), cy + 110);
+}
+fun hide_message(text) { note.SetOpacity(0); }
+
+clear_prompt();
+Plymouth.SetDisplayNormalFunction(clear_prompt);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayMessageFunction(message);
+Plymouth.SetHideMessageFunction(hide_message);
+Plymouth.SetRefreshFunction(refresh);

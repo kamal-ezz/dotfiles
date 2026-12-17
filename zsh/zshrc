@@ -11,6 +11,9 @@ fi
 
 autoload -Uz compinit
 compinit
+if [[ -n ${BUN_INSTALL:-} && -s "$BUN_INSTALL/_bun" ]]; then
+  source "$BUN_INSTALL/_bun"
+fi
 zstyle ':completion:*' menu select
 
 if (( $+commands[starship] )); then
@@ -48,13 +51,6 @@ fi
 # Load syntax highlighting after the other ZLE setup.
 if [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
   source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-
-# bun, if installed (its installer puts it in ~/.bun), and its completions.
-if [[ -d "$HOME/.bun" ]]; then
-  export BUN_INSTALL="$HOME/.bun"
-  path=("$BUN_INSTALL/bin" $path)
-  [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
 fi
 
 # eza in place of ls: folders first, with icons (the terminals use a Nerd

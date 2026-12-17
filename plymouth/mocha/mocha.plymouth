@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Mocha
+Description=Arch Linux on Catppuccin Mocha
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mocha
+ScriptFile=/usr/share/plymouth/themes/mocha/mocha.script
