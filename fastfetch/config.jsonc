@@ -18,7 +18,7 @@
   },
   "modules": [
     "break",
-    {"type": "title", "key": "  Arch", "format": "{user-name}{#35} @ {#}{host-name}"},
+    {"type": "title", "key": "  CachyOS", "format": "{user-name}{#35} @ {#}{host-name}"},
     {"type": "custom", "key": "▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔", "keyColor": "#585b70"},
     {"type": "os", "key": "  System", "format": "{name} · {arch}"},
     {"type": "kernel", "key": "  Kernel", "format": "{release}"},

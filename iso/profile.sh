@@ -65,6 +65,8 @@ link_config() {
 }
 link_configs
 (( failures == 0 ))
+# The configs are branded for CachyOS. This image is plain Arch.
+sed -i 's/ CachyOS", "format"/ Arch", "format"/' "$skel/.config/fastfetch/config.jsonc"
 install -Dm644 wallpapers/851.jpg "$skel/Pictures/Wallpapers/851.jpg"
 ln -s ../../Pictures/Wallpapers/851.jpg "$skel/.config/hypr/current-wallpaper"
 magick wallpapers/851.jpg "${background_args[@]}" "$root/root/image/greetd/background.jpg"

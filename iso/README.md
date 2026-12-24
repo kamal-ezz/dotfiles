@@ -63,6 +63,4 @@ offline installation. The same virtual disk is reused between runs.
    `out/vm` directory aside with QEMU stopped to keep the first installation.
 
 The installer uses GRUB with a conventional kernel and initramfs on /boot.
-The separate `setup.sh --plymouth` command targets the original laptop's UKI
-layout and should not be run on this installation. The ISO already includes
-the Mocha theme. Secure Boot signing and legacy BIOS are outside this profile.
+The ISO includes the Mocha boot theme. Secure Boot signing and legacy BIOS are outside this profile.

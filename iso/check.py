@@ -38,6 +38,7 @@ for relative in (
     ".config/hypr/hyprland.lua",
     ".config/quickshell/shell.qml",
     ".config/ghostty/config.ghostty",
+    ".config/fish/config.fish",
     ".zshrc",
 ):
     require((skel / relative).is_file(), f"Missing skeleton file {relative}")

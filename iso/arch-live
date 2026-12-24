@@ -3,7 +3,7 @@ set -euo pipefail
 # Greetd runs this only on the ISO's writable overlay.
 [[ -f /run/archiso/bootmnt/arch/x86_64/airootfs.sfs ]]
 if ! id live >/dev/null 2>&1; then
-  useradd -m -s /bin/zsh live
+  useradd -m -s /bin/fish live
   # A locked live account cannot unlock an idle session.
   ln -sfn /dev/null /home/live/.config/systemd/user/hypridle.service
   echo 'hl.bind("SUPER + I", hl.dsp.exec_cmd("sudo -n /usr/local/bin/start-installer"))' >> /home/live/.config/hypr/hyprland.lua
