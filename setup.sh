@@ -82,8 +82,8 @@ main() {
   fetch_mpv_scripts
   default_browser
   default_player
-  if command_available zathura "the PDF reader"; then
-    xdg-mime default org.pwmt.zathura-pdf-poppler.desktop application/pdf || record_failure
+  if command_available okular "the PDF reader"; then
+    xdg-mime default okularApplication_pdf.desktop application/pdf || record_failure
   fi
   if [[ $desktop == hyprland ]]; then
     vscode_password_store

@@ -68,8 +68,7 @@ kitty
 mpv
 mpv-mpris
 fnm
-zathura
-zathura-pdf-poppler
+okular
 curl
 unzip
 fuse2
