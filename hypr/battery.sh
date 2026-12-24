@@ -6,12 +6,9 @@ critical=10
 empty=5
 state="${XDG_RUNTIME_DIR:-/run/user/$UID}/battery-indicator"
 
-# A sideways battery in steps, and a bolt while charging. The bar reads these
-# and the levels above from `battery.sh scale`.
 icons=(    )
 bolt=
 
-# The bar needs the thresholds even before a battery is detected.
 if [[ ${1:-} == scale ]]; then
   jq -nc --argjson low "$low" --argjson critical "$critical" --arg bolt "$bolt" \
     '{$low, $critical, $bolt, icons: $ARGS.positional}' --args "${icons[@]}"
@@ -65,18 +62,12 @@ warn() {
   2) summary="Battery critical" advice="Plug in now." ;;
   3) summary="Battery almost empty" advice="Save your work." ;;
   esac
-  # Keeping awake (the bar's coffee cup) would run the battery down to empty:
-  # each warning turns it off, which the cup shows.
   "$(dirname -- "$0")/keepawake.sh" off
-  # No progress value: mako would draw it as a bar, and the warning would look
-  # like the volume pop-up. The percentage is in the text.
   notify-send --print-id --app-name=Battery --urgency="$urgency" \
     --hint=string:x-canonical-private-synchronous:battery \
     "$(icon Discharging)  $summary" "$capacity% · $advice"
 }
 
-# Plugged in or out. No progress value either, for the same reason as warn().
-# The category gives each its own width in mako/config, to fit the text.
 popup() {
   notify-send --app-name=osd --urgency=low --category="$3" \
     --hint=string:x-canonical-private-synchronous:osd \
@@ -86,13 +77,13 @@ popup() {
 case "${1:-update}" in
 label)
   if ((ac)); then
-    color=a6e3a1
+    color=66e6a8
   elif ((capacity <= critical)); then
-    color=f38ba8
+    color=ff5c8d
   elif ((capacity <= low)); then
-    color=f9e2af
+    color=ffcb6b
   else
-    color=bac2de
+    color=c8c6e8
   fi
   printf '<span foreground="#%s">%s  %s%%</span>\n' "$color" "$(icon)" "$capacity"
   ;;

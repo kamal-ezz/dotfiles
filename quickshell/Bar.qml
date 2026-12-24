@@ -6,6 +6,7 @@ import Quickshell.Hyprland
 import Quickshell.Bluetooth
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
+import Quickshell.Widgets
 
 PanelWindow {
     id: bar
@@ -18,9 +19,6 @@ PanelWindow {
     readonly property var audio: sink?.audio ?? null
     readonly property int volume: Math.round((audio?.volume ?? 0) * 100)
     readonly property var tray: SystemTray.items.values
-    // The tray's icons go inline (the chevron shows and hides them) when up to
-    // seven fit between the clock and the right pill, with the pill's 8 px
-    // margin and a 24 px gap; otherwise the chevron opens them in a grid.
     readonly property bool fits: tray.length <= 7 && (width - center.width) / 2
         > rightPill.width - trayRow.width + tray.length * Theme.trayIconWidth + 8 + 24
     function open(name) { Desktop.toggle(name, screen.name) }
@@ -35,11 +33,17 @@ PanelWindow {
         x: 8; y: 8
         Action {
             width: 34
-            text: ""
+            text: logo.status === Image.Error ? "" : ""
             size: 19
             ink: Theme.accent
             tip: "Applications"
             onClicked: bar.open("start")
+            IconImage {
+                id: logo
+                anchors.centerIn: parent
+                implicitSize: 20
+                source: "file:///usr/share/icons/cachyos.svg"
+            }
         }
         Repeater {
             model: [1,2,3,4,5].concat(Hyprland.workspaces.values.map(w => w.id).filter(n => n > 5).sort((a,b) => a-b))
@@ -173,7 +177,6 @@ PanelWindow {
             onClicked: bar.open("power")
         }
     }
-    // Above hyprpaper, below application windows.
     PanelWindow {
         screen: bar.screen
         anchors { top: true; bottom: true; left: true; right: true }

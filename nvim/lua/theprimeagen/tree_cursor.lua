@@ -6,7 +6,6 @@ local function highlight()
 end
 
 local function update()
-    -- guicursor is global. Leave the command line visible for searches.
     if vim.bo.filetype == "NvimTree" then
         if not previous then
             previous = vim.o.guicursor

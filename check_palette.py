@@ -1,19 +1,12 @@
-"""Fail on colours that aren't in palette.txt (a pre-commit hook)."""
-
 import re
 import sys
 from pathlib import Path
 
 PALETTE = Path(__file__).with_name("palette.txt")
-# Six hex digits, then an optional alpha
 HEX = r"([0-9A-Fa-f]{6})(?:[0-9A-Fa-f]{2})?"
 FORMS = [
-    # #rrggbb, in most configs and in QML
     re.compile(rf"#{HEX}\b"),
-    # Hyprland's and hyprlock's rgb(rrggbb) and rgba(rrggbbaa)
     re.compile(rf"\brgba?\({HEX}\)"),
-    # A bare key=rrggbbaa (fuzzel, hypr/battery.sh). It has to have a letter,
-    # so a plain number isn't taken for a colour.
     re.compile(rf"=\s*(?=[0-9]*[A-Fa-f]){HEX}\s*$"),
 ]
 

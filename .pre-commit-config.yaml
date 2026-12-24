@@ -3,7 +3,6 @@ repos:
     rev: v0.11.0.1-1
     hooks:
       - id: shellcheck
-        # Follow the files a script sources
         args: [-x]
 
   - repo: https://github.com/scop/pre-commit-shfmt
@@ -18,9 +17,6 @@ repos:
       - id: ruff-check
       - id: ruff-format
 
-  # The configs are linked into place, so Hyprland loads a file as soon as it's
-  # saved: this can't protect the running session, but keeps a broken config
-  # out of the repo (and off other machines).
   - repo: local
     hooks:
       - id: lua-syntax

@@ -1,14 +1,10 @@
-# The default terminal (Super + T). Ctrl + Shift + , reloads this file.
-
-theme = Catppuccin Mocha
-# Hyprland blurs what shows through (hypr/appearance.lua).
+theme = Nebula Drift
+selection-foreground = #e2e0fa
 background-opacity = 0.9
-# Tabs take the theme's colours too.
 window-theme = ghostty
 gtk-wide-tabs = false
 gtk-custom-css = tabs.css
 
-# The Mono variant keeps Nerd Font icons one cell wide, so columns line up.
 font-family = JetBrainsMono Nerd Font Mono
 
 window-padding-x = 12

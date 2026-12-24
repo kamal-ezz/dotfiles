@@ -1,7 +1,5 @@
 local cmd = { "tailwindcss-language-server", "--stdio" }
 
--- Include the server's child processes in the limit. A V8 heap limit alone
--- does not cover native allocations or file buffers.
 if vim.fn.executable("systemd-run") == 1 and vim.fn.executable("systemctl") == 1
     and vim.uv.fs_stat((vim.env.XDG_RUNTIME_DIR or "") .. "/systemd/private") then
     cmd = vim.list_extend({
@@ -10,7 +8,6 @@ if vim.fn.executable("systemd-run") == 1 and vim.fn.executable("systemctl") == 1
     }, cmd)
 end
 
--- A Git root alone is not evidence that a project uses Tailwind.
 local function project_root(buf, on_dir)
     local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(buf))
     while dir and dir ~= "" do

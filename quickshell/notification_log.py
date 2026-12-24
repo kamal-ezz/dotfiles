@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Collect Mako history and handle notification actions under the same file lock."""
 
 import fcntl
 import json
@@ -12,11 +11,8 @@ from pathlib import Path
 
 LOG = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}") / "notification-log.json"
 LIMIT = 50
-# Notifications that aren't worth keeping: the volume and brightness bubbles.
 SKIP_APPS = {"osd"}
-# Hints that make a notification replace an earlier one from the same app.
 STACK_HINTS = ("x-canonical-private-synchronous", "x-dunst-stack-tag")
-# NotificationClosed reason: the app withdrew it, so it no longer applies.
 CLOSED_BY_APP = 3
 
 
@@ -42,7 +38,6 @@ def _write(entries):
 
 
 def change(update):
-    """Apply update(entries) -> entries to the log, safely against the service."""
     with _locked():
         entries = update(_read())
         _write(entries)
@@ -50,7 +45,6 @@ def change(update):
 
 
 def _value(variant):
-    """busctl's JSON wraps each variant as {"type": ..., "data": ...}."""
     return variant.get("data") if isinstance(variant, dict) else variant
 
 
@@ -84,7 +78,7 @@ def _store(entry, replaces):
                 entry["tag"] and old["tag"] == entry["tag"] and old["app"] == entry["app"]
             )
             if same:
-                key = old["key"]  # An update keeps its place in the center's list.
+                key = old["key"]
             else:
                 kept.append(old)
         entry["key"] = key
@@ -133,7 +127,7 @@ def _owner():
 def serve():
     owner = _owner()
     while owner is None:
-        time.sleep(2)  # Mako isn't up yet.
+        time.sleep(2)
         owner = _owner()
     monitor = subprocess.Popen(
         [
@@ -143,20 +137,17 @@ def serve():
             "--json=short",
             "--match",
             "type='method_call',interface='org.freedesktop.Notifications',member='Notify'",
-            # The reply carries the id mako gave the notification.
             "--match",
             f"type='method_return',sender='{owner}'",
             "--match",
             "type='signal',interface='org.freedesktop.Notifications',member='NotificationClosed'",
-            # If mako restarts, it has a new bus name and new ids: exit, and
-            # systemd starts the service again to follow the new one.
             "--match",
             "type='signal',member='NameOwnerChanged',arg0='org.freedesktop.Notifications'",
         ],
         stdout=subprocess.PIPE,
         text=True,
     )
-    pending = {}  # (sender, serial) of a Notify call: its entry, until mako replies with the id
+    pending = {}
     for line in monitor.stdout:
         try:
             message = json.loads(line)
@@ -178,11 +169,10 @@ def serve():
                 _forget_id(data[0])
         elif kind == "signal" and message.get("member") == "NameOwnerChanged":
             monitor.terminate()
-            # Keep the history, but the old ids mean nothing to the new mako.
             change(lambda entries: [dict(e, id=0) for e in entries])
             return 1
         if len(pending) > 100:
-            pending.clear()  # Calls that never got a reply.
+            pending.clear()
     return monitor.wait()
 
 
@@ -207,8 +197,6 @@ def action(mode, key):
             if not target:
                 return
             subprocess.run(["hyprctl", "dispatch", f'hl.dsp.focus({{ window = "address:{target["address"]}" }})'])
-    # By key: the service may have changed the entry since it was read (given
-    # it mako's id), and it would no longer equal the copy read above.
     change(lambda entries: [e for e in entries if e["key"] != key])
 
 

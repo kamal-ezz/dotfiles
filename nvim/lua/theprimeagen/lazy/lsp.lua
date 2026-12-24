@@ -15,9 +15,6 @@ return {
             vim.lsp.protocol.make_client_capabilities(),
             cmp_lsp.default_capabilities())
 
-        -- Prime's per-server settings, through vim.lsp.config: mason-lspconfig
-        -- 2 dropped the `handlers` he passes them in, and now enables each
-        -- installed server itself.
         vim.lsp.config("*", { capabilities = capabilities })
 
         vim.lsp.config("zls", {
@@ -48,7 +45,6 @@ return {
                     },
                     format = {
                         enable = true,
-                        -- The values have to be strings.
                         defaultConfig = {
                             indent_style = "space",
                             indent_size = "2",

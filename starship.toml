@@ -1,6 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-palette = "catppuccin_mocha"
+palette = "nebula_drift"
 
 format = """
 $username\
@@ -55,19 +55,18 @@ style = "overlay1"
 detect_extensions = []
 detect_files = []
 
-# Named as in palette.txt
-[palettes.catppuccin_mocha]
-crust = "#11111b"
-mantle = "#181825"
-base = "#1e1e2e"
-surface0 = "#313244"
-surface1 = "#45475a"
-overlay1 = "#7f849c"
-text = "#cdd6f4"
-accent = "#89b4fa"
-pink = "#f5c2e7"
-cyan = "#94e2d5"
-green = "#a6e3a1"
-yellow = "#f9e2af"
-peach = "#fab387"
-red = "#f38ba8"
+[palettes.nebula_drift]
+crust = "#04010f"
+mantle = "#070318"
+base = "#0a0420"
+surface0 = "#1a0e38"
+surface1 = "#32225f"
+overlay1 = "#7f7dae"
+text = "#e2e0fa"
+accent = "#7c9bff"
+pink = "#c77dff"
+cyan = "#57e6f0"
+green = "#66e6a8"
+yellow = "#ffcb6b"
+peach = "#ff9e64"
+red = "#ff5c8d"

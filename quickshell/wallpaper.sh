@@ -2,8 +2,6 @@
 set -eu
 dir="$HOME/.config/hypr"
 current="$dir/current-wallpaper"
-# The picker lists Pictures/Wallpapers (with its subfolders), then the images
-# directly in Pictures.
 if [[ $# == 0 ]]; then
   pictures=$(xdg-user-dir PICTURES)
   {

@@ -7,8 +7,6 @@ import Quickshell.Widgets
 Column {
     id: page
     width: 336; spacing: 8
-    // The actions that confirm count down first, so a stray click can be
-    // cancelled.
     readonly property var actions: [
         {label: "Lock", icon: "", command: ["loginctl", "lock-session"]},
         {label: "Suspend", icon: "󰒲", command: [Desktop.hypr + "session.sh", "suspend"]},
@@ -58,7 +56,6 @@ Column {
         }
         Column {
             width: page.width-56
-            // The full name, from the passwd entry's comment field
             Label {
                 id: name
                 width: parent.width; font.bold: true

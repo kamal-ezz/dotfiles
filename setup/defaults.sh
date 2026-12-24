@@ -1,9 +1,5 @@
 # shellcheck shell=bash disable=SC2034,SC2154
-# Variables shared with setup.sh and the other files trip those two checks.
-# The login shell and default apps. Sourced by setup.sh.
 
-# PAM refuses logins whose shell isn't in /etc/shells, so use the packaged fish
-# rather than the first on PATH, which may be from Cargo, Nix or Homebrew.
 login_shell() {
   local shell=/usr/bin/fish current
   command_available "$shell" "the login shell" || return 0
@@ -32,7 +28,6 @@ default_browser() {
   fi
 }
 
-# mpv plays video and audio: each such type its desktop entry lists.
 default_player() {
   local types
   command_available mpv "the default player" || return 0
@@ -46,9 +41,6 @@ default_player() {
   fi
 }
 
-# VS Code keeps its passwords in KWallet, but outside Plasma it doesn't look
-# there unless told to, and then finds none saved. (Don't pick its "Use weaker
-# encryption" instead: that signs you out of everything it saved.)
 vscode_password_store() {
   local argv="$HOME/.vscode/argv.json" done=0
   command_available code "VS Code's password store" || return 0
@@ -56,7 +48,6 @@ vscode_password_store() {
   if [[ ! -e "$argv" ]]; then
     mkdir -p -- "${argv%/*}" && printf '{\n\t"password-store": "kwallet6"\n}\n' >"$argv" && done=1
   elif grep -q '^{[[:space:]]*$' "$argv"; then
-    # After the opening brace: the file VS Code writes has more keys below.
     sed -i '0,/^{[[:space:]]*$/s//{\n\t"password-store": "kwallet6",/' "$argv" && done=1
   fi
   if ((done)); then

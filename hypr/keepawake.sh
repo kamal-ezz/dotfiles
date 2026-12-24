@@ -20,8 +20,6 @@ toggle)
     --hint=string:x-canonical-private-synchronous:osd "$text"
   ;;
 off)
-  # From hypr/battery.sh when the battery runs low, and the power panel's
-  # Suspend: quietly, as the bar's cup shows it. Fails if it wasn't on.
   active || exit 1
   systemctl --user stop "$unit"
   qs ipc call desktop refresh keepawake >/dev/null 2>&1 || true

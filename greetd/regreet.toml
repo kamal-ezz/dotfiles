@@ -1,14 +1,6 @@
-# ReGreet, the login screen (greetd's greeter). setup.sh copies it,
-# with regreet.css, to /etc/greetd: the greeter runs as its own user, which
-# can't read ~/.config. Styled like hyprlock, so login and lock look alike.
-
-# Straight to the password, as the last user, into the last session (the
-# only one: see config.toml). Cancel goes back to choosing.
 skip_selection = true
 
 [background]
-# setup.sh writes the desktop's wallpaper here, blurred and darkened as
-# hyprlock shows it.
 path = "/etc/greetd/background.jpg"
 fit = "Cover"
 
@@ -26,8 +18,7 @@ poweroff = ["systemctl", "poweroff"]
 [appearance]
 greeting_msg = "Welcome back"
 
-# The clock is Pango markup: hyprlock's big time over the date.
 [widget.clock]
-format = "<span size=\"84pt\" weight=\"800\">%H:%M</span>\n<span size=\"17pt\" foreground=\"#bac2de\">%A, %d %B</span>"
+format = "<span size=\"84pt\" weight=\"800\">%H:%M</span>\n<span size=\"17pt\" foreground=\"#c8c6e8\">%A, %d %B</span>"
 resolution = "1s"
 label_width = 520

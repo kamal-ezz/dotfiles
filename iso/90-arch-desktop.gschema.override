@@ -1,6 +1,0 @@
-[org.gnome.desktop.interface]
-color-scheme='prefer-dark'
-gtk-theme='adw-gtk3-dark'
-icon-theme='Papirus-Dark'
-cursor-theme='breeze_cursors'
-cursor-size=24

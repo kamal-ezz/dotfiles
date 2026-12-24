@@ -1,16 +1,9 @@
 # shellcheck shell=bash disable=SC2034,SC2154
-# Variables shared with setup.sh and the other files trip those two checks.
-# mpv's interface. Sourced by setup.sh.
 
-# mpv's interface, uosc, and thumbfast, which gives its timeline thumbnails,
-# aren't packaged: fetch these versions into ~/.config/mpv. To update, change
-# a version here (and uosc's checksum: GitHub lists it with the release).
 uosc_version=5.13.0
 uosc_sha256=4be9da3289285300fa374496c3f1bfd7bb20ac08e890d25bd5a06b28eebe4882
 thumbfast_commit=3b02f84d6f1fd2fd94110357e06b989883420a8c
 
-# Keep the installed interface available until the unpacked copy is ready.
-# GNU mv exchanges the directories atomically on the same filesystem.
 replace_uosc() {
   if [[ -e "$2" || -L "$2" ]]; then
     mv --exchange --no-copy -T -- "$1" "$2"
@@ -19,8 +12,6 @@ replace_uosc() {
   fi
 }
 
-# uosc groups all three window controls. Keep its native close button and
-# let the title bar handle positioning, clicks and fading.
 configure_uosc_buttons() {
   local bar="$1/elements/TopBar.lua"
   grep -Fq 'self.buttons = {close}' "$bar" && return 0
@@ -30,7 +21,7 @@ configure_uosc_buttons() {
 
 fetch_mpv_scripts() {
   local mpv_dir="$config_dir/mpv" tmp
-  [[ ${1:-} == --image ]] || command_available mpv "uosc and thumbfast" || return 0
+  command_available mpv "uosc and thumbfast" || return 0
   command_available unzip "uosc" || return 0
   mkdir -p -- "$mpv_dir/scripts" || {
     record_failure
@@ -42,7 +33,6 @@ fetch_mpv_scripts() {
       record_failure
       return 0
     }
-    # The release has the scripts/ and fonts/ folders of an mpv config folder.
     if curl -fsSL -o "$tmp/uosc.zip" \
       "https://github.com/tomasklaen/uosc/releases/download/$uosc_version/uosc.zip" &&
       sha256sum --quiet -c <<<"$uosc_sha256  $tmp/uosc.zip" &&

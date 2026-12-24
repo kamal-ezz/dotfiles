@@ -1,7 +1,6 @@
 local mp = require('mp')
 local utils = require('mp.utils')
 
--- Keep volume global across files. Respect an explicit --volume.
 local volume_file = mp.command_native({'expand-path', '~~state/volume'})
 local file = io.open(volume_file)
 if file then

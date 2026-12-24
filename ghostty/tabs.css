@@ -1,9 +1,3 @@
-/* Catppuccin Mocha, matching the workspace buttons in Quickshell. */
-tabbar {
-  background: #181825;
-  color: #bac2de;
-}
-
 tabbar tabbox > *, tabbar tab:selected, tabbar tab:hover, tabbar tab {
   border-radius: 3px;
 }
@@ -11,19 +5,4 @@ tabbar tabbox > *, tabbar tab:selected, tabbar tab:hover, tabbar tab {
 tabbar tab {
   font-family: "JetBrainsMono Nerd Font Mono", monospace;
   font-size: 13px;
-}
-
-tabbar tab:hover {
-  background: #313244;
-  color: #cdd6f4;
-}
-
-tabbar tab:selected {
-  background: #89b4fa;
-  color: #11111b;
-  font-weight: bold;
-}
-
-tabbar tab:selected button {
-  color: #11111b;
 }

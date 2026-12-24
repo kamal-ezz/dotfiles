@@ -1,5 +1,3 @@
-"""Show one notification per physical USB device."""
-
 import html
 import subprocess
 
@@ -20,7 +18,6 @@ def main():
     monitor.filter_by("usb", "usb_device")
     monitor.start()
 
-    # Cache names before removal makes the sysfs attributes disappear.
     devices = {}
     for device in context.list_devices(subsystem="usb", DEVTYPE="usb_device"):
         remember(devices, device)

@@ -1,32 +1,22 @@
-/* ReGreet in Catppuccin Mocha, styled like hyprlock: the big clock over the
-   date at the top, and below it a dark card where only what has focus takes
-   the accent, as Hyprland's window borders do. ReGreet's layout is fixed in
-   its code, so all of this is CSS over GTK's dark Adwaita.
-
-   The widget tree: window > overlay > picture (the wallpaper), then
-   frame (the login card), frame (the clock), box (notifications over the
-   Reboot and Power Off buttons). */
-
-@define-color crust    #11111b;
-@define-color mantle   #181825;
-@define-color base     #1e1e2e;
-@define-color surface0 #313244;
-@define-color surface1 #45475a;
-@define-color overlay0 #6c7086;
-@define-color overlay1 #7f849c;
-@define-color subtext  #bac2de;
-@define-color text     #cdd6f4;
-@define-color lavender #b4befe;
-@define-color accent   #89b4fa;
-@define-color peach    #fab387;
-@define-color red      #f38ba8;
+@define-color crust    #04010f;
+@define-color mantle   #070318;
+@define-color base     #0a0420;
+@define-color surface0 #1a0e38;
+@define-color surface1 #32225f;
+@define-color overlay0 #5c5a88;
+@define-color overlay1 #7f7dae;
+@define-color subtext  #c8c6e8;
+@define-color text     #e2e0fa;
+@define-color lavender #d58bff;
+@define-color accent   #7c9bff;
+@define-color peach    #ff9e64;
+@define-color red      #ff5c8d;
 
 window {
   background-color: @crust;
   color: @text;
 }
 
-/* The clock: no frame, just the time and date, as hyprlock shows them. */
 overlay > frame.background:nth-child(3) {
   margin-top: 190px;
   background: none;
@@ -38,8 +28,6 @@ frame > label {
   color: @text;
 }
 
-/* The login card, just under the clock: together they sit a little above
-   the middle of the screen. */
 overlay > frame.background:nth-child(2) {
   margin-top: 100px;
   padding: 10px 14px 6px;
@@ -49,19 +37,16 @@ overlay > frame.background:nth-child(2) {
   box-shadow: 0 12px 40px alpha(@crust, 0.4);
 }
 
-/* "Welcome back", then greetd's prompts. */
 grid > label:first-child {
   color: @text;
   font-size: 15pt;
 }
 
-/* "User:", "Session:", "Password:" */
 grid > label {
   color: @overlay1;
   font-size: 11pt;
 }
 
-/* Fields: hyprlock's input, a pill with its accent ring on focus. */
 entry,
 combobox button.combo {
   min-height: 44px;
@@ -102,7 +87,6 @@ entry > image:hover {
   color: @text;
 }
 
-/* The pencils that switch to typing a user or a session. */
 grid > button.toggle {
   min-width: 44px;
   min-height: 44px;
@@ -125,7 +109,6 @@ grid > button.toggle:checked {
   color: @accent;
 }
 
-/* Cancel and Login. */
 grid > box > button {
   min-height: 40px;
   padding: 0 22px;
@@ -165,7 +148,6 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Reboot and Power Off: quiet pills that only colour on hover. */
 overlay > box > box > button {
   min-height: 34px;
   padding: 0 18px;
@@ -189,7 +171,6 @@ overlay > box > box > button:last-child:hover {
   color: @red;
 }
 
-/* Notifications, such as a wrong password. */
 infobar > revealer > box {
   background-color: alpha(@crust, 0.8);
   border: 1px solid @surface1;
@@ -202,7 +183,6 @@ infobar.error > revealer > box {
   color: @red;
 }
 
-/* The user and session lists. */
 popover > contents {
   background-color: @mantle;
   border: 1px solid @surface1;

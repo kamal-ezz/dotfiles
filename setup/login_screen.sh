@@ -1,20 +1,11 @@
 # shellcheck shell=bash disable=SC2034,SC2154
-# Variables shared with setup.sh and the other files trip those two checks.
-# The greeter. Sourced by setup.sh.
 
-# The login screen: greetd running ReGreet in Sway, styled like hyprlock
-# (greetd/). The greeter runs as greetd's user, which can't read this home,
-# so its files are copied to /etc, as root, when they differ.
-
-# The greeter's background: the desktop's wallpaper (the bar's picker sets it)
-# as setup.sh finds it, blurred and darkened as hyprlock shows it.
 greeter_cache="${XDG_CACHE_HOME:-$HOME/.cache}/regreet"
 background_args=(-resize '2560x1440^' -gravity center -extent 2560x1440
-  -blur 0x24 -modulate '60,90' -fill '#11111b' -colorize 12% -quality 92)
+  -blur 0x24 -modulate '60,90' -fill '#04010f' -colorize 12% -quality 92)
 
 greeter_background() {
   local image="$greeter_cache/background.jpg" key
-  # No wallpaper picked yet: the greeter stays plain until a rerun.
   [[ -e "$wallpaper" ]] || return 0
   command_available magick "the login screen's background" || return 1
   key="$(sha256sum <"$wallpaper") ${background_args[*]}"
@@ -43,14 +34,10 @@ login_screen() {
   greeter_background || return 0
   install_root "$repo_dir/greetd/pam" /etc/pam.d/greetd
 
-  # Swap login screens only once all of the above is in place.
   ((failures == before)) || return 0
   install_root "$repo_dir/greetd/config.toml" /etc/greetd/config.toml
   ((failures == before)) || return 0
   systemctl is-enabled --quiet greetd.service && return 0
-  # --force takes the display-manager.service alias from the login manager that
-  # has it (SDDM, say) in one step, so there's always one enabled. That one
-  # isn't stopped, so the running session goes on.
   if sudo systemctl enable --force greetd.service; then
     printf 'greetd is the login screen from the next boot. If it doesn'\''t come up:\n'
     printf '  press Ctrl+Alt+F3 and log in; uwsm start hyprland-uwsm.desktop starts Hyprland,\n'
@@ -60,10 +47,6 @@ login_screen() {
   fi
 }
 
-# SDDM, which Arch's Hyprland install comes with, goes once greetd runs in its
-# place: on the first run after the reboot. Removed earlier, logging out would
-# find no login screen, and there'd be none to go back to if greetd failed.
-# pacman lists what goes and asks first.
 remove_sddm() {
   local required
   pacman -Q sddm >/dev/null 2>&1 || return 0
@@ -71,7 +54,6 @@ remove_sddm() {
     printf 'SDDM is still installed: reboot into greetd, then run setup.sh again to remove it\n'
     return 0
   fi
-  # CachyOS's SDDM themes and Plasma's SDDM settings need it. Leave those alone.
   required="$(LC_ALL=C pacman -Qi sddm | sed -n 's/^Required By *: *//p')"
   if [[ "$required" != None ]]; then
     printf 'Keeping SDDM (disabled): needed by %s\n' "$required"

@@ -47,7 +47,6 @@ end, { desc = "Run this Lua or Vim file" })
 
 vim.keymap.set({ "n", "i" }, "<C-s>", "<cmd>update<CR>", { desc = "Save file" })
 
--- Keep the shell running while the bottom split is hidden.
 local terminal
 local function toggle_terminal()
     if terminal and vim.api.nvim_buf_is_valid(terminal) then

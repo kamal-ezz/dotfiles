@@ -1,9 +1,7 @@
-# CachyOS's defaults, where installed. Everything below overrides them.
 if test -r /usr/share/cachyos-fish-config/cachyos-config.fish
     source /usr/share/cachyos-fish-config/cachyos-config.fish
 end
 
-# User-installed tools and fnm. fish_add_path skips missing directories.
 set -q XDG_DATA_HOME; and set -l data_dir $XDG_DATA_HOME; or set -l data_dir $HOME/.local/share
 fish_add_path --global --path $HOME/.local/bin $data_dir/fnm $HOME/.opencode/bin
 fish_add_path --global --path --append $HOME/go/bin $HOME/.lmstudio/bin
@@ -17,14 +15,11 @@ end
 
 status is-interactive; or return
 
-# Initialize fnm and switch Node versions when entering a project.
 if command -q fnm
     fnm env --use-on-cd --shell fish | source
 end
 
-if command -q starship
-    # Embedded terminals can draw Powerline caps shorter than the cell background.
-    # Keep the rounded prompt in Ghostty, Kitty and tmux.
+if command -q starship; and not functions -q _pure_prompt
     function __starship_embedded_config
         set -q XDG_CONFIG_HOME; and set -l config $XDG_CONFIG_HOME/starship.toml; or set -l config $HOME/.config/starship.toml
         set -q XDG_CACHE_HOME; and set -l cache $XDG_CACHE_HOME/starship-embedded.toml; or set -l cache $HOME/.cache/starship-embedded.toml
@@ -49,16 +44,13 @@ if command -q starship
     starship init fish | source
 end
 
-# eza in place of ls: folders first, with icons (the terminals use a Nerd
-# Font) when the output is a terminal.
-if command -q eza
+if command -q eza; and not test -r /usr/share/cachyos-fish-config/cachyos-config.fish
     alias ls='eza --group-directories-first --icons=auto'
-    alias ll='ls -l --git --time-style=relative' # long, with each file's git status
-    alias la='ll -a' # long, hidden files too
-    alias lt='ls --tree --level=2' # tree, two levels deep
+    alias ll='ls -l --git --time-style=relative'
+    alias la='ll -a'
+    alias lt='ls --tree --level=2'
 end
 
-# Leave room for the hardware details in narrow panes.
 if command -q fastfetch
     function fastfetch
         if isatty stdout; and test "$COLUMNS" -gt 0 -a "$COLUMNS" -lt 80

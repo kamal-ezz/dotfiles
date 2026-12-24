@@ -1,14 +1,3 @@
--- Saved playlists, in uosc's menus.
---
--- script-binding playlists/save: "Save as…", a prompt for a name; Enter saves
---   the playlist as <name>.m3u, replacing a saved playlist of that name.
--- script-binding playlists/open: the saved playlists, newest first. Enter
---   plays one in place of the playlist, Shift+Enter (or the + button) adds it
---   to the playlist, Del (or the bin) moves it to the trash.
---
--- They're kept in ~/Videos/Playlists; script-opts/playlists.conf can set
--- another folder with directory=<path>.
-
 local mp = require('mp')
 local utils = require('mp.utils')
 
@@ -30,7 +19,6 @@ local function is_url(path)
 	return path:find('^%a[%w+.-]*://') ~= nil
 end
 
--- The playlist, with paths made absolute: mpv keeps them as they were given.
 local function playlist()
 	local cwd = mp.get_property('working-directory', '')
 	local entries = {}
@@ -44,7 +32,6 @@ local function playlist()
 	return entries
 end
 
--- Saved playlists, newest first: {name, path, count}.
 local function saved()
 	local dir = folder()
 	local list = {}
@@ -72,8 +59,6 @@ local function count_hint(count)
 	return count == 1 and '1 file' or count .. ' files'
 end
 
--- Saving
-
 local function save(name)
 	name = name:gsub('/', '-'):match('^%s*(.-)%s*$')
 	if name == '' then return false end
@@ -100,7 +85,6 @@ local function save(name)
 	return true
 end
 
--- A name to start from: the playing file's folder, or a stream's title.
 local function suggested_name()
 	local path = mp.get_property('path')
 	if not path then return '' end
@@ -119,7 +103,6 @@ local function open_save()
 	uosc('open-menu', utils.format_json({
 		type = SAVE,
 		title = 'Playlist name',
-		-- No items: Enter saves what's typed, and can't replace a playlist by accident.
 		items = {},
 		search_style = 'palette',
 		search_debounce = 'submit',
@@ -136,8 +119,6 @@ mp.register_script_message('save-event', function(json)
 		uosc('close-menu', SAVE)
 	end
 end)
-
--- Opening
 
 local function open_data()
 	local items = {}

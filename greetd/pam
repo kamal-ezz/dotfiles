@@ -1,7 +1,4 @@
 #%PAM-1.0
-# Arch's /etc/pam.d/greetd, plus KWallet: pam_kwallet5 takes the login password
-# to unlock the wallet (see systemd/kwallet-pam.service). setup.sh copies this
-# over it.
 
 auth       required     pam_securetty.so
 auth       requisite    pam_nologin.so

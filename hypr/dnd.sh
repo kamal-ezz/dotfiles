@@ -8,7 +8,6 @@ active() { makoctl mode | grep -qx "$mode"; }
 
 case "${1:-}" in
 fullscreen-on)
-  # Only claim DND if this fullscreen session turned it on.
   active && exit 0
   makoctl mode -a "$mode" -a "$auto" >/dev/null || exit 1
   qs ipc call desktop refresh dnd >/dev/null 2>&1 || true
@@ -21,7 +20,6 @@ fullscreen-off)
 toggle)
   makoctl mode -r "$auto" -t "$mode" >/dev/null || exit 1
   qs ipc call desktop refresh dnd >/dev/null 2>&1 || true
-  # The notification center sets NO_OSD: it shows the change itself.
   [[ -n "${NO_OSD:-}" ]] && exit 0
   if active; then
     text="󰂛  Do not disturb on"

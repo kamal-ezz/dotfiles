@@ -1,5 +1,3 @@
-"""Provide BlueZ confirmation prompts to the open Bluetooth panel over stdio."""
-
 import json
 import sys
 
@@ -122,7 +120,6 @@ class Agent:
             else:
                 invocation.return_dbus_error("org.bluez.Error.Rejected", "Not paired")
         elif method == "RequestPinCode":
-            # Old devices with a fixed PIN almost always use 0000.
             invocation.return_value(GLib.Variant("(s)", ("0000",)))
         elif method == "RequestPasskey":
             invocation.return_dbus_error("org.bluez.Error.Rejected", "Not supported")
@@ -130,7 +127,7 @@ class Agent:
             self.invocation = None
             print("{}", flush=True)
             invocation.return_value(None)
-        else:  # Release
+        else:
             invocation.return_value(None)
 
 

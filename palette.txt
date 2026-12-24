@@ -1,49 +1,33 @@
-# Catppuccin Mocha: every colour these configs use, by name. Theme.qml,
-# regreet.css, starship.toml and hypr/appearance.lua name them so too, and
-# check_palette.py, a pre-commit hook, fails on a colour that isn't here.
-# The names are Catppuccin's, but for accent (its Blue), cyan (Teal) and
-# subtext (Subtext 1).
-# An alpha suffix is fine: #1e1e2ee6 is base, 90% opaque.
+crust     #04010f
+mantle    #070318
+base      #0a0420
+surface0  #1a0e38
+surface1  #32225f
+surface2  #463876
+overlay0  #5c5a88
+overlay1  #7f7dae
+overlay2  #9896c4
+subtext0  #b0aed6
+subtext   #c8c6e8
+text      #e2e0fa
 
-# Backgrounds, darkest first, up to the text
-crust     #11111b
-mantle    #181825
-base      #1e1e2e
-surface0  #313244
-surface1  #45475a
-surface2  #585b70
-overlay0  #6c7086
-overlay1  #7f849c
-overlay2  #9399b2
-subtext0  #a6adc8
-subtext   #bac2de
-text      #cdd6f4
+accent    #7c9bff
+lavender  #d58bff
+pink      #c77dff
+cyan      #57e6f0
+green     #66e6a8
+yellow    #ffcb6b
+peach     #ff9e64
+red       #ff5c8d
 
-# Accents
-accent    #89b4fa
-lavender  #b4befe
-pink      #f5c2e7
-cyan      #94e2d5
-green     #a6e3a1
-yellow    #f9e2af
-peach     #fab387
-red       #f38ba8
+bright_accent  #7c9bff
+bright_pink    #c77dff
+bright_cyan    #57e6f0
+bright_green   #66e6a8
+bright_yellow  #ff9e64
+bright_red     #ff5c8d
 
-# The terminals' bright colours (9 to 14), as in Ghostty's theme
-bright_accent  #aeccfc
-bright_pink    #f398da
-bright_cyan    #b1eae1
-bright_green   #c2ecbf
-bright_yellow  #fcd682
-bright_red     #f7aec2
-
-# Diffs (git/config's delta): removed and added lines, and the changed words
-diff_red           #34293a
-diff_red_strong    #53394c
-diff_green         #2c3239
-diff_green_strong  #404f4a
-
-# Corner radii, by what they round:
-#   6     windows, the bar and its panels, and controls inside the cards below
-#   12    floating cards: notifications, the launcher, the login card
-#   pill  the lock and login screens' fields and buttons
+diff_red           #2a0f2e
+diff_red_strong    #541e41
+diff_green         #162132
+diff_green_strong  #264849

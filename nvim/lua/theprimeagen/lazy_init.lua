@@ -15,7 +15,5 @@ require("lazy").setup({
     spec = "theprimeagen.lazy",
     defaults = { lazy = true },
     change_detection = { notify = false },
-    -- No plugin here needs LuaRocks, and without Lua 5.1 installed lazy.nvim
-    -- reports a failed rocks build for plenary on every install.
     rocks = { enabled = false },
 })

@@ -1,11 +1,11 @@
 font=JetBrainsMono Nerd Font 11
 layer=overlay
-background-color=#1e1e2ee6
-text-color=#cdd6f4
-border-color=#89b4fa
+background-color=#0a0420e6
+text-color=#e2e0fa
+border-color=#7c9bff
 border-size=2
 border-radius=12
-progress-color=over #313244
+progress-color=over #1a0e38
 width=360
 padding=16
 margin=8
@@ -18,7 +18,7 @@ ignore-timeout=1
 on-button-middle=dismiss-all
 
 [urgency=low]
-border-color=#45475a
+border-color=#32225f
 
 [app-name=osd]
 anchor=bottom-center
@@ -28,8 +28,6 @@ format=<b>%s</b>
 default-timeout=1500
 history=0
 
-# hypr/battery.sh's pop-ups: as wide as their text, which mako can't do by
-# itself. Measured in the font above, plus border and padding.
 [app-name=osd category=plugged-in]
 width=168
 
@@ -37,11 +35,9 @@ width=168
 width=150
 
 [urgency=critical]
-border-color=#f38ba8
+border-color=#ff5c8d
 default-timeout=0
 
-# Failed-unit alerts (UWSM's fumon) are critical too, but shouldn't stay up
-# like a low battery does: they stay in the notification center.
 [app-name=FUMonitor]
 default-timeout=10000
 

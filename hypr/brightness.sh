@@ -2,9 +2,6 @@
 set -u
 
 step="${2:-5}"
-# Percent-to-level curve: level = percent^curve. The panel never goes fully
-# dark, so its lowest levels all look alike: with 4 the bottom ~30% of the
-# range did nothing visible; 1.5 makes every step count.
 curve=1.5
 
 level() {
@@ -17,7 +14,6 @@ refresh_bar() {
 
 osd() {
   local pct
-  # The display page sets NO_OSD: it shows the level itself.
   [[ -n "${NO_OSD:-}" ]] && return 0
   pct="$(level)"
   notify-send --app-name=osd --urgency=low \

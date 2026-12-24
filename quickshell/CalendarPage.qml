@@ -5,9 +5,7 @@ Column {
     id: calendar
     width: 294; spacing: 6
     focus: true
-    // The locale's first day of the week, 0 for Sunday
     readonly property int first: Qt.locale().firstDayOfWeek % 7
-    // ISO weeks start on Monday, and week 1 holds the year's first Thursday
     function isoWeek(day) {
         const thursday = new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()+3-(day.getDay()+6)%7))
         return 1 + Math.floor((thursday - Date.UTC(thursday.getUTCFullYear(),0,1))/604800000)
@@ -37,8 +35,6 @@ Column {
         }
         Action { width: 42; text: "󰅂"; onClicked: calendar.shift(1) }
     }
-    // Seven rows of seven: the weekday names, then six weeks from the one the
-    // month starts in
     Grid {
         columns: 7
         Repeater {
@@ -46,7 +42,6 @@ Column {
             delegate: Label {
                 id: cell
                 required property int index
-                // Cell 7 is the first day of the week the month starts in
                 property date day: new Date(calendar.current.getFullYear(), calendar.current.getMonth(),
                                             1 + index - 7 - (calendar.current.getDay() + 7 - calendar.first) % 7)
                 property bool today: index >= 7 && day.toDateString() === Desktop.now.toDateString()

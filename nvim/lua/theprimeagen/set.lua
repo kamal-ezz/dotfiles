@@ -11,12 +11,8 @@ vim.opt.wrap = false
 
 vim.opt.swapfile = true
 vim.opt.backup = false
--- Undo history goes in Neovim's default ~/.local/state/nvim/undo, not
--- Prime's ~/.vim/undodir.
 vim.opt.undofile = true
 
--- With linematch a merge conflict is several changes, so gu and gh
--- (fugitive.lua) would leave some of its markers behind.
 vim.opt.diffopt:remove("linematch:40")
 
 vim.opt.hlsearch = false

@@ -28,13 +28,10 @@ return {
                     vim.cmd.Git({'pull',  '--rebase'})
                 end, "Pull with rebase")
 
-                -- NOTE: It allows me to easily set the branch i am pushing and any tracking
-                -- needed if i did not set the branch up correctly
                 map("<leader>gu", ":Git push -u origin ", "Push to a named branch")
             end,
         })
 
-        -- Prime maps these everywhere; outside a diff, gu is Vim's lowercase.
         local function diffget(key, side, desc)
             vim.keymap.set("n", key, function()
                 return vim.wo.diff and "<cmd>diffget //" .. side .. "<CR>" or key

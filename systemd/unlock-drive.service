@@ -1,5 +1,3 @@
-# The passphrase prompt for encrypted drives in Dolphin, in place of Plasma's
-# (hypr/unlock_drive.py).
 [Unit]
 Description=Encrypted drive passphrase prompt
 PartOf=graphical-session.target

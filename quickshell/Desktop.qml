@@ -26,7 +26,6 @@ Singleton {
     property int light: 0
     property var night: ({})
     property bool awake: false
-    // Charge levels and icons, from hypr/battery.sh, which warns at them
     property var batteryScale: ({icons: []})
     readonly property string batteryLevel: plugged ? "plugged" : charge <= batteryScale.critical ? "critical"
                                          : charge <= batteryScale.low ? "low" : "ok"

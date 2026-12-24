@@ -5,13 +5,11 @@ repo_dir="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)" || e
 config_dir="$HOME/.config"
 data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
 stamp="$(date +%Y%m%d-%H%M%S)"
-# The bar's picker sets this link.
 wallpaper="$config_dir/hypr/current-wallpaper"
 
 failures=0
 backups=()
 
-# The steps main runs, by topic.
 # shellcheck source=setup/common.sh
 source "$repo_dir/setup/common.sh" || exit 1
 # shellcheck source=setup/packages.sh

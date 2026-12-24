@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -u
 
-# Steps are even in mired (1,000,000 / kelvin), not kelvin: 500 K is a big
-# change in tint at the warm end and hardly any near neutral.
 step=30
 warmest=2500
 neutral=6000
@@ -11,7 +9,6 @@ conf="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprsunset.conf"
 sunset() { hyprctl hyprsunset "$@" 2>/dev/null; }
 sunset_ok() { [[ "$(sunset "$@")" == ok ]]; }
 
-# The temperature $1 kelvin plus $2 mired (warmer when positive), to 100 K.
 shift_mired() {
   local kelvin=$((1000000 / (1000000 / $1 + $2)))
   printf '%s\n' $(((kelvin + 50) / 100 * 100))
@@ -45,7 +42,6 @@ refresh_bar() {
 
 osd() {
   local t="$1" text
-  # The display page sets NO_OSD: it shows the level itself.
   [[ -n "${NO_OSD:-}" ]] && return 0
   ((t >= neutral)) && text="Off" || text="$t K"
   notify-send --app-name=osd --urgency=low \
@@ -96,8 +92,6 @@ auto)
   osd "$(current || echo "$neutral")"
   ;;
 summary)
-  # For the bar and its display panel (quickshell/): the state, and the range
-  # the panel's slider covers. Manual: changed since the last scheduled switch.
   available=true manual=false
   if ! t="$(current)"; then
     available=false t="$neutral"

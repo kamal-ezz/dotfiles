@@ -1,4 +1,3 @@
-# Personal settings (user.name, user.email, includeIf, ...) stay in ~/.gitconfig.
 [core]
 	pager = delta
 
@@ -9,20 +8,18 @@
 	navigate = true
 	dark = true
 	line-numbers = true
-	# Changed lines get a tint of Red or Green over the background,
-	# changed words a stronger one.
-	syntax-theme = Catppuccin Mocha
-	minus-style = syntax "#34293a"
-	minus-emph-style = bold syntax "#53394c"
-	plus-style = syntax "#2c3239"
-	plus-emph-style = bold syntax "#404f4a"
-	line-numbers-minus-style = bold "#f38ba8"
-	line-numbers-plus-style = bold "#a6e3a1"
-	line-numbers-zero-style = "#7f849c"
-	line-numbers-left-style = "#7f849c"
-	line-numbers-right-style = "#7f849c"
-	file-style = bold "#cdd6f4"
-	file-decoration-style = "#7f849c" ul
+	syntax-theme = ansi
+	minus-style = syntax "#2a0f2e"
+	minus-emph-style = bold syntax "#541e41"
+	plus-style = syntax "#162132"
+	plus-emph-style = bold syntax "#264849"
+	line-numbers-minus-style = bold "#ff5c8d"
+	line-numbers-plus-style = bold "#66e6a8"
+	line-numbers-zero-style = "#7f7dae"
+	line-numbers-left-style = "#7f7dae"
+	line-numbers-right-style = "#7f7dae"
+	file-style = bold "#e2e0fa"
+	file-decoration-style = "#7f7dae" ul
 	hunk-header-style = file line-number syntax
-	hunk-header-decoration-style = "#7f849c" box ul
-	hunk-header-line-number-style = bold "#7f849c"
+	hunk-header-decoration-style = "#7f7dae" box ul
+	hunk-header-line-number-style = bold "#7f7dae"

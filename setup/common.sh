@@ -1,10 +1,5 @@
 # shellcheck shell=bash disable=SC2034,SC2154
-# Variables shared with setup.sh and the other files trip those two checks.
-# Helpers the other files share. Sourced by setup.sh.
 
-# Missing commands skip a step. Count errors and continue with independent
-# steps. Helpers return nonzero when their caller must stop dependent work.
-# report_results sets the final exit status from the accumulated count.
 record_failure() {
   failures=$((failures + 1))
 }

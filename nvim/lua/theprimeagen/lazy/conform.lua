@@ -4,8 +4,6 @@ return {
     keys = { { "<leader>f", desc = "Format file" } },
 	opts = {},
 	config = function()
-		-- Prime formats on save; here only <leader>f formats, so saving one of
-		-- the hand-aligned Hyprland Lua files doesn't reformat it.
 		require("conform").setup({
 			formatters_by_ft = {
 				c = { "clang-format" },

@@ -47,8 +47,6 @@ autocmd('LspAttach', {
         map("n", "<leader>vrr", function() vim.lsp.buf.references() end, "List references")
         map("n", "<leader>vrn", function() vim.lsp.buf.rename() end, "Rename symbol")
         map("i", "<C-h>", function() vim.lsp.buf.signature_help() end, "Show function arguments")
-        -- Prime maps [d to the next diagnostic and ]d to the previous one, with
-        -- calls Neovim has deprecated; its own [d and ]d (previous, next) stay.
     end
 })
 

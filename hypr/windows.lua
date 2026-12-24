@@ -87,17 +87,14 @@ hl.layer_rule({
     ignore_alpha = 0.5,
 })
 
--- GTK dialogs can restore a height larger than the space below the bar.
--- Correct initial placement once, leaving subsequent manual moves alone.
 local function fitFloatingWindow(window)
     if not window.mapped or not window.floating or (window.fullscreen or 0) ~= 0 then return end
     local monitor = window.monitor
     if not monitor then return end
 
-    -- Monitor dimensions are physical pixels, window geometry is logical.
     local pixels = monitor.transform % 2 == 1 and monitor.width or monitor.height
     local height = math.floor(pixels / monitor.scale + 0.5)
-    local margin = 10 -- outer gap plus window border
+    local margin = 10
     local top = monitor.y + monitor.reserved.top + margin
     local bottom = monitor.y + height - monitor.reserved.bottom - margin
     if bottom <= top then return end
@@ -118,7 +115,6 @@ hl.on("window.open", function(window)
     hl.timer(function() fitFloatingWindow(window) end, { timeout = 100, type = "oneshot" })
 end)
 
--- Give each fullscreen window an empty workspace, and return it on exit.
 local fullscreenOrigin = {}
 
 local function moveWindow(window, workspace)
@@ -134,8 +130,6 @@ local function updateFullscreenWorkspace(window)
         return
     end
 
-    -- A move can trigger fullscreen events of its own. Wait until Hyprland
-    -- has finished mapping the window or applying the fullscreen change.
     hl.timer(function()
         local workspace = window.workspace
         if not window.mapped or not workspace or workspace.special then
@@ -174,8 +168,6 @@ hl.on("window.close", function(window)
     end
 end)
 
--- Check all displays after the fullscreen workspace moves have settled.
--- Only act on transitions so the manual toggle still works during fullscreen.
 local fullscreenVisible
 local pendingDnd = false
 local function updateFullscreenDnd()

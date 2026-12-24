@@ -1,8 +1,5 @@
 # shellcheck shell=bash disable=SC2034,SC2154
-# Variables shared with setup.sh and the other files trip those two checks.
-# The wallpaper, and the KDE and GTK apps' look. Sourced by setup.sh.
 
-# Seed the picker without replacing a user's wallpaper or selection.
 install_wallpaper() {
   local pictures image
   pictures=$(xdg-user-dir PICTURES) || { record_failure; return; }
@@ -19,11 +16,8 @@ install_wallpaper() {
   fi
 }
 
-# KDE apps also take colours, icons and their terminal from kdeglobals, which
-# Plasma's settings would write. The colour scheme is copied in whole, as KDE
-# apps read the colours from there, and again when its file changes.
 theme_kde_apps() {
-  local scheme="$repo_dir/dolphin/CatppuccinMocha.colors" file="$config_dir/kdeglobals"
+  local scheme="$repo_dir/dolphin/NebulaDrift.colors" file="$config_dir/kdeglobals"
   local hash line group=""
   command_available kwriteconfig6 "the KDE apps' theme" || return 0
   set_kde() { kwriteconfig6 --file "$file" --group "$1" --key "$2" -- "$3"; }
@@ -38,15 +32,11 @@ theme_kde_apps() {
         return 0
       fi
     done <"$scheme"
-    set_kde General ColorSchemeHash "$hash" && printf 'KDE apps use Catppuccin Mocha\n'
+    set_kde General ColorSchemeHash "$hash" && printf 'KDE apps use Nebula Drift\n'
   fi
 
-  # Dolphin's Open Terminal (Shift+F4) starts Ghostty rather than Konsole, as
-  # its own process: a running one would open the window in its own folder.
-  # TerminalService would take precedence.
-  # Without UiSettings' ColorScheme, KDE apps pick Breeze over the colours above.
   if ! set_kde Icons Theme Papirus-Dark ||
-    ! set_kde UiSettings ColorScheme CatppuccinMocha ||
+    ! set_kde UiSettings ColorScheme NebulaDrift ||
     ! set_kde KDE widgetStyle Breeze ||
     ! set_kde General TerminalApplication "ghostty --gtk-single-instance=false" ||
     ! kwriteconfig6 --file "$file" --group General --key TerminalService --delete; then
@@ -54,7 +44,6 @@ theme_kde_apps() {
   fi
 }
 
-# GTK apps, and those that ask the portal (Helium), are dark too.
 theme_gtk_apps() {
   local key value
   command_available gsettings "the GTK apps' theme" || return 0

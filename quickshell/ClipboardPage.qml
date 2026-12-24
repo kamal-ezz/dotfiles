@@ -6,7 +6,6 @@ Column {
     id: page
     width: 400; spacing: 8
     property bool confirming: false
-    // cliphist lists each item as "<id>\t<preview>"
     function itemId(line) { return line.split("\t")[0] }
     function copy(id) {
         if (!id || confirming) return
@@ -40,8 +39,6 @@ Column {
             enabled: !delay.running
             onClicked: edit.exec(["cliphist", "wipe"])
         }
-        // Delete all works half a second after it shows, so the click that
-        // asked for it can't also confirm it
         Timer { id: delay; interval: 500 }
     }
     Field {

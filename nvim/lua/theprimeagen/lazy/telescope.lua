@@ -19,7 +19,6 @@ return {
         { "<leader>gh", desc = "History of this file" },
     },
 
-    -- Prime pins 0.1.5, from 2023; take the latest release instead
     version = "*",
 
     dependencies = {
@@ -70,8 +69,6 @@ return {
         end, { desc = 'Search in files' })
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, { desc = 'Search help' })
 
-        -- Enter shows the commit, through Fugitive. Telescope's default checks
-        -- it out, which in the file's history overwrites uncommitted work.
         local function show_commit(command)
             return function(prompt_bufnr)
                 local commit = require('telescope.actions.state').get_selected_entry()
@@ -98,4 +95,3 @@ return {
         end, { desc = 'History of this file' })
     end
 }
-

@@ -1,8 +1,0 @@
-# User-installed tools and fnm.
-typeset -U path
-path=("$HOME/.local/bin" "${XDG_DATA_HOME:-$HOME/.local/share}/fnm" "$HOME/.local/share/fnm" $path)
-
-if [[ -d "${BUN_INSTALL:-$HOME/.bun}/bin" ]]; then
-  export BUN_INSTALL="${BUN_INSTALL:-$HOME/.bun}"
-  path=("$BUN_INSTALL/bin" $path)
-fi

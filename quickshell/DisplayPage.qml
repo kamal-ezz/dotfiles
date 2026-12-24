@@ -54,7 +54,6 @@ Column {
             }
         }
     }
-    // Keyboards with more levels than names get a slider
     Level {
         visible: page.kbd.max > 0 && !page.kbd.names.length
         to: page.kbd.max; value: page.kbd.level
@@ -71,7 +70,6 @@ Column {
     }
     Level {
         id: warmth
-        // In mired, warmer to the right, as nightlight.sh steps
         visible: !!page.night.available
         from: 0; to: page.mired(page.night.warmest) - page.mired(page.night.neutral)
         onMoved: changes.set("nightlight", Math.round(page.mired(value + page.mired(page.night.neutral)) / 100) * 100)
@@ -82,7 +80,6 @@ Column {
         fill: Theme.surface0
         onClicked: page.apply("nightlight","auto")
     }
-    // Slider moves, run at most every 50 ms, and the last one when the page closes
     Timer {
         id: changes
         interval: 50

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -u
 
-# The keyboard backlight. Fn+Space changes it too, in the firmware.
 leds=(/sys/class/leds/*::kbd_backlight)
 led="${leds[0]}"
 [[ -e "$led/brightness" ]] || {
@@ -11,8 +10,6 @@ led="${leds[0]}"
 read -r level <"$led/brightness"
 read -r max <"$led/max_brightness"
 
-# Level names, for the OSD and the bar's display panel (which shows a button
-# for each). With more levels there are none: a percentage, and a slider.
 names=()
 case "$max" in
 1) names=(Off On) ;;
@@ -32,7 +29,6 @@ name() {
 
 osd() {
   local icon=󰌌
-  # The display page sets NO_OSD: it shows the level itself.
   [[ -n "${NO_OSD:-}" ]] && return 0
   ((level == 0)) && icon=󰌐
   notify-send --app-name=osd --urgency=low \

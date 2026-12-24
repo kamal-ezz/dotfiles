@@ -1,6 +1,4 @@
 # shellcheck shell=bash disable=SC2034,SC2154
-# Variables shared with setup.sh and the other files trip those two checks.
-# The config links, and the checks made before touching anything. Sourced by setup.sh.
 
 link_config() {
   local command="$1" source_file="$2" link_path="$3" backup="" suffix=0
@@ -43,8 +41,6 @@ link_config() {
   fi
 }
 
-# Links to configs this repo no longer has (they point into it, at nothing).
-# What's in the backups (*.bak.*) stays for you to delete.
 prune_links() {
   local link
   while IFS= read -r -d '' link; do
@@ -61,7 +57,6 @@ prune_links() {
   )
 }
 
-# One link per line: <command> <source, relative to repo> <target>.
 link_configs() {
   local command source target
   while read -r command source target; do
@@ -90,14 +85,11 @@ link_configs() {
 
 config_links() {
   cat <<LINKS
-# Shell, terminal & CLI
 fish                  fish/config.fish                          $config_dir/fish/config.fish
-zsh                   zsh/zshrc                                 $HOME/.zshrc
-zsh                   zsh/zshenv                                $HOME/.zshenv
 ghostty               ghostty/config.ghostty                    $config_dir/ghostty/config.ghostty
 ghostty               ghostty/tabs.css                          $config_dir/ghostty/tabs.css
 kitty                 kitty.conf                                $config_dir/kitty/kitty.conf
-kitty                 catppuccin-mocha.conf                     $config_dir/kitty/catppuccin-mocha.conf
+kitty                 nebula-drift.conf                     $config_dir/kitty/nebula-drift.conf
 tmux                  .tmux.conf                                $HOME/.tmux.conf
 nvim                  nvim                                      $config_dir/nvim
 starship              starship.toml                             $config_dir/starship.toml
@@ -105,16 +97,14 @@ git                   git/config                                $config_dir/git/
 bat                   bat/config                                $config_dir/bat/config
 fastfetch             fastfetch/config.jsonc                    $config_dir/fastfetch/config.jsonc
 btop                  btop/btop.conf                            $config_dir/btop/btop.conf
-btop                  btop/themes/catppuccin-mocha.theme        $config_dir/btop/themes/catppuccin-mocha.theme
+btop                  btop/themes/nebula-drift.theme        $config_dir/btop/themes/nebula-drift.theme
 fc-match              fontconfig/fonts.conf                     $config_dir/fontconfig/fonts.conf
 
-dolphin               dolphin/CatppuccinMocha.colors            $data_dir/color-schemes/CatppuccinMocha.colors
+dolphin               dolphin/NebulaDrift.colors            $data_dir/color-schemes/NebulaDrift.colors
 
-# GTK apps' colours
 gsettings             gtk/gtk.css                               $config_dir/gtk-3.0/gtk.css
 gsettings             gtk/gtk.css                               $config_dir/gtk-4.0/gtk.css
 
-# mpv
 mpv                   mpv/mpv.conf                              $config_dir/mpv/mpv.conf
 mpv                   mpv/input.conf                            $config_dir/mpv/input.conf
 mpv                   mpv/script-opts/uosc.conf                 $config_dir/mpv/script-opts/uosc.conf
@@ -123,12 +113,9 @@ mpv                   mpv/scripts/desktop.lua                   $config_dir/mpv/
 LINKS
   [[ $desktop == hyprland ]] || return 0
   cat <<LINKS
-# Qt and KDE apps: the cursor for apps that don't get it from Hyprland, and
-# their colours (theme_kde_apps also puts them in kdeglobals, for Dolphin)
 qt6ct                 qt6ct/qt6ct.conf                          $config_dir/qt6ct/qt6ct.conf
-qt6ct                 qt6ct/colors/catppuccin-mocha.conf        $config_dir/qt6ct/colors/catppuccin-mocha.conf
+qt6ct                 qt6ct/colors/nebula-drift.conf        $config_dir/qt6ct/colors/nebula-drift.conf
 hyprland              icons/default/index.theme                 $data_dir/icons/default/index.theme
-# Hyprland
 hyprland              hypr/hyprland.lua                         $config_dir/hypr/hyprland.lua
 hyprland              hypr/appearance.lua                       $config_dir/hypr/appearance.lua
 hyprland              hypr/animations.lua                       $config_dir/hypr/animations.lua
@@ -158,7 +145,6 @@ cliphist              systemd/cliphist.service                  $config_dir/syst
 /usr/lib/polkit-kde-authentication-agent-1 systemd/polkit-agent.service $config_dir/systemd/user/polkit-agent.service
 /usr/lib/pam_kwallet_init systemd/kwallet-pam.service $config_dir/systemd/user/kwallet-pam.service
 
-# Quickshell and desktop services
 qs                    quickshell                               $config_dir/quickshell
 qs                    systemd/moonlight-shell.service           $config_dir/systemd/user/moonlight-shell.service
 mako                  systemd/notification-log.service          $config_dir/systemd/user/notification-log.service
@@ -169,8 +155,6 @@ mako                  mako/config                               $config_dir/mako
 LINKS
 }
 
-# Check the entire checkout before upgrading packages or moving any links.
-# The greeter files are copied as root and the two directories are linked whole.
 check_sources() {
   local source
   local sources=(nvim/init.lua)

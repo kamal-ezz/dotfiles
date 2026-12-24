@@ -1,10 +1,3 @@
-"""Ask for an encrypted drive's passphrase when Dolphin mounts one.
-
-KDE apps leave the question to a Plasma module (soliduiserver, in KDE's
-background service, kded). Without Plasma nothing answers, and the mount never
-ends. This takes that module's place on the session bus, and asks with fuzzel.
-"""
-
 import sys
 
 from gi.repository import Gio, GLib
@@ -27,7 +20,6 @@ XML = """
 
 
 def describe(udi):
-    """The drive's label, or its device name, with its size."""
     name, size = udi.rsplit("/", 1)[-1], 0
     try:
         block = Gio.DBusProxy.new_for_bus_sync(
@@ -48,8 +40,6 @@ def describe(udi):
 
 
 def answer(bus, service, path, passphrase):
-    # The method's interface is named after the app, so leave it out. An empty
-    # passphrase cancels the mount.
     message = Gio.DBusMessage.new_method_call(service, path, None, "passphraseReply")
     message.set_flags(Gio.DBusMessageFlags.NO_REPLY_EXPECTED)
     message.set_body(GLib.Variant("(s)", (passphrase,)))
@@ -87,7 +77,6 @@ def ask(bus, udi, service, path):
 
 def on_call(bus, _sender, _path, _interface, _method, parameters, invocation):
     udi, service, path, _window, _app = parameters.unpack()
-    # The app is frozen until this returns, so it comes before the question.
     invocation.return_value(None)
     ask(bus, udi, service, path)
 

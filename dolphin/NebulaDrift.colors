@@ -1,0 +1,151 @@
+[ColorEffects:Disabled]
+Color=10, 4, 32
+ColorAmount=0.30000000000000004
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=0
+IntensityAmount=-1
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=false
+Color=10, 4, 32
+ColorAmount=0.5
+ColorEffect=3
+ContrastAmount=0
+ContrastEffect=0
+Enable=true
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=124, 155, 255
+BackgroundNormal=26, 14, 56
+DecorationFocus=124, 155, 255
+DecorationHover=50, 34, 95
+ForegroundActive=255, 158, 100
+ForegroundInactive=176, 174, 214
+ForegroundLink=124, 155, 255
+ForegroundNegative=255, 92, 141
+ForegroundNeutral=255, 203, 107
+ForegroundNormal=226, 224, 250
+ForegroundPositive=102, 230, 168
+ForegroundVisited=199, 125, 255
+
+[Colors:Complementary]
+BackgroundAlternate=4, 1, 15
+BackgroundNormal=7, 3, 24
+DecorationFocus=124, 155, 255
+DecorationHover=50, 34, 95
+ForegroundActive=255, 158, 100
+ForegroundInactive=176, 174, 214
+ForegroundLink=124, 155, 255
+ForegroundNegative=255, 92, 141
+ForegroundNeutral=255, 203, 107
+ForegroundNormal=226, 224, 250
+ForegroundPositive=102, 230, 168
+ForegroundVisited=199, 125, 255
+
+[Colors:Header]
+BackgroundAlternate=4, 1, 15
+BackgroundNormal=7, 3, 24
+DecorationFocus=124, 155, 255
+DecorationHover=50, 34, 95
+ForegroundActive=255, 158, 100
+ForegroundInactive=176, 174, 214
+ForegroundLink=124, 155, 255
+ForegroundNegative=255, 92, 141
+ForegroundNeutral=255, 203, 107
+ForegroundNormal=226, 224, 250
+ForegroundPositive=102, 230, 168
+ForegroundVisited=199, 125, 255
+
+[Colors:Selection]
+BackgroundAlternate=124, 155, 255
+BackgroundNormal=124, 155, 255
+DecorationFocus=124, 155, 255
+DecorationHover=50, 34, 95
+ForegroundActive=4, 1, 15
+ForegroundInactive=4, 1, 15
+ForegroundLink=4, 1, 15
+ForegroundNegative=4, 1, 15
+ForegroundNeutral=4, 1, 15
+ForegroundNormal=4, 1, 15
+ForegroundPositive=4, 1, 15
+ForegroundVisited=4, 1, 15
+
+[Colors:Tooltip]
+BackgroundAlternate=4, 1, 15
+BackgroundNormal=10, 4, 32
+DecorationFocus=124, 155, 255
+DecorationHover=50, 34, 95
+ForegroundActive=255, 158, 100
+ForegroundInactive=176, 174, 214
+ForegroundLink=124, 155, 255
+ForegroundNegative=255, 92, 141
+ForegroundNeutral=255, 203, 107
+ForegroundNormal=226, 224, 250
+ForegroundPositive=102, 230, 168
+ForegroundVisited=199, 125, 255
+
+[Colors:View]
+BackgroundAlternate=7, 3, 24
+BackgroundNormal=10, 4, 32
+DecorationFocus=124, 155, 255
+DecorationHover=50, 34, 95
+ForegroundActive=255, 158, 100
+ForegroundInactive=176, 174, 214
+ForegroundLink=124, 155, 255
+ForegroundNegative=255, 92, 141
+ForegroundNeutral=255, 203, 107
+ForegroundNormal=226, 224, 250
+ForegroundPositive=102, 230, 168
+ForegroundVisited=199, 125, 255
+
+[Colors:Window]
+BackgroundAlternate=4, 1, 15
+BackgroundNormal=7, 3, 24
+DecorationFocus=124, 155, 255
+DecorationHover=50, 34, 95
+ForegroundActive=255, 158, 100
+ForegroundInactive=176, 174, 214
+ForegroundLink=124, 155, 255
+ForegroundNegative=255, 92, 141
+ForegroundNeutral=255, 203, 107
+ForegroundNormal=226, 224, 250
+ForegroundPositive=102, 230, 168
+ForegroundVisited=199, 125, 255
+
+[General]
+ColorScheme=NebulaDrift
+Name=NebulaDrift
+accentActiveTitlebar=false
+shadeSortColumn=true
+
+[KDE]
+contrast=4
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=true
+Decoration position=2
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=140
+View Style=DetailTree
+
+[WM]
+activeBackground=10, 4, 32
+activeBlend=226, 224, 250
+activeForeground=226, 224, 250
+inactiveBackground=4, 1, 15
+inactiveBlend=176, 174, 214
+inactiveForeground=176, 174, 214

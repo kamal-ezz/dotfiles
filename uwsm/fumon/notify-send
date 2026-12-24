@@ -1,29 +1,24 @@
 #!/usr/bin/bash
-# Put first on fumon's PATH by systemd/fumon.service.d/readable-names.conf.
-# fumon (UWSM's failed-unit monitor) puts raw unit names in its notifications,
-# so an app started with `uwsm app` shows up as
-#   app-\x2fhome\x2f...\x2fFetchlane\x2d0.1.0.AppImage@151c33fe....service
-# This turns each name into the app's: Fetchlane-0.1.0.AppImage.
 
 readable() {
-  local unit=${1//\\\\/\\} # fumon doubles backslashes
+  local unit=${1//\\\\/\\}
   local name=${unit%.service}
   name=${name%.scope}
   if [[ $name == app-* ]]; then
     name=${name#app-}
     name=${name#Hyprland-}
     name=${name%@*}
-    name=$(printf '%b' "$name") # \x2f -> /, \x2d -> -
+    name=$(printf '%b' "$name")
     name=${name##*/}
   else
     name=$(printf '%b' "$name")
   fi
-  name=${name//&/&amp;} # mako renders Pango markup
+  name=${name//&/&amp;}
   name=${name//</&lt;}
   printf '%s' "${name//>/&gt;}"
 }
 
-set -f # unit names are split on spaces, never globbed
+set -f
 args=("$@")
 last=$((${#args[@]} - 1))
 if ((last > 0)); then

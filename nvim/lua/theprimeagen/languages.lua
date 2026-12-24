@@ -1,5 +1,3 @@
--- Mason enables installed servers via mason-lspconfig. Keep large downloads
--- explicit so opening the editor never retries a broken package on startup.
 local packages = {
     "gopls", "delve", "vtsls", "tailwindcss-language-server", "rust-analyzer", "lua-language-server",
     "jdtls", "gradle-language-server", "groovy-language-server", "kotlin-lsp",
@@ -67,7 +65,6 @@ vim.treesitter.language.register("json", "jsonc")
 vim.lsp.config("gradle_ls", { workspace_required = true })
 vim.lsp.config("jsonls", { settings = { json = { validate = { enable = true } } } })
 
--- Pass arguments directly to the CLI. Use project wrappers when available.
 local function terminal_command(name, executable, wrapper, markers)
     vim.api.nvim_create_user_command(name, function(opts)
         local root = (wrapper and vim.fs.root(0, wrapper)) or vim.fs.root(0, markers) or vim.fn.getcwd()

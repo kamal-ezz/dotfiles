@@ -1,11 +1,6 @@
 # shellcheck shell=bash disable=SC2034,SC2154
-# Variables shared with setup.sh and the other files trip those two checks.
-# System services, and the user services of the Hyprland session. Sourced by setup.sh.
 
-# UWSM's autostart target for Hyprland. It comes after the graphical session
-# is up, as the services need a display.
-# (wayland-session@hyprland.desktop.target would be a dependency loop: the
-# session waits for that target, which would wait for the services.)
+# Not wayland-session@hyprland.desktop.target: that is a dependency loop.
 session_target="wayland-session-xdg-autostart@hyprland.desktop.target"
 
 session_service() {
@@ -23,8 +18,6 @@ session_service() {
   fi
 }
 
-# Arch enables no service on install. These are the ones the bar's panels
-# talk to (UPower starts on demand).
 enable_system_services() {
   local unit
   for unit in NetworkManager.service bluetooth.service power-profiles-daemon.service; do
@@ -38,8 +31,6 @@ enable_system_services() {
   done
 }
 
-# UWSM starts these services with Hyprland and stops them at logout.
-# Each row lists the required command, unit and optional earlier target.
 enable_session_services() {
   local command unit target
   if command_available uwsm "Hyprland session services"; then

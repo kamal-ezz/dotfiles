@@ -1,10 +1,9 @@
--- Named as in palette.txt. Shadows are crust, at 60% and 33%.
 local colors = {
-    base     = "rgb(1e1e2e)",
-    surface1 = "rgb(45475a)",
-    accent   = "rgb(89b4fa)",
-    crust_60 = "rgba(11111b99)",
-    crust_33 = "rgba(11111b55)",
+    base     = "rgb(0a0420)",
+    surface1 = "rgb(32225f)",
+    accent   = "rgb(7c9bff)",
+    crust_60 = "rgba(04010f99)",
+    crust_33 = "rgba(04010f55)",
 }
 
 hl.config({
@@ -36,7 +35,6 @@ hl.config({
 
         dim_special = 0.25,
 
-        -- Tiled windows get no shadow (see tiled-no-shadow in windows.lua).
         shadow = {
             enabled        = true,
             range          = 24,
@@ -71,13 +69,11 @@ hl.config({
         background_color           = colors.base,
         font_family                = "JetBrainsMono Nerd Font",
 
-        -- VRR only in fullscreen: no desktop flicker.
         vrr                        = 2,
 
         key_press_enables_dpms     = true,
         mouse_move_enables_dpms    = false,
 
-        -- Let a new hyprlock take over if the old one crashes.
         allow_session_lock_restore = true,
         close_special_on_empty     = true,
     },

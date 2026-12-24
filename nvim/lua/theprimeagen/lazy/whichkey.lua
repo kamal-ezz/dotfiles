@@ -1,5 +1,3 @@
--- Not in Prime's config: after a key that starts others, such as Space, a board
--- of what can follow. It shows each mapping's desc.
 return {
     "folke/which-key.nvim",
     event = "VeryLazy",

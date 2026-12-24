@@ -7,7 +7,7 @@ args=()
 
 case "$mode" in
 area)
-  if ! geometry="$(slurp -b '#1e1e2e88' -c '#89b4fa' -s '#89b4fa22' -w 2)"; then
+  if ! geometry="$(slurp -b '#0a042088' -c '#7c9bff' -s '#7c9bff22' -w 2)"; then
     exit 0
   fi
   args=(-g "$geometry")
