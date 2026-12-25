@@ -191,8 +191,8 @@ popover > contents {
   color: @text;
 }
 
-popover :hover,
-popover :selected {
+popover modelbutton:hover,
+popover modelbutton:selected {
   background-color: alpha(@accent, 0.18);
 }
 
