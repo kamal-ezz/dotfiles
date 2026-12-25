@@ -12,7 +12,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-    spec = "theprimeagen.lazy",
+    spec = "config.lazy",
     defaults = { lazy = true },
     change_detection = { notify = false },
     rocks = { enabled = false },

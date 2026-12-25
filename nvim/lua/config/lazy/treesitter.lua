@@ -15,7 +15,7 @@ return {
                     "markdown_inline", "go",
                 })
             end, { desc = "Install development syntax parsers" })
-            local group = vim.api.nvim_create_augroup("ThePrimeagenTreesitter", { clear = true })
+            local group = vim.api.nvim_create_augroup("TreesitterConfig", { clear = true })
             vim.api.nvim_create_autocmd("FileType", {
                 group = group,
                 callback = function(event)

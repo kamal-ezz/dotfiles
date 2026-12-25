@@ -8,7 +8,7 @@ return {
     version = "*",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-        require("theprimeagen.tree_cursor")
+        require("config.tree_cursor")
         require("nvim-tree").setup({
             hijack_netrw = false,
             hijack_directories = { enable = false },

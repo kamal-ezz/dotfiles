@@ -54,7 +54,7 @@ return {
             }
         })
 
-        vim.lsp.config("tailwindcss", require("theprimeagen.tailwind"))
+        vim.lsp.config("tailwindcss", require("config.tailwind"))
 
         require("fidget").setup({})
         require("mason-lspconfig").setup({

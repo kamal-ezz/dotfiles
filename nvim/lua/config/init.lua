@@ -1,10 +1,10 @@
-require("theprimeagen.set")
-require("theprimeagen.remap")
-require("theprimeagen.lazy_init")
-require("theprimeagen.languages")
+require("config.set")
+require("config.remap")
+require("config.lazy_init")
+require("config.languages")
 
 local augroup = vim.api.nvim_create_augroup
-local ThePrimeagenGroup = augroup('ThePrimeagen', {})
+local lsp_group = augroup('LspConfig', {})
 
 local autocmd = vim.api.nvim_create_autocmd
 local yank_group = augroup('HighlightYank', {})
@@ -31,7 +31,7 @@ autocmd('TextYankPost', {
 })
 
 autocmd('LspAttach', {
-    group = ThePrimeagenGroup,
+    group = lsp_group,
     callback = function(e)
         local function map(mode, lhs, rhs, desc)
             vim.keymap.set(mode, lhs, rhs, { buffer = e.buf, desc = desc })
