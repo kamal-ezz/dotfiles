@@ -21,7 +21,6 @@ return {
             { "<leader>vc", group = "code action" },
             { "<leader>vr", group = "references, rename" },
             { "<leader>vw", group = "workspace" },
-            { "<leader>z", group = "zen mode" },
             { "<leader>zi", group = "language server" },
         })
 
