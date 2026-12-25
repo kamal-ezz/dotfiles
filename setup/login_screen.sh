@@ -1,23 +1,18 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 
-greeter_cache="${XDG_CACHE_HOME:-$HOME/.cache}/regreet"
-background_args=(-resize '2560x1440^' -gravity center -extent 2560x1440
-  -blur 0x24 -modulate '60,90' -fill '#04010f' -colorize 12% -quality 92)
+greeter_wallpaper=/var/lib/greeter-wallpaper
 
 greeter_background() {
-  local image="$greeter_cache/background.jpg" key
   [[ -e "$wallpaper" ]] || return 0
   command_available magick "the login screen's background" || return 1
-  key="$(sha256sum <"$wallpaper") ${background_args[*]}"
-  if [[ ! -s "$image" || "$(cat "$image.key" 2>/dev/null)" != "$key" ]]; then
-    mkdir -p -- "$greeter_cache"
-    if ! magick "$wallpaper" "${background_args[@]}" "$image"; then
-      record_failure
-      return 1
-    fi
-    printf '%s\n' "$key" >"$image.key"
+  if [[ ! -O "$greeter_wallpaper" ]] && ! sudo install -d -m755 -o "$(id -un)" -g "$(id -gn)" "$greeter_wallpaper"; then
+    record_failure
+    return 1
   fi
-  install_root "$image" /etc/greetd/background.jpg
+  if ! "$repo_dir/greetd/background.sh"; then
+    record_failure
+    return 1
+  fi
 }
 
 login_screen() {
@@ -26,12 +21,12 @@ login_screen() {
   command_available sway "the login screen" || return 0
   command_available regreet "the login screen" || return 0
 
+  greeter_background || return 0
   install_root "$repo_dir/greetd/sway.conf" /etc/greetd/sway.conf
   install_root "$repo_dir/greetd/hidden-session.desktop" /etc/greetd/data/wayland-sessions/sway.desktop
   install_root "$repo_dir/greetd/regreet.toml" /etc/greetd/regreet.toml
   install_root "$repo_dir/greetd/regreet.css" /etc/greetd/regreet.css
   install_root "$repo_dir/greetd/hidden-session.desktop" /etc/greetd/data/wayland-sessions/hyprland.desktop
-  greeter_background || return 0
   install_root "$repo_dir/greetd/pam" /etc/pam.d/greetd
 
   ((failures == before)) || return 0

@@ -22,3 +22,4 @@ trap 'rm -f "$temp/next"; rmdir "$temp"' EXIT
 ln -s "$(realpath --relative-to="$dir" "$1")" "$temp/next"
 hyprctl hyprpaper wallpaper ",$1,cover"
 mv -Tf "$temp/next" "$current"
+setsid -f "$(dirname "$(realpath "$0")")/../greetd/background.sh" >/dev/null 2>&1 || true

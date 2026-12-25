@@ -163,7 +163,7 @@ check_sources() {
   local sources=(nvim/init.lua)
   link_configs "$1"
   if [[ $desktop == hyprland ]]; then
-    sources+=(greetd/{config.toml,hidden-session.desktop,pam,regreet.css,regreet.toml,sway.conf} \
+    sources+=(greetd/{background.sh,config.toml,hidden-session.desktop,pam,regreet.css,regreet.toml,sway.conf} \
       wallpapers/851.jpg quickshell/{shell.qml,lock/shell.qml,lock/background.frag.qsb,notification_log.py,charge.sh,clipboard.sh,wallpaper.sh})
   fi
   for source in "${sources[@]}"; do

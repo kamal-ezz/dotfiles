@@ -1,7 +1,7 @@
 skip_selection = true
 
 [background]
-path = "/etc/greetd/background.jpg"
+path = "/var/lib/greeter-wallpaper/background.jpg"
 fit = "Cover"
 
 [GTK]
