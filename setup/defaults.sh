@@ -28,9 +28,24 @@ default_browser() {
   fi
 }
 
+mpv_single_window() {
+  local entry="${XDG_DATA_HOME:-$HOME/.local/share}/applications/mpv.desktop" content
+  content="$(sed "s|^Exec=.*|Exec=python3 \"$config_dir/mpv/open.py\" %U|" /usr/share/applications/mpv.desktop)" || {
+    record_failure
+    return 0
+  }
+  [[ "$content" == "$(cat "$entry" 2>/dev/null)" ]] && return 0
+  if mkdir -p -- "${entry%/*}" && printf '%s\n' "$content" >"$entry"; then
+    printf 'mpv opens files in one window\n'
+  else
+    record_failure
+  fi
+}
+
 default_player() {
   local types
   command_available mpv "the default player" || return 0
+  mpv_single_window
   [[ "$(xdg-mime query default video/mp4 2>/dev/null)" == mpv.desktop ]] && return 0
   mapfile -t types < <(sed -n 's/^MimeType=//p' /usr/share/applications/mpv.desktop |
     tr ';' '\n' | grep -E '^(audio|video)/')

@@ -110,6 +110,8 @@ mpv                   mpv/input.conf                            $config_dir/mpv/
 mpv                   mpv/script-opts/uosc.conf                 $config_dir/mpv/script-opts/uosc.conf
 mpv                   mpv/scripts/playlists.lua                 $config_dir/mpv/scripts/playlists.lua
 mpv                   mpv/scripts/desktop.lua                   $config_dir/mpv/scripts/desktop.lua
+mpv                   mpv/scripts/resume.lua                    $config_dir/mpv/scripts/resume.lua
+mpv                   mpv/open.py                               $config_dir/mpv/open.py
 LINKS
   [[ $desktop == hyprland ]] || return 0
   cat <<LINKS
