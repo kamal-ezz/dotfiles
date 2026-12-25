@@ -134,6 +134,7 @@ mako                  hypr/usb_notify.py                        $config_dir/hypr
 fuzzel                hypr/unlock_drive.py                      $config_dir/hypr/unlock_drive.py
 systemd-inhibit       hypr/keepawake.sh                         $config_dir/hypr/keepawake.sh
 hyprpaper             hypr/hyprpaper.conf                       $config_dir/hypr/hyprpaper.conf
+qs                    hypr/lock.sh                              $config_dir/hypr/lock.sh
 hypridle              hypr/hypridle.conf                        $config_dir/hypr/hypridle.conf
 hyprlock              hypr/hyprlock.conf                        $config_dir/hypr/hyprlock.conf
 hyprsunset            hypr/hyprsunset.conf                      $config_dir/hypr/hyprsunset.conf
@@ -161,7 +162,7 @@ check_sources() {
   link_configs "$1"
   if [[ $desktop == hyprland ]]; then
     sources+=(greetd/{config.toml,hidden-session.desktop,pam,regreet.css,regreet.toml,sway.conf} \
-      wallpapers/851.jpg quickshell/{shell.qml,notification_log.py,charge.sh,clipboard.sh,wallpaper.sh})
+      wallpapers/851.jpg quickshell/{shell.qml,lock/shell.qml,lock/background.frag.qsb,notification_log.py,charge.sh,clipboard.sh,wallpaper.sh})
   fi
   for source in "${sources[@]}"; do
     if [[ ! -s "$repo_dir/$source" ]]; then
