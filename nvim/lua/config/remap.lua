@@ -41,9 +41,10 @@ vim.keymap.set("n", "<leader>x", function()
 end, { silent = true, desc = "Make file executable" })
 
 vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
+    if vim.bo.filetype == "lua" or vim.bo.filetype == "vim" then
+        vim.cmd("so")
+    end
 end, { desc = "Run this Lua or Vim file" })
-
 
 vim.keymap.set({ "n", "i" }, "<C-s>", "<cmd>update<CR>", { desc = "Save file" })
 
