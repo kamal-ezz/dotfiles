@@ -1,5 +1,5 @@
 return {
-    "mbbill/undotree",
-    cmd = "UndotreeToggle",
-    keys = { { "<leader>u", "<cmd>UndotreeToggle<CR>", desc = "Undo history" } },
+  "mbbill/undotree",
+  cmd = "UndotreeToggle",
+  keys = { { "<leader>u", "<cmd>UndotreeToggle<CR>", desc = "Undo history" } },
 }

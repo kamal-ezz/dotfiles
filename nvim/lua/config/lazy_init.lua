@@ -12,8 +12,8 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-    spec = "config.lazy",
-    defaults = { lazy = true },
-    change_detection = { notify = false },
-    rocks = { enabled = false },
+  spec = "config.lazy",
+  defaults = { lazy = true },
+  change_detection = { notify = false },
+  rocks = { enabled = false },
 })

@@ -1,4 +1,4 @@
 return {
-    "nvim-lua/plenary.nvim",
-    cmd = { "PlenaryBustedFile", "PlenaryBustedDirectory" },
+  "nvim-lua/plenary.nvim",
+  cmd = { "PlenaryBustedFile", "PlenaryBustedDirectory" },
 }

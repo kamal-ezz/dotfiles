@@ -1,98 +1,98 @@
 local colors = {
-    base     = "rgb(0a0420)",
-    surface1 = "rgb(32225f)",
-    accent   = "rgb(7c9bff)",
-    crust_60 = "rgba(04010f99)",
-    crust_33 = "rgba(04010f55)",
+  base     = "rgb(0a0420)",
+  surface1 = "rgb(32225f)",
+  accent   = "rgb(7c9bff)",
+  crust_60 = "rgba(04010f99)",
+  crust_33 = "rgba(04010f55)",
 }
 
 hl.config({
-    general = {
-        gaps_in  = 3,
-        gaps_out = 8,
+  general = {
+    gaps_in  = 3,
+    gaps_out = 8,
 
-        border_size = 2,
+    border_size = 2,
 
-        col = {
-            active_border   = colors.accent,
-            inactive_border = colors.surface1,
-        },
-
-        resize_on_border = true,
-        allow_tearing    = false,
-        layout           = "dwindle",
-
-        snap = {
-            enabled     = true,
-            window_gap  = 10,
-            monitor_gap = 10,
-        },
+    col = {
+      active_border   = colors.accent,
+      inactive_border = colors.surface1,
     },
 
-    decoration = {
-        rounding       = 6,
-        rounding_power = 2,
+    resize_on_border = true,
+    allow_tearing    = false,
+    layout           = "dwindle",
 
-        dim_special = 0.25,
+    snap = {
+      enabled     = true,
+      window_gap  = 10,
+      monitor_gap = 10,
+    },
+  },
 
-        shadow = {
-            enabled        = true,
-            range          = 24,
-            render_power   = 3,
-            color          = colors.crust_60,
-            color_inactive = colors.crust_33,
-        },
+  decoration = {
+    rounding       = 6,
+    rounding_power = 2,
 
-        blur = {
-            enabled           = true,
-            size              = 4,
-            passes            = 2,
-            new_optimizations = true,
-            ignore_opacity    = true,
-            vibrancy          = 0.15,
-            popups            = false,
-        },
+    dim_special = 0.25,
+
+    shadow = {
+      enabled        = true,
+      range          = 24,
+      render_power   = 3,
+      color          = colors.crust_60,
+      color_inactive = colors.crust_33,
     },
 
-    dwindle = {
-        preserve_split = true,
+    blur = {
+      enabled           = true,
+      size              = 4,
+      passes            = 2,
+      new_optimizations = true,
+      ignore_opacity    = true,
+      vibrancy          = 0.15,
+      popups            = false,
     },
+  },
 
-    layers = {
-        allow_new_top_layers_over_existing_fullscreen = true,
-    },
+  dwindle = {
+    preserve_split = true,
+  },
 
-    misc = {
-        disable_splash_rendering   = true,
-        disable_hyprland_logo      = true,
-        force_default_wallpaper    = 0,
-        background_color           = colors.base,
-        font_family                = "JetBrainsMono Nerd Font",
+  layers = {
+    allow_new_top_layers_over_existing_fullscreen = true,
+  },
 
-        vrr                        = 2,
+  misc = {
+    disable_splash_rendering   = true,
+    disable_hyprland_logo      = true,
+    force_default_wallpaper    = 0,
+    background_color           = colors.base,
+    font_family                = "JetBrainsMono Nerd Font",
 
-        key_press_enables_dpms     = true,
-        mouse_move_enables_dpms    = false,
+    vrr                        = 2,
 
-        allow_session_lock_restore = true,
-        close_special_on_empty     = true,
-    },
+    key_press_enables_dpms     = true,
+    mouse_move_enables_dpms    = false,
 
-    render = {
-        direct_scanout = 2,
-    },
+    allow_session_lock_restore = true,
+    close_special_on_empty     = true,
+  },
 
-    cursor = {
-        inactive_timeout  = 5,
-        hide_on_key_press = true,
-    },
+  render = {
+    direct_scanout = 2,
+  },
 
-    ecosystem = {
-        no_update_news  = true,
-        no_donation_nag = true,
-    },
+  cursor = {
+    inactive_timeout  = 5,
+    hide_on_key_press = true,
+  },
 
-    debug = {
-        vfr = true,
-    },
+  ecosystem = {
+    no_update_news  = true,
+    no_donation_nag = true,
+  },
+
+  debug = {
+    vfr = true,
+  },
 })

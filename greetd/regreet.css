@@ -1,34 +1,34 @@
-@define-color crust    #04010f;
-@define-color mantle   #070318;
-@define-color base     #0a0420;
+@define-color crust #04010f;
+@define-color mantle #070318;
+@define-color base #0a0420;
 @define-color surface0 #1a0e38;
 @define-color surface1 #32225f;
 @define-color overlay0 #5c5a88;
 @define-color overlay1 #7f7dae;
-@define-color subtext  #c8c6e8;
-@define-color text     #e2e0fa;
+@define-color subtext #c8c6e8;
+@define-color text #e2e0fa;
 @define-color lavender #d58bff;
-@define-color accent   #7c9bff;
-@define-color peach    #ff9e64;
-@define-color red      #ff5c8d;
+@define-color accent #7c9bff;
+@define-color peach #ff9e64;
+@define-color red #ff5c8d;
 
 window {
   background-color: @crust;
   color: @text;
 }
 
-overlay > frame.background:nth-child(3) {
+overlay>frame.background:nth-child(3) {
   margin-top: 190px;
   background: none;
   border: none;
   box-shadow: none;
 }
 
-frame > label {
+frame>label {
   color: @text;
 }
 
-overlay > frame.background:nth-child(2) {
+overlay>frame.background:nth-child(2) {
   margin-top: 100px;
   padding: 10px 14px 6px;
   background-color: alpha(@crust, 0.72);
@@ -37,12 +37,12 @@ overlay > frame.background:nth-child(2) {
   box-shadow: 0 12px 40px alpha(@crust, 0.4);
 }
 
-grid > label:first-child {
+grid>label:first-child {
   color: @text;
   font-size: 15pt;
 }
 
-grid > label {
+grid>label {
   color: @overlay1;
   font-size: 11pt;
 }
@@ -74,20 +74,20 @@ combobox button.combo:checked {
   background-color: alpha(@base, 0.95);
 }
 
-entry > text > selection {
+entry>text>selection {
   background-color: alpha(@accent, 0.35);
   color: @text;
 }
 
-entry > image {
+entry>image {
   color: @overlay1;
 }
 
-entry > image:hover {
+entry>image:hover {
   color: @text;
 }
 
-grid > button.toggle {
+grid>button.toggle {
   min-width: 44px;
   min-height: 44px;
   padding: 0;
@@ -99,17 +99,17 @@ grid > button.toggle {
   transition: all 180ms ease-out;
 }
 
-grid > button.toggle:hover {
+grid>button.toggle:hover {
   background-color: alpha(@surface0, 0.7);
   color: @text;
 }
 
-grid > button.toggle:checked {
+grid>button.toggle:checked {
   border-color: alpha(@accent, 0.6);
   color: @accent;
 }
 
-grid > box > button {
+grid>box>button {
   min-height: 40px;
   padding: 0 22px;
   background: none;
@@ -122,24 +122,24 @@ grid > box > button {
   transition: all 180ms ease-out;
 }
 
-grid > box > button:hover {
+grid>box>button:hover {
   background-color: alpha(@surface0, 0.7);
   color: @text;
 }
 
-grid > box > button.suggested-action {
+grid>box>button.suggested-action {
   background-color: @accent;
   background-image: none;
   border-color: @accent;
   color: @crust;
 }
 
-grid > box > button.suggested-action:hover {
+grid>box>button.suggested-action:hover {
   background-color: @lavender;
   border-color: @lavender;
 }
 
-grid > box > button:disabled {
+grid>box>button:disabled {
   opacity: 0.4;
 }
 
@@ -148,7 +148,7 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-overlay > box > box > button {
+overlay>box>box>button {
   min-height: 34px;
   padding: 0 18px;
   background-color: alpha(@crust, 0.55);
@@ -161,29 +161,29 @@ overlay > box > box > button {
   transition: all 180ms ease-out;
 }
 
-overlay > box > box > button:first-child:hover {
+overlay>box>box>button:first-child:hover {
   border-color: alpha(@peach, 0.7);
   color: @peach;
 }
 
-overlay > box > box > button:last-child:hover {
+overlay>box>box>button:last-child:hover {
   border-color: alpha(@red, 0.7);
   color: @red;
 }
 
-infobar > revealer > box {
+infobar>revealer>box {
   background-color: alpha(@crust, 0.8);
   border: 1px solid @surface1;
   border-radius: 12px;
   color: @text;
 }
 
-infobar.error > revealer > box {
+infobar.error>revealer>box {
   border-color: alpha(@red, 0.7);
   color: @red;
 }
 
-popover > contents {
+popover>contents {
   background-color: @mantle;
   border: 1px solid @surface1;
   border-radius: 12px;

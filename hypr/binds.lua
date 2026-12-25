@@ -35,21 +35,21 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(nightlight .. " toggle"))
 
 local resizeStep = 40
 local arrows = {
-    left  = { -resizeStep, 0 },
-    right = {  resizeStep, 0 },
-    up    = { 0, -resizeStep },
-    down  = { 0,  resizeStep },
+  left  = { -resizeStep, 0 },
+  right = {  resizeStep, 0 },
+  up    = { 0, -resizeStep },
+  down  = { 0,  resizeStep },
 }
 for direction, delta in pairs(arrows) do
-    hl.bind(mainMod .. " + " .. direction,         hl.dsp.focus({ direction = direction }))
-    hl.bind(mainMod .. " + SHIFT + " .. direction, hl.dsp.window.move({ direction = direction }))
-    hl.bind(mainMod .. " + CTRL + " .. direction,  hl.dsp.window.resize({ x = delta[1], y = delta[2], relative = true }), { repeating = true })
+  hl.bind(mainMod .. " + " .. direction,         hl.dsp.focus({ direction = direction }))
+  hl.bind(mainMod .. " + SHIFT + " .. direction, hl.dsp.window.move({ direction = direction }))
+  hl.bind(mainMod .. " + CTRL + " .. direction,  hl.dsp.window.resize({ x = delta[1], y = delta[2], relative = true }), { repeating = true })
 end
 
 for i = 1, 10 do
-    local key = i % 10
-    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+  local key = i % 10
+  hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+  hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 hl.bind(mainMod .. " + Tab",         hl.dsp.focus({ workspace = "e+1" }))
