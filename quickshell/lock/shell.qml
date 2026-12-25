@@ -4,13 +4,11 @@ import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
 
-// Matches hypr/hyprlock.conf, which stays as the fallback in hypr/lock.sh.
 ShellRoot {
     id: root
     property string battery: ""
     property string batteryColor: "#c8c6e8"
     property string today: ""
-    // Monitor scales by name: Qt rounds fractional ones up here.
     property var scales: null
     settings.watchFiles: false
 
@@ -30,7 +28,6 @@ ShellRoot {
     }
     property real shown: 1
 
-    // lock.sh starts hyprlock unless this exits with 42.
     Timer {
         interval: 5000
         running: true
@@ -94,7 +91,6 @@ ShellRoot {
 
             Item {
                 id: page
-                // hyprlock measures in physical pixels, so undo the monitor's scale.
                 readonly property real unit: 1 / (root.scales?.[surface.screen?.name] || Screen.devicePixelRatio)
                 function snap(value) { return Math.round(value / unit) * unit }
                 function middle(item) { return snap((width - item.width) / 2) }

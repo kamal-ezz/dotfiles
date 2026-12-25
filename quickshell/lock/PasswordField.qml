@@ -1,6 +1,5 @@
 import QtQuick
 
-// Sizes and colours follow the input-field in hypr/hyprlock.conf.
 Rectangle {
     id: field
     required property var auth

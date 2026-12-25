@@ -1,6 +1,4 @@
 #version 440
-// hyprlock's background blur (one pass, size 1), its contrast, vibrancy, noise and brightness.
-// Rebuild after editing: /usr/lib/qt6/bin/qsb --qt6 -o background.frag.qsb background.frag
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 layout(std140, binding = 0) uniform buf {

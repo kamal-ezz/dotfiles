@@ -29,7 +29,6 @@ Item {
         font.family: "JetBrainsMono Nerd Font"
         font.pointSize: label.points * label.unit
         font.hintingPreference: Font.PreferNoHinting
-        // hyprlock rounds each letter's width (0.8 px per point) to whole pixels.
         font.letterSpacing: (Math.round(label.points * 0.8) - label.points * 0.8) * label.unit
         renderType: Text.NativeRendering
     }
