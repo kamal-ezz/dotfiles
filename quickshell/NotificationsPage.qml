@@ -39,8 +39,11 @@ Column {
                 }
                 IconImage {
                     x: 8; y: 12; implicitSize: 24
-                    source: Quickshell.iconPath(card.entry.desktop || card.entry.app.toLowerCase(),
-                                                "dialog-information")
+                    source: Quickshell.iconPath(
+                        card.entry.desktop
+                        || (card.entry.icon && !card.entry.icon.includes("/") ? card.entry.icon : "")
+                        || card.entry.app.toLowerCase(),
+                        "dialog-information")
                 }
                 Column {
                     id: content
@@ -54,7 +57,7 @@ Column {
                     Label { width: parent.width; text: card.entry.summary; font.bold: true }
                     Label {
                         width: parent.width
-                        text: card.entry.body.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&")
+                        text: card.entry.body.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">")
                         visible: !!text; wrapMode: Text.Wrap; maximumLineCount: 4
                     }
                 }
