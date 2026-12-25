@@ -96,6 +96,7 @@ starship              starship.toml                             $config_dir/star
 git                   git/config                                $config_dir/git/config
 bat                   bat/config                                $config_dir/bat/config
 fastfetch             fastfetch/config.jsonc                    $config_dir/fastfetch/config.jsonc
+fastfetch             fastfetch/logo.txt                        $config_dir/fastfetch/logo.txt
 btop                  btop/btop.conf                            $config_dir/btop/btop.conf
 btop                  btop/themes/nebula-drift.theme        $config_dir/btop/themes/nebula-drift.theme
 fc-match              fontconfig/fonts.conf                     $config_dir/fontconfig/fonts.conf
