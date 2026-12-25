@@ -18,16 +18,63 @@ readable() {
   printf '%s' "${name//>/&gt;}"
 }
 
+is_oom_kill() {
+  [[ "$(systemctl --user show --property=Result --value -- "$1" 2>/dev/null)" == oom-kill ]]
+}
+
+# Auto-named `systemd-run --scope` commands run in the foreground, so their caller already sees the failure.
+is_transient_run() {
+  [[ $1 =~ ^run-(p[0-9]+-i[0-9]+|[ur]?[0-9a-f]+)\.scope$ ]]
+}
+
 set -f
 args=("$@")
 last=$((${#args[@]} - 1))
 if ((last > 0)); then
+  summary_idx=$((last - 1))
+  summary="${args[summary_idx]}"
+
+  if [[ $summary == "Unit recovered" ]]; then
+    raw=${args[last]//\\\\/\\}
+    is_transient_run "$raw" && exit 0
+  fi
+
+  failure=0
+  [[ $summary == *"Failed unit"* ]] && failure=1
+
   names=()
+  oom=0
   for unit in ${args[last]}; do
-    names+=("$(readable "$unit")")
+    raw=${unit//\\\\/\\}
+    ((failure)) && is_transient_run "$raw" && continue
+    name="$(readable "$unit")"
+    if ((failure)) && is_oom_kill "$raw"; then
+      oom=$((oom + 1))
+      name+=" (out of memory)"
+    fi
+    names+=("$name")
   done
+
+  if ((failure)); then
+    ((${#names[@]})) || exit 0
+    if ((oom == ${#names[@]})); then
+      args[summary_idx]="Out of memory"
+      names=("${names[@]% (out of memory)}")
+    elif ((${#names[@]} == 1)); then
+      args[summary_idx]="Failed unit detected"
+    else
+      args[summary_idx]="${#names[@]} Failed units detected"
+    fi
+  fi
+
   body=$(printf '%s\n' "${names[@]}")
   args[last]=$body
 fi
 
-exec /usr/bin/notify-send "${args[@]}"
+clean_args=()
+for arg in "${args[@]}"; do
+  [[ $arg == "--replace-id=" ]] && continue
+  clean_args+=("$arg")
+done
+
+exec /usr/bin/notify-send "${clean_args[@]}"
