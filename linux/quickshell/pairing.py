@@ -34,6 +34,7 @@ def prop(proxy, name, default=None):
 class Agent:
     def __init__(self):
         self.invocation = None
+        self.accepted = None
         self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
         self.manager = Gio.DBusObjectManagerClient.new_for_bus_sync(
             Gio.BusType.SYSTEM, Gio.DBusObjectManagerClientFlags.NONE, BLUEZ, "/", None, None, None
@@ -75,16 +76,17 @@ class Agent:
         device = obj.get_interface(DEVICE) if obj else None
         return prop(device, "Alias", "") or "The device"
 
-    def ask(self, invocation, text, code="", question=True):
+    def ask(self, invocation, text, code="", question=True, accepted=None):
         if self.invocation:
             self.invocation.return_dbus_error("org.bluez.Error.Canceled", "Another request came in")
         self.invocation = invocation if question else None
+        self.accepted = accepted
         print(json.dumps(dict(text=text, code=code, question=question)), flush=True)
 
     def answer(self, accept):
         if self.invocation:
             if accept:
-                self.invocation.return_value(None)
+                self.invocation.return_value(self.accepted)
             else:
                 self.invocation.return_dbus_error("org.bluez.Error.Rejected", "Rejected in the panel")
         self.invocation = None
@@ -120,7 +122,13 @@ class Agent:
             else:
                 invocation.return_dbus_error("org.bluez.Error.Rejected", "Not paired")
         elif method == "RequestPinCode":
-            invocation.return_value(GLib.Variant("(s)", ("0000",)))
+            (device,) = args
+            self.ask(
+                invocation,
+                f"Pair with {self.name_of(device)} using this code?",
+                "0000",
+                accepted=GLib.Variant("(s)", ("0000",)),
+            )
         elif method == "RequestPasskey":
             invocation.return_dbus_error("org.bluez.Error.Rejected", "Not supported")
         elif method == "Cancel":

@@ -72,7 +72,7 @@ hl.config({
     vrr                        = 0,
 
     key_press_enables_dpms     = true,
-    mouse_move_enables_dpms    = false,
+    mouse_move_enables_dpms    = true,
 
     allow_session_lock_restore = true,
     close_special_on_empty     = true,

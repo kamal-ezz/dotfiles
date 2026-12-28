@@ -17,7 +17,7 @@ key="$(sha256sum <"$wallpaper") ${effect[*]}"
 
 temp="$(mktemp "$target/.background.XXXXXXXX")"
 trap 'rm -f -- "$temp"' EXIT
-magick "$wallpaper" "${effect[@]}" "jpg:$temp"
+magick "${wallpaper}[0]" "${effect[@]}" "jpg:$temp"
 chmod 644 -- "$temp"
 mv -f -- "$temp" "$target/background.jpg"
 printf '%s\n' "$key" >"$cache/background.key"

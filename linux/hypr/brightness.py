@@ -7,7 +7,7 @@ CURVE = 1.5
 
 
 def read_light():
-    fields = read("brightnessctl", "-m").split("\n")[0].split(",")
+    fields = read("brightnessctl", "-c", "backlight", "-m").split("\n")[0].split(",")
     if len(fields) < 5:
         sys.exit(1)
     return int(fields[2]), int(fields[4])
@@ -19,7 +19,7 @@ def percent():
 
 
 def change(amount):
-    run("brightnessctl", "-q", f"-e{CURVE}", "-n2", "set", amount)
+    run("brightnessctl", "-c", "backlight", "-q", f"-e{CURVE}", "-n2", "set", amount)
     refresh("display")
     if not SILENT:
         level = percent()
@@ -29,7 +29,7 @@ def change(amount):
 def dim():
     current, maximum = read_light()
     target = max(1, min(maximum // 10, current // 2))
-    run("brightnessctl", "-q", "-s", "set", str(target))
+    run("brightnessctl", "-c", "backlight", "-q", "-s", "set", str(target))
     refresh("display")
 
 
@@ -46,7 +46,7 @@ def main():
         case ["dim", *_]:
             dim()
         case ["restore", *_]:
-            run("brightnessctl", "-q", "-r", quiet=True)
+            run("brightnessctl", "-c", "backlight", "-q", "-r", quiet=True)
             refresh("display")
         case _:
             usage("get|set <percent>|up|down [step]|dim|restore")

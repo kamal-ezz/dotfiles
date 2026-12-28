@@ -57,3 +57,9 @@ invisible=0
 format=Private notification
 icons=0
 history=0
+
+[mode=private app-name=osd]
+format=<b>%s</b>
+
+[mode=private app-name=Battery]
+format=<b>%s</b>\n%b

@@ -96,12 +96,14 @@ local function cycle()
   hl.exec_cmd("qs ipc call desktop cycle")
 end
 hl.bind("ALT + Tab", cycle, { description = "Cycle recent windows" })
-hl.bind("Alt_L", function()
-  if switching then
-    switching = false
-    hl.exec_cmd("qs ipc call desktop accept")
-  end
-end, { release = true, non_consuming = true, ignore_mods = true })
+for _, alt in ipairs({ "Alt_L", "Alt_R" }) do
+  hl.bind(alt, function()
+    if switching then
+      switching = false
+      hl.exec_cmd("qs ipc call desktop accept")
+    end
+  end, { release = true, non_consuming = true, ignore_mods = true })
+end
 
 local launcher = "python3 $HOME/.config/fuzzel/launcher.py "
 hl.bind("SUPER + R", hl.dsp.exec_cmd(launcher .. "windows"), { description = "Search open windows" })

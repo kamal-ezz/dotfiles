@@ -13,7 +13,7 @@ def active():
 
 def block_sleep():
     inhibit = ["systemd-inhibit", "--what=sleep", "--who=Keep awake", "--why=Blocked from the bar"]
-    run("systemd-run", "--user", "--quiet", f"--unit={UNIT}", *inhibit, "sleep", "infinity")
+    run("systemd-run", "--user", "--quiet", "--collect", f"--unit={UNIT}", *inhibit, "sleep", "infinity")
 
 
 def allow_sleep():

@@ -57,7 +57,7 @@ Column {
                     Label { width: parent.width; text: card.entry.summary; font.bold: true }
                     Label {
                         width: parent.width
-                        text: card.entry.body.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">")
+                        text: card.entry.body.replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")
                         visible: !!text; wrapMode: Text.Wrap; maximumLineCount: 4
                     }
                 }

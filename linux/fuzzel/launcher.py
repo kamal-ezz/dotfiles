@@ -27,7 +27,7 @@ def choose(title, labels, *options):
 
 def copy(text):
     sp.run(["wl-copy"], input=text, text=True, check=True)
-    sp.run(["notify-send", "Copied to clipboard", text[:100]])
+    sp.run(["notify-send", "--", "Copied to clipboard", text[:100]])
 
 
 def windows():
