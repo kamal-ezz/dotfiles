@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from desktop import RUNTIME, osd, read, run, usage
+from desktop import RUNTIME, color, osd, read, run, usage
 from keepawake import allow_sleep
 
 LOW = 20
@@ -68,14 +68,14 @@ def warn(level, capacity):
 
 def label(capacity, status, plugged):
     if plugged:
-        color = "66e6a8"
+        tint = color("green", "#66e6a8")
     elif capacity <= CRITICAL:
-        color = "ff5c8d"
+        tint = color("red", "#ff5c8d")
     elif capacity <= LOW:
-        color = "ffcb6b"
+        tint = color("yellow", "#ffcb6b")
     else:
-        color = "c8c6e8"
-    return f'<span foreground="#{color}">{icon(capacity, status)}  {capacity}%</span>'
+        tint = color("subtext", "#c8c6e8")
+    return f'<span foreground="{tint}">{icon(capacity, status)}  {capacity}%</span>'
 
 
 def load_state(plugged):

@@ -2,7 +2,7 @@ import re
 import sys
 from pathlib import Path
 
-PALETTE = Path(__file__).with_name("palette.txt")
+PALETTE = Path(__file__).parent.parent / "themes/nebula-drift.txt"
 HEX = r"([0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)"
 FORMS = [
     re.compile(rf"#{HEX}\b"),
@@ -28,11 +28,11 @@ def main(paths):
             for form in FORMS:
                 for match in form.finditer(line):
                     if without_alpha(match.group(1), path).lower() not in palette:
-                        print(f"{path}:{number}: {match.group(0).strip('= ')} is not in palette.txt")
+                        print(f"{path}:{number}: {match.group(0).strip('= ')} is not in nebula-drift.txt")
                         strays += 1
             for match in TERMINAL.finditer(line):
                 if "".join(f"{int(part):02x}" for part in match.groups()) not in palette:
-                    print(f"{path}:{number}: {match.group(0)} is not in palette.txt")
+                    print(f"{path}:{number}: {match.group(0)} is not in nebula-drift.txt")
                     strays += 1
     return 1 if strays else 0
 

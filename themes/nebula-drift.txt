@@ -20,13 +20,6 @@ yellow    #ffcb6b
 peach     #ff9e64
 red       #ff5c8d
 
-bright_accent  #7c9bff
-bright_pink    #c77dff
-bright_cyan    #57e6f0
-bright_green   #66e6a8
-bright_yellow  #ff9e64
-bright_red     #ff5c8d
-
 diff_red           #2a0f2e
 diff_red_strong    #541e41
 diff_green         #162132

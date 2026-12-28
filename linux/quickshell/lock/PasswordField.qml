@@ -14,7 +14,7 @@ Rectangle {
     radius: 28 * unit
     color: "transparent"
     border.width: 2 * unit
-    border.color: auth.checking ? "#ff9e64" : failed && length === 0 ? "#ff5c8d" : auth.capsLock ? "#ffcb6b" : "#7c9bff"
+    border.color: auth.checking ? Colors.peach : failed && length === 0 ? Colors.red : auth.capsLock ? Colors.yellow : Colors.accent
     Behavior on border.color { ColorAnimation { duration: 800 } }
     Behavior on width {
         NumberAnimation { duration: 800; easing.type: Easing.BezierSpline; easing.bezierCurve: [0, 0.75, 0.15, 1, 1, 1] }
@@ -36,7 +36,7 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: 2 * field.unit
         radius: 26 * field.unit
-        color: "#cc0a0420"
+        color: Qt.alpha(Colors.base, 0.8)
         clip: true
 
         LockLabel {
@@ -47,7 +47,7 @@ Rectangle {
             unit: field.unit
             points: 13
             text: field.failed ? field.auth.failure : "Password…"
-            color: field.failed ? "#ff5c8d" : "#7f7dae"
+            color: field.failed ? Colors.red : Colors.overlay1
         }
 
         Repeater {
@@ -64,7 +64,7 @@ Rectangle {
                 width: 12 * field.unit
                 height: width
                 radius: width / 2
-                color: "#e2e0fa"
+                color: Colors.text
                 opacity: part === 0 ? 1 : index === whole ? part : index === whole - field.most ? 1 - part : 1
             }
         }
@@ -94,7 +94,7 @@ Rectangle {
             unit: field.unit
             points: 15
             text: field.auth.revealed ? "\udb80\ude09" : "\udb80\ude08"
-            color: eye.containsMouse ? "#e2e0fa" : "#7f7dae"
+            color: eye.containsMouse ? Colors.text : Colors.overlay1
             MouseArea {
                 id: eye
                 anchors.fill: parent

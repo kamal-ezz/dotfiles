@@ -4,13 +4,14 @@ import tempfile
 import time
 from pathlib import Path
 
-from desktop import call, read, run, usage
+from desktop import call, color, read, run, usage
 
 DIRECTORY = Path.home() / "Pictures/Screenshots"
 
 
 def select_area():
-    return read("slurp", "-b", "#0a042088", "-c", "#7c9bff", "-s", "#7c9bff22", "-w", "2")
+    base, accent = color("base", "#0a0420"), color("accent", "#7c9bff")
+    return read("slurp", "-b", f"{base}88", "-c", accent, "-s", f"{accent}22", "-w", "2")
 
 
 def main():

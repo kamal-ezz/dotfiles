@@ -5,6 +5,7 @@ import sys
 from common import ON_MACOS, Results, fail, report_results
 from links import check_sources, link_configs, preview_links, prune_links
 from mpv import fetch_mpv_scripts
+from switch_theme import refresh_theme
 
 
 def parse_arguments():
@@ -33,6 +34,7 @@ def macos_steps():
     from mac import default_image_viewer, load_zsh_theme
 
     return [
+        refresh_theme,
         prune_links,
         lambda: link_configs(False),
         load_zsh_theme,
@@ -56,9 +58,10 @@ def linux_steps(hyprland):
         packages.install_bun,
         services.enable_system_services,
         defaults.login_shell,
+        refresh_theme,
         prune_links,
         lambda: link_configs(hyprland),
-        *([theme.install_wallpaper] if hyprland else []),
+        *([theme.install_wallpapers] if hyprland else []),
         theme.theme_kde_apps,
         theme.theme_gtk_apps,
         fetch_mpv_scripts,

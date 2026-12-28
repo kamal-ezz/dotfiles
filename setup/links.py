@@ -14,6 +14,7 @@ from common import (
     has_content,
     warn,
 )
+from recolor import COPIES, source_for
 
 
 def in_config(system, command, *paths):
@@ -30,6 +31,7 @@ def user_unit(command, unit):
 
 
 SHARED = [
+    (None, "setup/switch_theme.py", HOME / ".local/bin/theme"),
     ("tmux", "shared/tmux.conf", HOME / ".tmux.conf"),
     *shared("bat", "bat/config"),
     *shared("btop", "btop/btop.conf", "btop/themes/nebula-drift.theme"),
@@ -141,7 +143,7 @@ HYPRLAND_SOURCES = [
     "linux/quickshell/security.py",
     "linux/quickshell/shell.qml",
     "linux/quickshell/wallpaper.py",
-    "linux/wallpapers/851.jpg",
+    "shared/wallpapers/851.jpg",
 ]
 
 
@@ -152,7 +154,7 @@ def config_links(hyprland):
 
 
 def needs_exec(source):
-    if source == "linux/uwsm/fumon/notify-send":
+    if source in ("linux/uwsm/fumon/notify-send", "setup/switch_theme.py"):
         return True
     return source.startswith("linux/hypr/") and (REPO / source).read_bytes().startswith(b"#!")
 
@@ -175,14 +177,23 @@ def links_to(target, source):
 
 def preview_links(hyprland):
     for command, source, target in config_links(hyprland):
-        if links_to(target, REPO / source) or (command and not command_available(command, target)):
+        if links_to(target, source_for(source)) or (command and not command_available(command, target)):
             continue
         print(f"Would {'back up and link' if os.path.lexists(target) else 'link'} {target}")
 
 
 def link_configs(hyprland):
     for command, source, target in config_links(hyprland):
-        link_config(command, REPO / source, target)
+        link_config(command, source_for(source), target)
+
+
+def repoint(source, target, copied):
+    versions = {False: REPO / source, True: COPIES / source}
+    if target.is_symlink() and os.readlink(target) == str(versions[not copied]):
+        fresh = target.with_name(f".{target.name}.new")
+        fresh.unlink(missing_ok=True)
+        fresh.symlink_to(versions[copied])
+        fresh.replace(target)
 
 
 def backup_path(target):
@@ -226,8 +237,8 @@ def find_stale(directory, depth):
         return
     for entry in entries:
         if entry.is_symlink():
-            in_repo = os.readlink(entry.path).startswith(f"{REPO}/")
-            if in_repo and not os.path.exists(entry.path) and ".bak." not in entry.path:
+            ours = os.readlink(entry.path).startswith((f"{REPO}/", f"{COPIES}/"))
+            if ours and not os.path.exists(entry.path) and ".bak." not in entry.path:
                 yield entry.path
         elif depth > 1 and entry.is_dir(follow_symlinks=False):
             yield from find_stale(entry.path, depth - 1)

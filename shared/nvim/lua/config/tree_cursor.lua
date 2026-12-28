@@ -2,7 +2,8 @@ local group = vim.api.nvim_create_augroup("TreeCursor", { clear = true })
 local previous
 
 local function highlight()
-  vim.api.nvim_set_hl(0, "TreeHiddenCursor", { bg = "#0a0420", blend = 100 })
+  local base = require("catppuccin.palettes").get_palette().base
+  vim.api.nvim_set_hl(0, "TreeHiddenCursor", { bg = base, blend = 100 })
 end
 
 local function update()

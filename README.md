@@ -14,6 +14,21 @@ distro, install the programs first and setup links their configs. The login scre
 
 On macOS, install the tools first with `brew bundle --file ~/dotfiles/macos/Brewfile`.
 
+## Themes
+
+```sh
+theme             # list the themes
+theme rose-pine   # switch
+```
+
+Each theme is a file in `themes/`. To add one, copy a file there and change its colours. `color0` to `color15` are the
+terminal's colours and can be left out.
+
+Nebula Drift is the default, and the configs in this repo are written in its colours. Any other theme uses recoloured
+copies in `~/.config/dotfiles/theme/`, so edit the configs here and run `theme` with its name again to update them.
+Terminals, Neovim, tmux, the bar and window borders change straight away, and other apps when you reopen them. The login
+screen stays Nebula Drift.
+
 ## Logos
 
 `linux/logos/logos.txt` has a line for each distro, starting with the `ID` in `/etc/os-release`. Any distro without one
@@ -29,8 +44,9 @@ The large picture in fastfetch is `linux/fastfetch/logo.txt`.
 
 | Folder | Contents |
 | --- | --- |
-| `shared/` | Configs both systems use |
-| `linux/` | Configs for Linux, including the login screen and wallpaper |
+| `shared/` | Configs both systems use, and the wallpapers |
+| `linux/` | Configs for Linux, including the login screen |
 | `macos/` | Configs for the Mac, and its Brewfile |
 | `setup/` | The installer; `links.py` lists where each config goes, `distros.py` the package names |
-| `checks/` | Lint scripts for pre-commit, and the colour palette |
+| `themes/` | The colours of each theme |
+| `checks/` | Lint scripts for pre-commit |

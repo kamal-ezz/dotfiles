@@ -33,8 +33,8 @@ repos:
         pass_filenames: false
 
       - id: palette
-        name: Check colours against palette.txt
+        name: Check colours against Nebula Drift
         language: unsupported
         entry: python3 checks/palette.py
         types: [text]
-        exclude: ^checks/palette\.txt$
+        exclude: ^themes/

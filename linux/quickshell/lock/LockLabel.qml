@@ -25,7 +25,7 @@ Item {
     Text {
         id: words
         textFormat: Text.PlainText
-        color: "#e2e0fa"
+        color: Colors.text
         font.family: "JetBrainsMono Nerd Font"
         font.pointSize: label.points * label.unit
         font.hintingPreference: Font.PreferNoHinting

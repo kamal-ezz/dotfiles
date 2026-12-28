@@ -13,6 +13,7 @@ from common import (
     run,
 )
 from links import link_config
+from recolor import active_theme, source_for
 
 GTK_SETTINGS = {
     "color-scheme": "prefer-dark",
@@ -23,19 +24,19 @@ GTK_SETTINGS = {
 }
 
 
-def install_wallpaper():
+def install_wallpapers():
     result = execute(["xdg-user-dir", "PICTURES"], stdout=subprocess.PIPE)
     if result.returncode != 0:
         record_failure()
         return
-    image = Path(result.stdout.rstrip("\n")) / "Wallpapers/851.jpg"
-    if not image.exists():
-        image.parent.mkdir(parents=True, exist_ok=True)
-        if not run("cp", "-nT", "--", REPO / "linux/wallpapers/851.jpg", image):
+    folder = Path(result.stdout.rstrip("\n")) / "Wallpapers"
+    folder.mkdir(parents=True, exist_ok=True)
+    for image in sorted((REPO / "shared/wallpapers").iterdir()):
+        if not (folder / image.name).exists() and not run("cp", "-nT", "--", image, folder / image.name):
             record_failure()
             return
     if not WALLPAPER.exists():
-        link_config("hyprpaper", image, WALLPAPER)
+        link_config("hyprpaper", folder / "851.jpg", WALLPAPER)
 
 
 def set_kde(group, key, value):
@@ -53,19 +54,23 @@ def apply_scheme(scheme):
     return True
 
 
-def theme_kde_apps():
-    if not command_available("kwriteconfig6", "the KDE apps' theme"):
-        return
+def color_kde_apps():
     file = CONFIG / "kdeglobals"
-    scheme = (REPO / "linux/dolphin/NebulaDrift.colors").read_bytes()
+    scheme = source_for("linux/dolphin/NebulaDrift.colors").read_bytes()
     digest = hashlib.sha1(scheme).hexdigest()
     if capture("kreadconfig6", "--file", file, "--group", "General", "--key", "ColorSchemeHash") != digest:
         if not apply_scheme(scheme.decode()):
             record_failure()
-            return
+            return False
         if set_kde("General", "ColorSchemeHash", digest):
-            print("KDE apps use Nebula Drift")
+            print(f"KDE apps use {active_theme().replace('-', ' ').title()}")
+    return True
 
+
+def theme_kde_apps():
+    if not command_available("kwriteconfig6", "the KDE apps' theme") or not color_kde_apps():
+        return
+    file = CONFIG / "kdeglobals"
     if not (
         set_kde("Icons", "Theme", "Papirus-Dark")
         and set_kde("UiSettings", "ColorScheme", "NebulaDrift")

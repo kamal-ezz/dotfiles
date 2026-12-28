@@ -7,7 +7,7 @@ import Quickshell.Wayland
 ShellRoot {
     id: root
     property string battery: ""
-    property string batteryColor: "#c8c6e8"
+    property string batteryColor: Colors.subtext
     property string today: ""
     property var scales: null
     settings.watchFiles: false
@@ -65,7 +65,7 @@ ShellRoot {
         stdout: StdioCollector {
             onStreamFinished: {
                 const label = text.match(/^<span foreground="(#\w+)">(.*)<\/span>/)
-                root.batteryColor = label ? label[1] : "#c8c6e8"
+                root.batteryColor = label ? label[1] : Colors.subtext
                 root.battery = label ? label[2] : ""
             }
         }
@@ -87,7 +87,7 @@ ShellRoot {
         locked: true
         WlSessionLockSurface {
             id: surface
-            color: "#0a0420"
+            color: Colors.base
 
             Item {
                 id: page
@@ -153,7 +153,7 @@ ShellRoot {
                     LockLabel {
                         unit: page.unit
                         points: 20
-                        color: "#c77dff"
+                        color: Colors.pink
                         text: root.today
                         x: page.middle(this)
                         y: page.above(19.5, this)

@@ -1,9 +1,18 @@
+import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 SILENT = bool(os.environ.get("NO_OSD"))
 RUNTIME = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+
+
+def color(name, default):
+    try:
+        return json.loads((Path.home() / ".config/dotfiles/theme.json").read_text())[name]
+    except (OSError, ValueError, KeyError):
+        return default
 
 
 def call(*command, **options):

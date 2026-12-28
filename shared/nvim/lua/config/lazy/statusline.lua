@@ -38,6 +38,49 @@ local function position()
   return "Line " .. vim.fn.line(".") .. " of " .. vim.fn.line("$")
 end
 
+local function configure()
+  local colors = require("catppuccin.palettes").get_palette()
+  local function section(color)
+    return {
+      a = { fg = colors.crust, bg = color, gui = "bold" },
+      b = { fg = colors.overlay1, bg = "NONE" },
+      c = { fg = colors.overlay1, bg = "NONE" },
+    }
+  end
+  local severity = vim.diagnostic.severity
+
+  require("lualine").setup({
+    options = {
+      theme = {
+        normal = section(colors.blue),
+        insert = section(colors.green),
+        visual = section(colors.mauve),
+        replace = section(colors.red),
+        command = section(colors.peach),
+        terminal = section(colors.teal),
+        inactive = section(colors.surface1),
+      },
+      globalstatus = true,
+      section_separators = "",
+      component_separators = "",
+    },
+    sections = {
+      lualine_a = { mode },
+      lualine_b = {
+        { file, cond = editing, color = { fg = colors.blue, gui = "bold" } },
+      },
+      lualine_c = {
+        { recording, color = { fg = colors.peach } },
+        { problems(severity.ERROR, "error", "errors"), color = { fg = colors.red }, cond = editing },
+        { problems(severity.WARN, "warning", "warnings"), color = { fg = colors.yellow }, cond = editing },
+      },
+      lualine_x = { { "branch", icon = "", fmt = function(name) return name ~= "" and "Branch " .. name or "" end } },
+      lualine_y = { { "filetype", cond = editing } },
+      lualine_z = { { position, cond = editing, color = { fg = colors.overlay1, bg = "NONE", gui = "NONE" } } },
+    },
+  })
+end
+
 return {
   "nvim-lualine/lualine.nvim",
   event = "VeryLazy",
@@ -47,45 +90,10 @@ return {
     vim.opt.showmode = false
   end,
   config = function()
-    local colors = require("catppuccin.palettes").get_palette()
-    local function section(color)
-      return {
-        a = { fg = colors.crust, bg = color, gui = "bold" },
-        b = { fg = colors.overlay1, bg = "NONE" },
-        c = { fg = colors.overlay1, bg = "NONE" },
-      }
-    end
-    local severity = vim.diagnostic.severity
-
-    require("lualine").setup({
-      options = {
-        theme = {
-          normal = section(colors.blue),
-          insert = section(colors.green),
-          visual = section(colors.mauve),
-          replace = section(colors.red),
-          command = section(colors.peach),
-          terminal = section(colors.teal),
-          inactive = section(colors.surface1),
-        },
-        globalstatus = true,
-        section_separators = "",
-        component_separators = "",
-      },
-      sections = {
-        lualine_a = { mode },
-        lualine_b = {
-          { file, cond = editing, color = { fg = colors.blue, gui = "bold" } },
-        },
-        lualine_c = {
-          { recording, color = { fg = colors.peach } },
-          { problems(severity.ERROR, "error", "errors"), color = { fg = colors.red }, cond = editing },
-          { problems(severity.WARN, "warning", "warnings"), color = { fg = colors.yellow }, cond = editing },
-        },
-        lualine_x = { { "branch", icon = "", fmt = function(name) return name ~= "" and "Branch " .. name or "" end } },
-        lualine_y = { { "filetype", cond = editing } },
-        lualine_z = { { position, cond = editing, color = { fg = colors.overlay1, bg = "NONE", gui = "NONE" } } },
-      },
+    configure()
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("StatuslineColors", { clear = true }),
+      callback = configure,
     })
   end,
 }
