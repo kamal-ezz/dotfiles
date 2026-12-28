@@ -9,7 +9,13 @@ from common import CONFIG, REPO
 DEFAULT = "nebula-drift"
 CURRENT = CONFIG / "dotfiles/theme.json"
 COPIES = CONFIG / "dotfiles/theme"
-READS_CURRENT = {"shared/nvim", "linux/quickshell", "linux/hypr/battery.py", "linux/hypr/screenshot.py"}
+READS_CURRENT = {
+    "shared/nvim",
+    "linux/quickshell",
+    "linux/hypr/battery.py",
+    "linux/hypr/screenshot.py",
+    "macos/kitty/tab_bar.py",
+}
 GHOSTTY_NAMES = {
     "foreground": "foreground",
     "background": "background",

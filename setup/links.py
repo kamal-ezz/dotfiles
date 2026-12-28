@@ -49,7 +49,7 @@ MACOS = [
         "fish/config.fish",
         "fzf/opts",
         "ghostty/config",
-        "karabiner/karabiner.json",
+        "karabiner",
         "kitty/kitty.conf",
         "kitty/tab_bar.py",
         "lazygit/config.yml",

@@ -8,9 +8,11 @@ Draws symmetric parallel-slanted ribbons ( … ) on the theme's dark bar:
     and tab-position counter when space allows
 """
 
+import json
 import os
 import re
 import unicodedata
+from functools import lru_cache
 
 from kitty.fast_data_types import Screen, get_boss
 from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
@@ -79,18 +81,37 @@ LAYOUT_ICONS = {
 SPINNER_RE = re.compile(r"^(?:[✳✶✻✽✢·◐◓◑◒⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏*]\s*)+")
 USER_HOST_RE = re.compile(r"^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+:\s*")
 
+THEME = os.path.expanduser("~/.config/dotfiles/theme.json")
 COLORS = {
-    "bg_dim": as_rgb(0x04010F),
-    "surface": as_rgb(0x070318),
-    "overlay": as_rgb(0x1A0E38),
-    "border": as_rgb(0x32225F),
-    "fg": as_rgb(0xE2E0FA),
-    "muted": as_rgb(0x7F7DAE),
-    "accent": as_rgb(0x7C9BFF),
-    "accent2": as_rgb(0xC77DFF),
-    "warn": as_rgb(0xFFCB6B),
-    "error": as_rgb(0xFF5C8D),
+    "bg_dim": ("crust", "#04010f"),
+    "surface": ("mantle", "#070318"),
+    "overlay": ("surface0", "#1a0e38"),
+    "border": ("surface1", "#32225f"),
+    "fg": ("text", "#e2e0fa"),
+    "muted": ("overlay1", "#7f7dae"),
+    "accent": ("accent", "#7c9bff"),
+    "accent2": ("pink", "#c77dff"),
+    "warn": ("yellow", "#ffcb6b"),
+    "error": ("red", "#ff5c8d"),
 }
+
+
+@lru_cache(maxsize=1)
+def _read_colors(_changed: int) -> dict[str, int]:
+    try:
+        with open(THEME, encoding="utf-8") as file:
+            theme = json.load(file)
+    except (OSError, ValueError):
+        theme = {}
+    return {key: as_rgb(int(theme.get(name, default)[1:], 16)) for key, (name, default) in COLORS.items()}
+
+
+def _colors() -> dict[str, int]:
+    try:
+        changed = os.stat(THEME).st_mtime_ns
+    except OSError:
+        changed = 0
+    return _read_colors(changed)
 
 
 def _cell_width(text: str) -> int:
@@ -221,7 +242,7 @@ def draw_tab(
     is_last: bool,
     extra_data: ExtraData,
 ) -> int:
-    colors = COLORS
+    colors = _colors()
     bar_bg = colors["bg_dim"]
     idx_text = str(index)
     icon, title = _format_title(tab.title)
