@@ -35,7 +35,7 @@ SHARED = [
     ("tmux", "shared/tmux.conf", HOME / ".tmux.conf"),
     *shared("bat", "bat/config"),
     *shared("btop", "btop/btop.conf", "btop/themes/nebula-drift.theme"),
-    *shared("git", "git/config"),
+    *shared("delta", "git/config"),
     *shared("kitty", "kitty/nebula-drift.conf"),
     *shared("mpv", "mpv/scripts/playlists.lua"),
     *shared("nvim", "nvim"),

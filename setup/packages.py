@@ -201,18 +201,15 @@ def install_on_arch(hyprland):
 def install_elsewhere(manager, hyprland):
     packages = [*COMMON, "noto-fonts-arabic", "python-pipx", *(HYPRLAND if hyprland else KDE + PLASMA_PARTS)]
     installed = manager.installed()
-    missing = {}
-    for package in packages:
-        choices = package_choices(package, FAMILY)
-        if choices and not installed.intersection(choices):
-            missing[package] = choices
+    wanted = {package: package_choices(package, FAMILY) for package in packages}
+    missing = {name: choices for name, choices in wanted.items() if choices and not installed.intersection(choices)}
     if not missing:
         return
 
     if not run("sudo", *manager.refresh):
         warn(STOPPED)
         sys.exit(1)
-    available = manager.available([name for choices in missing.values() for name in choices])
+    available = manager.available([name for choices in wanted.values() for name in choices])
     if not available:
         warn(f"Could not read {DISTRO}'s package lists.{STOPPED}")
         sys.exit(1)
@@ -282,10 +279,13 @@ def install_bun():
         **os.environ,
         "BUN_INSTALL": str(directory),
         "PATH": f"{directory}/bin:{os.environ.get('PATH', '')}",
-        "SHELL": "/bin/fish",
+        "SHELL": "/bin/sh",
     }
     with tempfile.TemporaryDirectory(prefix="bun.") as temp:
         installer = f"{temp}/install"
         downloaded = run("curl", "-fsSL", "-o", installer, "https://bun.sh/install")
         if not downloaded or not run("bash", installer, env=env):
             record_failure()
+            return
+    env.update(SHELL="/bin/fish", IS_BUN_AUTO_UPDATE="true")
+    run(directory / "bin/bun", "completions", env=env, quiet=True)
