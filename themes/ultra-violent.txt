@@ -13,15 +13,15 @@ text      #c1c1c1
 
 accent    #b6ff00
 lavender  #e681ff
-pink      #e681ff
+pink      #ff52b8
 cyan      #47e0fb
 green     #0effbb
 yellow    #fff727
 peach     #ff7c5c
-red       #ff0090
+red       #ff38a0
 
-color0    #242728
-color1    #ff0090
+color0    #343637
+color1    #ff38a0
 color2    #b6ff00
 color3    #fff727
 color4    #47e0fb

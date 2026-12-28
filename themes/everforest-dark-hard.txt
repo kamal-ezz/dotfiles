@@ -1,18 +1,18 @@
 crust     #1e2326
-mantle    #2e383c
+mantle    #23292d
 base      #272e33
-surface0  #374145
-surface1  #4f5b58
-surface2  #5d6b66
+surface0  #2e383c
+surface1  #374145
+surface2  #495156
 overlay0  #7a8478
 overlay1  #859289
 overlay2  #9da9a0
-subtext0  #9da9a0
-subtext   #b8b8a5
+subtext0  #b0b5a4
+subtext   #c2bda7
 text      #d3c6aa
 
-accent    #a7c080
-lavender  #7fbbb3
+accent    #7fbbb3
+lavender  #b8a4cc
 pink      #d699b6
 cyan      #83c092
 green     #a7c080

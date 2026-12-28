@@ -1,12 +1,12 @@
-crust     #16161e
-mantle    #1f2335
+crust     #13141c
+mantle    #16161e
 base      #1a1b26
-surface0  #292e42
-surface1  #3b4261
+surface0  #24283b
+surface1  #333954
 surface2  #414868
 overlay0  #565f89
-overlay1  #737aa2
-overlay2  #828bb8
+overlay1  #7880ab
+overlay2  #8992bf
 subtext0  #9aa5ce
 subtext   #a9b1d6
 text      #c0caf5
@@ -20,7 +20,7 @@ yellow    #e0af68
 peach     #ff9e64
 red       #f7768e
 
-color0    #15161e
+color0    #24283b
 color1    #f7768e
 color2    #9ece6a
 color3    #e0af68
@@ -28,7 +28,7 @@ color4    #7aa2f7
 color5    #bb9af7
 color6    #7dcfff
 color7    #a9b1d6
-color8    #414868
+color8    #5c6591
 color9    #ff899d
 color10   #9fe044
 color11   #faba4a
