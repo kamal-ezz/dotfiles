@@ -8,7 +8,7 @@ Column {
     property var kbd: ({level: 0, max: 0, names: []})
     function mired(kelvin) { return 1000000 / kelvin }
     function apply(name, ...args) {
-        Desktop.run(["env", "NO_OSD=1", Desktop.hypr + name + ".sh", ...args])
+        Desktop.run(["env", "NO_OSD=1", Desktop.hypr + name + ".py", ...args])
         poll.restart()
     }
     Timer {
