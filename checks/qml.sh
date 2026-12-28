@@ -10,12 +10,17 @@ fi
 tmp=$(mktemp -d -- "${TMPDIR:-/tmp}/qml.XXXXXXXX")
 tmp=$(realpath -- "$tmp")
 trap 'rm -rf -- "$tmp"' EXIT
-cp -- "$(dirname -- "$0")"/../linux/quickshell/*.qml "$tmp"/
+mkdir -p -- "$tmp/quickshell/lock"
+cp -- "$(dirname -- "$0")"/../linux/quickshell/*.qml "$tmp/quickshell"/
+cp -- "$(dirname -- "$0")"/../linux/quickshell/lock/*.qml "$tmp/quickshell/lock"/
 cd "$tmp"
-for file in *.qml; do
-  if grep -q '^pragma Singleton' "$file"; then printf 'singleton '; fi
-  printf '%s %s\n' "${file%.qml}" "$file"
-done >qmldir
+for directory in quickshell quickshell/lock; do
+  for path in "$directory"/*.qml; do
+    file=${path##*/}
+    if grep -q '^pragma Singleton' "$path"; then printf 'singleton '; fi
+    printf '%s %s\n' "${file%.qml}" "$file"
+  done >"$directory/qmldir"
+done
 
 qml=/usr/lib/qt6/qml
 cp -R -- "$qml/Quickshell" .
@@ -28,5 +33,5 @@ if grep -Fqx 'import Quickshell.Hyprland._Ipc' Quickshell/Hyprland/qmldir; then
   printf '%s\n' 'depends Quickshell' 'typeinfo _Ipc/quickshell-hyprland-ipc.qmltypes' >>Quickshell/Hyprland/qmldir
 fi
 
-"$qmllint" --bare -I "$tmp" -I "$qml" --max-warnings 0 "$tmp"/*.qml 2>&1 |
-  sed -E 's#^(Warning|Error|Info): .*/([^/]+\.qml:)#\1: linux/quickshell/\2#'
+"$qmllint" --bare -I "$tmp" -I "$qml" --max-warnings 0 "$tmp"/quickshell/{,lock/}*.qml 2>&1 |
+  sed -E 's#^(Warning|Error|Info): .*/(quickshell/(lock/)?[^/]+\.qml:)#\1: linux/\2#'

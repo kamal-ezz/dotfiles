@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -7,7 +8,7 @@ import Quickshell.Wayland
 ShellRoot {
     id: root
     property string battery: ""
-    property string batteryColor: Colors.subtext
+    property color batteryColor: Colors.subtext
     property string today: ""
     property var scales: null
     settings.watchFiles: false

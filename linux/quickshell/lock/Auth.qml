@@ -45,6 +45,7 @@ Scope {
         if (event.isAutoRepeat && !erase) return
         failure = ""
         const ctrl = event.modifiers & Qt.ControlModifier
+        const shortcut = event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)
         if (event.key === Qt.Key_CapsLock) {
             keyboard.refresh()
         } else if (event.key === Qt.Key_Escape
@@ -57,7 +58,7 @@ Scope {
         } else if (erase) {
             password = Array.from(password).slice(0, -1).join("")
             if (password === "") revealed = false
-        } else if (!ctrl && event.text !== "" && event.text >= " ") {
+        } else if (!shortcut && event.text !== "" && event.text >= " ") {
             password += event.text
         }
     }
