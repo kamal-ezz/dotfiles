@@ -7,6 +7,7 @@ local packages = {
   "gh-actions-language-server", "gitlab-ci-ls", "asm-lsp", "wasm-language-tools",
   "marksman", "prettier", "stylua", "ruff", "shfmt", "clang-format",
 }
+local versions = { jdtls = "v1.63.0" }
 
 local function installing(name)
   local lock = vim.fn.stdpath("data") .. "/mason/staging/" .. name .. ".lock"
@@ -38,7 +39,9 @@ vim.api.nvim_create_user_command("DevInstall", function()
     if #missing == 0 then
       vim.notify("All development tools are installed or installing")
     else
-      vim.cmd("MasonInstall " .. table.concat(missing, " "))
+      vim.cmd("MasonInstall " .. table.concat(vim.tbl_map(function(name)
+        return versions[name] and name .. "@" .. versions[name] or name
+      end, missing), " "))
     end
   end))
 end, { desc = "Install missing language servers and formatters" })
@@ -90,4 +93,4 @@ terminal_command("Gradle", "gradle", "gradlew", { "gradlew", "settings.gradle", 
 terminal_command("Gh", "gh", nil, { ".git" })
 terminal_command("Glab", "glab", nil, { ".git" })
 
-return packages
+return { packages = packages, versions = versions }

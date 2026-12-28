@@ -7,15 +7,14 @@ local lua_settings = {
   },
 }
 
-local versions = { jdtls = "v1.63.0" }
-
 local function install_when_needed(disabled)
   local registry = require("mason-registry")
+  local languages = require("config.languages")
   local tried = {}
 
   local function install(filetype)
     local servers = require("mason-lspconfig").get_mappings().package_to_lspconfig
-    for _, package in ipairs(require("config.languages")) do
+    for _, package in ipairs(languages.packages) do
       local server = servers[package]
       local config = server and vim.lsp.config[server]
       if config and not tried[package] and not vim.tbl_contains(disabled, server)
@@ -24,7 +23,7 @@ local function install_when_needed(disabled)
         local ok, found = pcall(registry.get_package, package)
         if ok and not found:is_installed() and not found:is_installing() then
           vim.notify("Installing " .. package)
-          found:install({ version = versions[package] }, function(success)
+          found:install({ version = languages.versions[package] }, function(success)
             if not success then
               vim.schedule(function()
                 vim.notify("Couldn't install " .. package .. ", see :MasonLog", vim.log.levels.WARN)
