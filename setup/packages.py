@@ -156,7 +156,7 @@ def missing_packages(packages):
 def wanted_packages(hyprland):
     packages = COMMON + (HYPRLAND if hyprland else KDE)
     if IS_CACHYOS:
-        packages = [package for package in packages if package != "starship"] + ["paru", *AUR]
+        packages = [*packages, "paru", *AUR]
     elif not shutil.which("paru"):
         packages = [*packages, "base-devel"]
     if not shutil.which("pipx"):

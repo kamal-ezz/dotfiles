@@ -19,7 +19,7 @@ if command -q fnm
     fnm env --use-on-cd --shell fish | source
 end
 
-if command -q starship; and not functions -q _pure_prompt
+if command -q starship
     function __starship_embedded_config
         set -q XDG_CONFIG_HOME; and set -l config $XDG_CONFIG_HOME/starship.toml; or set -l config $HOME/.config/starship.toml
         set -q XDG_CACHE_HOME; and set -l cache $XDG_CACHE_HOME/starship-embedded.toml; or set -l cache $HOME/.cache/starship-embedded.toml
