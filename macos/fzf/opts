@@ -1,0 +1,3 @@
+--color=fg:#e2e0fa,fg+:#e2e0fa,bg+:#1a0e38,hl:#7c9bff,hl+:#7c9bff,query:#e2e0fa,disabled:#7f7dae
+--color=info:#7f7dae,prompt:#7c9bff,pointer:#7c9bff,marker:#c77dff,spinner:#c77dff,header:#7f7dae
+--color=border:#32225f,label:#e2e0fa,selected-bg:#32225f,separator:#32225f,scrollbar:#32225f

@@ -1,0 +1,58 @@
+# Third-party taps: trust only what is installed from them. `brew bundle
+# cleanup --force` resets Homebrew's trust store to these entries.
+tap "domt4/autoupdate", trusted: true
+brew "hashicorp/tap/terraform", trusted: true
+brew "supabase/tap/supabase", trusted: true
+
+brew "bat"
+brew "btop"
+brew "eza"
+brew "fd"
+brew "fastfetch"
+brew "fish"
+brew "fzf"
+brew "gh"
+brew "git-delta"
+brew "go"
+brew "lazygit"
+brew "mas"
+brew "mpv"
+brew "neovim"
+brew "python"
+brew "ripgrep"
+brew "starship"
+brew "tmux"
+brew "tree-sitter-cli"
+brew "yazi"
+brew "zoxide"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+
+cask "brave-browser"
+cask "claude"
+cask "discord"
+cask "docker-desktop"
+cask "firefox"
+cask "font-jetbrains-mono-nerd-font"
+cask "font-meslo-lg-nerd-font"
+cask "font-symbols-only-nerd-font"
+cask "ghostty"
+cask "google-chrome"
+cask "helium-browser"
+cask "intellij-idea"
+cask "karabiner-elements"
+cask "kitty"
+cask "obsidian"
+cask "ollama-app"
+cask "parsec"
+cask "slack"
+cask "spotify"
+cask "steam"
+cask "temurin@25"
+cask "vagrant"
+cask "visual-studio-code"
+cask "whatsapp"
+cask "zed"
+
+mas "Windows App", id: 1295203466
+mas "WireGuard", id: 1451685025

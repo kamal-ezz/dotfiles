@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Arch Linux security advisory feed
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.config/quickshell/advisories.py
+UMask=0077
+NoNewPrivileges=yes
+TimeoutStartSec=45

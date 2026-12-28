@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.68.1/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": {"1": "38;2;226;224;250", "2": "38;2;124;155;255", "3": "38;2;92;90;136", "4": "38;2;87;230;240", "5": "38;2;199;125;255", "6": "38;2;70;56;118"},
+    "padding": {"top": 1, "left": 1, "right": 3}
+  },
+  "display": {
+    "separator": "  ",
+    "key": {"width": 14},
+    "color": {"keys": "38;2;124;155;255", "output": "38;2;226;224;250"},
+    "bar": {"char": {"elapsed": "━", "total": "─"}, "border": null, "width": 8, "color": {"elapsed": "38;2;87;230;240", "total": "38;2;70;56;118"}},
+    "percent": {"type": ["num", "bar", "bar-monochrome"]},
+    "size": {"ndigits": 1}
+  },
+  "modules": [
+    "break",
+    {"type": "command", "key": " ", "text": ". ~/.config/fastfetch/title.sh"},
+    {"type": "custom", "key": "▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔", "keyColor": "38;2;70;56;118"},
+    {"type": "os", "key": "  System", "format": "{name} · {arch}"},
+    {"type": "kernel", "key": "  Kernel", "format": "{release}"},
+    {"type": "packages", "key": "󰏖  Packages", "format": "{?pacman}{pacman} pacman{?}{?dpkg}{dpkg} dpkg{?}{?rpm}{rpm} rpm{?}"},
+    {"type": "uptime", "key": "󰅐  Uptime", "format": "{?days}{days} d {?}{?hours}{hours} h {?}{minutes} m"},
+    {"type": "disk", "key": "󰔚  OS age", "folders": "/", "format": "{?create-time}{days}d{?}{/create-time}unknown{/}"},
+    "break",
+    {"type": "wm", "key": "  Desktop", "format": "{pretty-name} {version} · {protocol-name}", "keyColor": "38;2;87;230;240"},
+    {"type": "terminal", "key": "  Terminal", "keyColor": "38;2;87;230;240"},
+    {"type": "shell", "key": "  Shell", "keyColor": "38;2;87;230;240"},
+    "break",
+    {"type": "cpu", "key": "  CPU", "format": "{name} · {cores-logical} threads", "keyColor": "38;2;199;125;255"},
+    {"type": "gpu", "key": "󰍛  GPU", "format": "{name}", "keyColor": "38;2;199;125;255"},
+    {"type": "memory", "key": "󰘚  Memory", "format": "{percentage-bar}  {used} / {total}", "keyColor": "38;2;199;125;255"},
+    {"type": "disk", "key": "󰋊  Root", "folders": "/", "format": "{size-percentage-bar}  {size-used} / {size-total}", "keyColor": "38;2;199;125;255"},
+    "break"
+  ]
+}

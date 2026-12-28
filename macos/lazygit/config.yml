@@ -1,0 +1,23 @@
+gui:
+  theme:
+    activeBorderColor: ["#7c9bff", bold]
+    inactiveBorderColor: ["#7f7dae"]
+    searchingActiveBorderColor: ["#ffcb6b", bold]
+    optionsTextColor: ["#7c9bff"]
+    selectedLineBgColor: ["#1a0e38"]
+    cherryPickedCommitFgColor: ["#7c9bff"]
+    cherryPickedCommitBgColor: ["#32225f"]
+    markedBaseCommitFgColor: ["#0a0420"]
+    markedBaseCommitBgColor: ["#ffcb6b"]
+    unstagedChangesColor: ["#ff5c8d"]
+    defaultFgColor: ["#e2e0fa"]
+    authorColors:
+      "*": "#c77dff"
+git:
+  diffRenderers:
+    - name: delta
+      command: delta --file-modified-label "" --hunk-label "" --dark --paging=never --side-by-side --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    - type: rawGit
+os:
+  # In a Neovim :terminal, files open in that Neovim; elsewhere in plain nvim
+  editPreset: nvim-remote

@@ -28,13 +28,13 @@ repos:
       - id: qmllint
         name: Lint QML
         language: unsupported
-        entry: ./check_qml.sh
-        files: ^(quickshell/.*\.qml|check_qml\.sh)$
+        entry: ./checks/qml.sh
+        files: ^(linux/quickshell/.*\.qml|checks/qml\.sh)$
         pass_filenames: false
 
       - id: palette
         name: Check colours against palette.txt
         language: unsupported
-        entry: python3 check_palette.py
+        entry: python3 checks/palette.py
         types: [text]
-        exclude: ^palette\.txt$
+        exclude: ^checks/palette\.txt$
