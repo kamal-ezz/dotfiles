@@ -4,20 +4,17 @@ import shutil
 import signal
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 HOME = Path.home()
 CONFIG = HOME / ".config"
 DATA = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
-STAMP = time.strftime("%Y%m%d-%H%M%S")
 ON_MACOS = sys.platform == "darwin"
 
 
 class Results:
     failures = 0
-    backups = []
     unavailable = []
 
 
@@ -98,10 +95,6 @@ def add_to_path(directory):
 
 
 def report_results():
-    if Results.backups:
-        print("\nMoved aside (delete once you have checked them):")
-        for backup in Results.backups:
-            print(f"  {backup}")
     if Results.unavailable:
         print(f"\nNot in Fedora's repositories: {' '.join(Results.unavailable)}")
         print("Install the ones you want another way, then run setup again to link their configs.")

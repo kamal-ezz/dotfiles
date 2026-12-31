@@ -1,4 +1,5 @@
 import os
+import shutil
 from functools import partial
 
 from common import (
@@ -7,12 +8,9 @@ from common import (
     HOME,
     ON_MACOS,
     REPO,
-    STAMP,
-    Results,
     command_available,
     fail,
     has_content,
-    warn,
 )
 
 
@@ -92,7 +90,7 @@ def preview_links():
     for command, source, target in config_links():
         if links_to(target, REPO / source) or (command and not command_available(command, target)):
             continue
-        print(f"Would {'back up and link' if os.path.lexists(target) else 'link'} {target}")
+        print(f"Would {'replace' if os.path.lexists(target) else 'link'} {target}")
 
 
 def link_configs():
@@ -100,38 +98,32 @@ def link_configs():
         link_config(command, REPO / source, target)
 
 
-def backup_path(target):
-    backup = target.with_name(f"{target.name}.bak.{STAMP}")
-    suffix = 0
-    while os.path.lexists(backup):
-        suffix += 1
-        backup = target.with_name(f"{target.name}.bak.{STAMP}.{suffix}")
-    return backup
+def remove(path):
+    if path.is_dir() and not path.is_symlink():
+        shutil.rmtree(path)
+    else:
+        path.unlink(missing_ok=True)
 
 
 def link_config(command, source, target):
     if (command and not command_available(command, target)) or links_to(target, source):
         return
-    backup = None
-    if os.path.lexists(target):
-        backup = backup_path(target)
-        try:
-            target.rename(backup)
-        except OSError as error:
-            fail(f"Could not back up {target}: {error.strerror}")
-            return
+    replaced = target.with_name(f".{target.name}.replaced")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.symlink_to(source)
+        if os.path.lexists(target):
+            remove(replaced)
+            target.rename(replaced)
+        try:
+            target.symlink_to(source)
+        except OSError:
+            if os.path.lexists(replaced):
+                replaced.rename(target)
+            raise
+        remove(replaced)
         print(f"Linked {target}")
     except OSError as error:
         fail(f"Could not link {target}: {error.strerror}")
-        if backup and not os.path.lexists(target):
-            backup.rename(target)
-            warn(f"Restored {target} after link failure")
-            return
-    if backup:
-        Results.backups.append(backup)
 
 
 def find_stale(directory, depth):
@@ -142,7 +134,7 @@ def find_stale(directory, depth):
     for entry in entries:
         if entry.is_symlink():
             ours = os.readlink(entry.path).startswith(f"{REPO}/")
-            if ours and not os.path.exists(entry.path) and ".bak." not in entry.path:
+            if ours and not os.path.exists(entry.path):
                 yield entry.path
         elif depth > 1 and entry.is_dir(follow_symlinks=False):
             yield from find_stale(entry.path, depth - 1)
