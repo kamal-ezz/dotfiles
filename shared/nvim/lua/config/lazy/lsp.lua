@@ -55,7 +55,7 @@ local function setup()
   })
 
   lua_settings.workspace = {
-    library = vim.list_extend(vim.api.nvim_get_runtime_file("", true), { "/usr/share/hypr/stubs" }),
+    library = vim.api.nvim_get_runtime_file("", true),
     checkThirdParty = false,
   }
   vim.lsp.config("lua_ls", { settings = { Lua = lua_settings } })

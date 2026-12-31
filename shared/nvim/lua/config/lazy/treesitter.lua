@@ -11,7 +11,7 @@ return {
           "groovy", "kotlin", "properties", "rust", "toml", "c",
           "cpp", "cmake", "make", "c_sharp", "asm", "llvm",
           "scss", "svelte", "astro", "python", "php", "bash",
-          "zsh", "yaml", "ini", "csv", "xml", "markdown",
+          "yaml", "ini", "csv", "xml", "markdown",
           "markdown_inline", "go",
         })
       end, { desc = "Install development syntax parsers" })

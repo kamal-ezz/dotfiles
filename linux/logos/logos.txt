@@ -1,7 +1,0 @@
-distro    symbol  name     image
-arch             Arch     /usr/share/pixmaps/archlinux-logo.svg
-cachyos          CachyOS  /usr/share/icons/cachyos.svg
-debian           Debian   /usr/share/icons/Papirus/64x64/apps/distributor-logo-debian.svg
-fedora           Fedora   /usr/share/icons/Papirus/64x64/apps/distributor-logo-fedora.svg
-ubuntu           Ubuntu   /usr/share/icons/Papirus/64x64/apps/distributor-logo-ubuntu.svg
-other     

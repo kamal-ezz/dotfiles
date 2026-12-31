@@ -1,6 +1,5 @@
 import os
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -10,247 +9,111 @@ from common import (
     Results,
     capture,
     command_available,
-    execute,
     record_failure,
     run,
     warn,
 )
-from distros import DISTRO, FAMILY, MANAGERS, RELEASE, i386_enabled, package_choices
-from links import link_config
 
-IS_CACHYOS = RELEASE.get("ID") == "cachyos"
-
-COMMON = """
-networkmanager
-bluez
-bluez-utils
-pipewire
-pipewire-pulse
-upower
-power-profiles-daemon
-udisks2
-
-wireplumber
-xdg-utils
-xdg-user-dirs
+PACKAGES = """
 wl-clipboard
 jq
-playerctl
-gsettings-desktop-schemas
-dconf
-kwallet
-kwallet-pam
-kwalletmanager
 
-ghostty
+gtk4-devel
+gtk4-layer-shell-devel
+libadwaita-devel
+fontconfig-devel
+freetype-devel
+harfbuzz-devel
+libglvnd-devel
+gettext
+
 kitty
 mpv
 mpv-mpris
 fnm
 okular
-curl
 unzip
-fuse2
+fuse-libs
 
 steam
 wine
 lutris
-vulkan-radeon
-lib32-vulkan-radeon
 
-dolphin
 ffmpegthumbs
 kdegraphics-thumbnailers
-kio-extras
 
 gparted
-xorg-xhost
 
-breeze
-adw-gtk-theme
-breeze-cursors
-papirus-icon-theme
-ttf-jetbrains-mono-nerd
-noto-fonts
-noto-fonts-emoji
-ttf-liberation
+google-noto-sans-fonts
+google-noto-sans-arabic-fonts
+google-noto-color-emoji-fonts
+liberation-fonts-all
 
-fish
-starship
 eza
 zoxide
 tmux
 git
-git-delta
-bat
 neovim
-yazi
-fd
+fd-find
 fzf
 7zip
-poppler
-ffmpegthumbnailer
+poppler-utils
 ripgrep
 tree-sitter-cli
 fastfetch
-btop
 
 pre-commit
 lua
-qt6-declarative
+pipx
 """.split()
 
-HYPRLAND = """
-xdg-desktop-portal-gtk
-qt6ct
-polkit-kde-agent
-archlinux-xdg-menu
-
-greetd
-greetd-regreet
-sway
-imagemagick
-
-hyprland
-hyprland-guiutils
-uwsm
-hyprpaper
-hypridle
-hyprlock
-hyprsunset
-xdg-desktop-portal-hyprland
-xorg-xrdb
-
-quickshell
-qt6-imageformats
-fuzzel
-libqalculate
-gocryptfs
-gtk4
-mako
-libnotify
-python-gobject
-python-pyudev
-
-brightnessctl
-grim
-slurp
-wf-recorder
-hyprpicker
-cliphist
-""".split()
-
-KDE = ["plasma-meta", "plasma-login-manager"]
-PLASMA_PARTS = ["plasma-nm", "plasma-pa", "kscreen", "bluedevil", "powerdevil"]
-AUR = ["helium-browser-bin"]
+RPM_FUSION = "https://mirrors.rpmfusion.org/{0}/fedora/rpmfusion-{0}-release-{1}.noarch.rpm"
 STOPPED = "\nStopped: the packages were not installed, and no config was changed."
 
 
-def missing_packages(packages):
-    result = execute(["pacman", "-T", *packages], stdout=subprocess.PIPE)
-    if result.returncode not in (0, 127):
-        sys.exit(1)
-    return result.stdout.split()
+def installed_packages():
+    return {line.split()[0] for line in capture("rpm", "-qa", "--provides").splitlines() if line}
 
 
-def wanted_packages(hyprland):
-    packages = COMMON + (HYPRLAND if hyprland else KDE)
-    if IS_CACHYOS:
-        packages = [*packages, "paru", *AUR]
-    elif not shutil.which("paru"):
-        packages = [*packages, "base-devel"]
-    if not shutil.which("pipx"):
-        packages = [*packages, "python-pipx"]
-    return packages
+def available_packages(names):
+    return set(capture("sudo", "dnf", "-q", "repoquery", "--available", "--queryformat", "%{name}\n", *names).split())
 
 
-def bootstrap_paru():
-    if shutil.which("paru"):
-        return True
-    with tempfile.TemporaryDirectory(prefix="paru.") as directory:
-        checkout = f"{directory}/paru"
-        return run("git", "clone", "--depth", "1", "https://aur.archlinux.org/paru.git", checkout) and run(
-            "makepkg", "-si", cwd=checkout
-        )
-
-
-def install_on_arch(hyprland):
-    if not command_available("pacman", "the packages"):
-        sys.exit(1)
-    if "multilib" not in capture("pacman-conf", "--repo-list").splitlines():
-        warn("Enable [multilib] in /etc/pacman.conf for Steam and rerun setup.")
-        sys.exit(1)
-
-    missing = missing_packages(wanted_packages(hyprland))
-    if missing:
-        print(f"Installing: {' '.join(missing)}")
-        if not run("sudo", "pacman", "-Syu", "--needed", *missing):
-            warn(STOPPED)
-            sys.exit(1)
-
-    if IS_CACHYOS:
-        return
-    if not bootstrap_paru():
-        record_failure()
-        return
-    missing = missing_packages(AUR)
-    if missing and not run("paru", "-S", "--needed", *missing):
+def enable_rpm_fusion(installed):
+    release = capture("rpm", "-E", "%fedora")
+    missing = [
+        RPM_FUSION.format(name, release)
+        for name in ("free", "nonfree")
+        if f"rpmfusion-{name}-release" not in installed
+    ]
+    if missing and not run("sudo", "dnf", "install", *missing):
         record_failure()
 
 
-def install_elsewhere(manager, hyprland):
-    packages = [*COMMON, "noto-fonts-arabic", "python-pipx", *(HYPRLAND if hyprland else KDE + PLASMA_PARTS)]
-    installed = manager.installed()
-    wanted = {package: package_choices(package, FAMILY) for package in packages}
-    missing = {name: choices for name, choices in wanted.items() if choices and not installed.intersection(choices)}
+def install_packages():
+    if not command_available("dnf", "the packages"):
+        sys.exit(1)
+    installed = installed_packages()
+    missing = [name for name in PACKAGES if name not in installed]
     if not missing:
         return
 
-    if not run("sudo", *manager.refresh):
+    if "steam" in missing:
+        enable_rpm_fusion(installed)
+    if not run("sudo", "dnf", "makecache"):
         warn(STOPPED)
         sys.exit(1)
-    available = manager.available([name for choices in wanted.values() for name in choices])
+    available = available_packages(PACKAGES)
     if not available:
-        warn(f"Could not read {DISTRO}'s package lists.{STOPPED}")
+        warn(f"Could not read Fedora's package lists.{STOPPED}")
         sys.exit(1)
-    names, unavailable = [], []
-    for package, choices in missing.items():
-        name = next((name for name in choices if name in available), None)
-        if name == "steam-installer" and not i386_enabled():
-            warn("Skipping Steam: run sudo dpkg --add-architecture i386, then run setup again.")
-        elif name:
-            names.append(name)
-        elif not shutil.which(package):
-            unavailable.append(package)
-    if "hyprland" in unavailable:
-        warn(f"{DISTRO} doesn't package Hyprland. Add a repository that has it and rerun setup, or use --kde.")
-        sys.exit(1)
-    Results.unavailable += unavailable
-
-    names = list(dict.fromkeys(names))
+    names = [name for name in missing if name in available]
+    Results.unavailable += [name for name in missing if name not in available and not shutil.which(name)]
     if names:
         print(f"Installing: {' '.join(names)}")
-        if not run("sudo", *manager.install, *names):
+        if not run("sudo", "dnf", "install", *names):
             warn(STOPPED)
             sys.exit(1)
-
-
-def install_packages(hyprland):
-    if FAMILY == "arch":
-        install_on_arch(hyprland)
-    elif FAMILY in MANAGERS:
-        install_elsewhere(MANAGERS[FAMILY], hyprland)
-    else:
-        warn(f"Not installing packages: setup doesn't know {DISTRO}. Only programs you already have get their configs.")
-
-
-def link_renamed_commands():
-    directory = HOME / ".local/bin"
-    for name, renamed in (("bat", "batcat"), ("fd", "fdfind")):
-        command = shutil.which(renamed)
-        if command and not shutil.which(name):
-            link_config(None, Path(command), directory / name)
-            os.environ["PATH"] = f"{directory}{os.pathsep}{os.environ['PATH']}"
 
 
 def install_yt_dlp():
@@ -287,5 +150,3 @@ def install_bun():
         if not downloaded or not run("bash", installer, env=env):
             record_failure()
             return
-    env.update(SHELL="/bin/fish", IS_BUN_AUTO_UPDATE="true")
-    run(directory / "bin/bun", "completions", env=env, quiet=True)

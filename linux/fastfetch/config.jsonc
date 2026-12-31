@@ -20,7 +20,7 @@
     {"type": "custom", "key": "▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔", "keyColor": "38;2;70;56;118"},
     {"type": "os", "key": "  System", "format": "{name} · {arch}"},
     {"type": "kernel", "key": "  Kernel", "format": "{release}"},
-    {"type": "packages", "key": "󰏖  Packages", "format": "{?pacman}{pacman} pacman{?}{?dpkg}{dpkg} dpkg{?}{?rpm}{rpm} rpm{?}"},
+    {"type": "packages", "key": "󰏖  Packages", "format": "{rpm} rpm"},
     {"type": "uptime", "key": "󰅐  Uptime", "format": "{?days}{days} d {?}{?hours}{hours} h {?}{minutes} m"},
     {"type": "disk", "key": "󰔚  OS age", "folders": "/", "format": "{?create-time}{days}d{?}{/create-time}unknown{/}"},
     "break",

@@ -4,7 +4,6 @@ import json
 import os
 import re
 import socket
-import subprocess
 import sys
 import time
 
@@ -33,20 +32,6 @@ def request(stream, *command):
     raise ConnectionError
 
 
-def focus(pid):
-    if not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
-        return
-    try:
-        subprocess.run(
-            ["hyprctl", "dispatch", f'hl.dsp.focus({{ window = "pid:{pid}" }})'],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=3,
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        pass
-
-
 def reuse(files):
     client = connect()
     if not client:
@@ -64,7 +49,6 @@ def reuse(files):
                 request(stream, "set_property", "pause", False)
     except (OSError, ValueError):
         return False
-    focus(pid)
     return True
 
 

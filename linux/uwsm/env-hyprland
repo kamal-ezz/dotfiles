@@ -1,9 +1,0 @@
-export QT_QPA_PLATFORMTHEME=qt6ct
-
-if [ -e /etc/xdg/menus/arch-applications.menu ]; then
-  export XDG_MENU_PREFIX=arch-
-fi
-
-export XCURSOR_THEME=breeze_cursors
-export XCURSOR_SIZE=24
-export HYPRCURSOR_SIZE=24

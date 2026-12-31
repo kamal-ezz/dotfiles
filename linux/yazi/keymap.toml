@@ -1,9 +1,0 @@
-[mgr]
-prepend_keymap = [
-  { on = "e", run = 'shell --block "nvim -- %s"', desc = "Edit selection in Neovim" },
-  { on = ["g", "r"], run = "cd ~/dotfiles", desc = "Dotfiles repository" },
-  { on = ["g", "n"], run = "cd ~/.config/nvim", desc = "Neovim config" },
-  { on = ["g", "v"], run = "cd ~/Videos", desc = "Videos" },
-  { on = ["g", "p"], run = "cd ~/Pictures", desc = "Pictures" },
-  { on = ["g", "D"], run = "cd ~/Documents", desc = "Documents" },
-]

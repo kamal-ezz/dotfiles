@@ -1,18 +1,16 @@
-import filecmp
+import hashlib
 import os
 import shutil
 import signal
 import subprocess
 import sys
 import time
-from glob import glob
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 HOME = Path.home()
 CONFIG = HOME / ".config"
 DATA = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
-WALLPAPER = CONFIG / "hypr/current-wallpaper"
 STAMP = time.strftime("%Y%m%d-%H%M%S")
 ON_MACOS = sys.platform == "darwin"
 
@@ -61,19 +59,8 @@ def capture(*command, **options):
     return execute(command, stdout=subprocess.PIPE, **options).stdout.rstrip("\n")
 
 
-def find_command(command):
-    helpers = [
-        "/usr/lib",
-        "/usr/libexec",
-        "/usr/libexec/kf6",
-        *glob("/usr/lib/*/libexec"),
-        "/usr/share/libpam-kwallet-common",
-    ]
-    return shutil.which(command) or shutil.which(command, path=os.pathsep.join(helpers))
-
-
 def command_available(command, target):
-    if find_command(command):
+    if shutil.which(command):
         return True
     warn(f"Skipping {target}: {command} is not installed")
     return False
@@ -95,16 +82,19 @@ def has_content(path):
     return path.exists() and path.stat().st_size > 0
 
 
-def install_root(source, target):
-    try:
-        if filecmp.cmp(source, target, shallow=False):
-            return
-    except OSError:
-        pass
-    if run("sudo", "install", "-Dm644", "--", source, target):
-        print(f"Installed {target}")
-    else:
-        record_failure()
+def download(url, sha256, directory):
+    archive = directory / url.rsplit("/", 1)[1]
+    if not run("curl", "-fsSL", "-o", archive, url):
+        return False
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != sha256:
+        warn(f"{url}: checksum mismatch")
+        return False
+    return run("tar", "-xf", archive, "-C", directory)
+
+
+def add_to_path(directory):
+    if str(directory) not in os.environ["PATH"].split(os.pathsep):
+        os.environ["PATH"] = f"{directory}{os.pathsep}{os.environ['PATH']}"
 
 
 def report_results():
@@ -113,7 +103,7 @@ def report_results():
         for backup in Results.backups:
             print(f"  {backup}")
     if Results.unavailable:
-        print(f"\nNot in your distro's repositories: {' '.join(Results.unavailable)}")
+        print(f"\nNot in Fedora's repositories: {' '.join(Results.unavailable)}")
         print("Install the ones you want another way, then run setup again to link their configs.")
     if Results.failures:
         warn(f"\n{Results.failures} step(s) failed, see the messages above.")

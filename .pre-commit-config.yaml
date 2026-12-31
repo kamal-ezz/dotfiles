@@ -1,16 +1,4 @@
 repos:
-  - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1-1
-    hooks:
-      - id: shellcheck
-        args: [-x]
-
-  - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.14.1-1
-    hooks:
-      - id: shfmt
-        args: [-w, -i, "2"]
-
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.14.0
     hooks:
@@ -24,17 +12,3 @@ repos:
         language: unsupported
         entry: luac -p
         files: \.lua$
-
-      - id: qmllint
-        name: Lint QML
-        language: unsupported
-        entry: ./checks/qml.sh
-        files: ^(linux/quickshell/.*\.qml|checks/qml\.sh)$
-        pass_filenames: false
-
-      - id: palette
-        name: Check colours against Nebula Drift
-        language: unsupported
-        entry: python3 checks/palette.py
-        types: [text]
-        exclude: ^themes/

@@ -1,4 +1,4 @@
-local nebula_drift = {
+local theme = {
   crust = "#04010f",
   mantle = "#070318",
   base = "#0a0420",
@@ -21,16 +21,7 @@ local nebula_drift = {
   red = "#ff5c8d",
 }
 
-local folder = vim.fs.joinpath(vim.fs.dirname(vim.fn.stdpath("config")), "dotfiles")
-
-local function read_theme()
-  local read, lines = pcall(vim.fn.readfile, vim.fs.joinpath(folder, "theme.json"))
-  local parsed, theme = pcall(vim.json.decode, read and table.concat(lines, "\n") or "{}")
-  return vim.tbl_extend("force", nebula_drift, parsed and theme or {})
-end
-
 local function apply_theme()
-  local theme = read_theme()
   require("catppuccin").setup({
     flavour = "mocha",
     color_overrides = {
@@ -78,10 +69,5 @@ return {
   name = "catppuccin",
   lazy = false,
   priority = 1000,
-  config = function()
-    apply_theme()
-    vim.uv.new_fs_event():start(folder, {}, vim.schedule_wrap(function(_, file)
-      if file == "theme.json" then apply_theme() end
-    end))
-  end,
+  config = apply_theme,
 }

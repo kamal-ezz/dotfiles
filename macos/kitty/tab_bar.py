@@ -8,11 +8,9 @@ Draws symmetric parallel-slanted ribbons ( … ) on the theme's dark bar:
     and tab-position counter when space allows
 """
 
-import json
 import os
 import re
 import unicodedata
-from functools import lru_cache
 
 from kitty.fast_data_types import Screen, get_boss
 from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
@@ -34,10 +32,8 @@ APP_ICONS = {
     "lazygit": "\ue702",
     "git": "\ue725",
     "gh": "\ue725",
-    "yazi": "\U000f01e5",
     "ranger": "\U000f01e5",
     "lf": "\U000f01e5",
-    "btop": "\U000f035b",
     "htop": "\U000f035b",
     "top": "\U000f035b",
     "tmux": "\uebc8",
@@ -61,10 +57,7 @@ APP_ICONS = {
     "agy": "\U000f06a9",
     "man": "\U000f0219",
     "less": "\U000f0219",
-    "bat": "\U000f0219",
-    "zsh": TERM_ICON,
     "bash": TERM_ICON,
-    "fish": TERM_ICON,
     "sh": TERM_ICON,
 }
 
@@ -81,37 +74,21 @@ LAYOUT_ICONS = {
 SPINNER_RE = re.compile(r"^(?:[✳✶✻✽✢·◐◓◑◒⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏*]\s*)+")
 USER_HOST_RE = re.compile(r"^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+:\s*")
 
-THEME = os.path.expanduser("~/.config/dotfiles/theme.json")
 COLORS = {
-    "bg_dim": ("crust", "#04010f"),
-    "surface": ("mantle", "#070318"),
-    "overlay": ("surface0", "#1a0e38"),
-    "border": ("surface1", "#32225f"),
-    "fg": ("text", "#e2e0fa"),
-    "muted": ("overlay1", "#7f7dae"),
-    "accent": ("accent", "#7c9bff"),
-    "accent2": ("pink", "#c77dff"),
-    "warn": ("yellow", "#ffcb6b"),
-    "error": ("red", "#ff5c8d"),
+    key: as_rgb(int(color[1:], 16))
+    for key, color in {
+        "bg_dim": "#04010f",
+        "surface": "#070318",
+        "overlay": "#1a0e38",
+        "border": "#32225f",
+        "fg": "#e2e0fa",
+        "muted": "#7f7dae",
+        "accent": "#7c9bff",
+        "accent2": "#c77dff",
+        "warn": "#ffcb6b",
+        "error": "#ff5c8d",
+    }.items()
 }
-
-
-@lru_cache(maxsize=1)
-def _read_colors(_changed: int) -> dict[str, int]:
-    try:
-        with open(THEME, encoding="utf-8") as file:
-            theme = json.load(file)
-    except (OSError, ValueError):
-        theme = {}
-    return {key: as_rgb(int(theme.get(name, default)[1:], 16)) for key, (name, default) in COLORS.items()}
-
-
-def _colors() -> dict[str, int]:
-    try:
-        changed = os.stat(THEME).st_mtime_ns
-    except OSError:
-        changed = 0
-    return _read_colors(changed)
 
 
 def _cell_width(text: str) -> int:
@@ -242,7 +219,7 @@ def draw_tab(
     is_last: bool,
     extra_data: ExtraData,
 ) -> int:
-    colors = _colors()
+    colors = COLORS
     bar_bg = colors["bg_dim"]
     idx_text = str(index)
     icon, title = _format_title(tab.title)

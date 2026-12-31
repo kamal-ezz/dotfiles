@@ -17,9 +17,9 @@ $character"""
 scan_timeout = 100
 
 [directory]
-format = "[](accent)[󰉋  $path$read_only]($style)[](accent) "
-style = "bold fg:base bg:accent"
-read_only_style = "fg:base bg:accent"
+format = "[󰉋 $path$read_only]($style) "
+style = "bold accent"
+read_only_style = "accent"
 
 [character]
 success_symbol = "[❯](accent)[❯](pink)[❯](cyan)"
@@ -27,8 +27,8 @@ error_symbol = "[❯](red)"
 vimcmd_symbol = "[❮](cyan)"
 
 [git_branch]
-format = "[](pink)[ $branch]($style)[](pink) "
-style = "bold fg:base bg:pink"
+format = "[ $branch]($style) "
+style = "bold pink"
 
 [git_status]
 format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](pink)( $ahead_behind$stashed) ]($style)"

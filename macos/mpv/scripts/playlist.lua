@@ -1,12 +1,11 @@
 -- Native multi-select picker: add files without replacing the current queue.
--- macOS uses the system open panel, Linux uses kdialog to match KDE; uosc's
--- browser is the fallback when neither is available.
+-- Uses the system open panel; uosc's browser is the fallback.
 local mp = require("mp")
 local utils = require("mp.utils")
 
 local picker
 
--- Prints one POSIX path per line; exits 1 on cancel, like kdialog.
+-- Prints one POSIX path per line; exits 1 on cancel.
 local MACOS_PICKER = [[
 on run argv
   activate
@@ -25,17 +24,6 @@ on run argv
   return output
 end run
 ]]
-
-local function picker_args(directory)
-  if mp.get_property("platform") == "darwin" then
-    return { "osascript", "-e", MACOS_PICKER, directory }
-  end
-  return {
-    "kdialog", "--title", "Add to mpv playlist",
-    "--getopenfilename", directory, "",
-    "--multiple", "--separate-output",
-  }
-end
 
 local function start_directory()
   local directory = mp.get_property("working-directory", ".")
@@ -57,7 +45,7 @@ local function add_files()
 
   picker = mp.command_native_async({
     name = "subprocess",
-    args = picker_args(start_directory()),
+    args = { "osascript", "-e", MACOS_PICKER, start_directory() },
     playback_only = false,
     capture_stdout = true,
     capture_stderr = true,

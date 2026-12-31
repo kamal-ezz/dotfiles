@@ -1,11 +1,8 @@
 -- Block system sleep while anything is playing, and block screen dimming only
 -- for real video (mpv's stop-screensaver), not audio or cover art.
 
--- Each holds an idle-sleep assertion until it is killed.
-local SLEEP_BLOCKER = {
-  darwin = { "caffeinate", "-i" },
-  linux = { "systemd-inhibit", "--what=sleep", "--who=mpv", "--why=Playing media", "sleep", "infinity" },
-}
+-- Holds an idle-sleep assertion until it is killed.
+local SLEEP_BLOCKER = { "caffeinate", "-i" }
 
 local inhibitor
 
@@ -17,14 +14,13 @@ local function release()
 end
 
 local function acquire()
-  local args = SLEEP_BLOCKER[mp.get_property("platform")]
-  if inhibitor or not args then
+  if inhibitor then
     return
   end
   local token
   token = mp.command_native_async({
     name = "subprocess",
-    args = args,
+    args = SLEEP_BLOCKER,
     playback_only = false,
   }, function()
     if inhibitor == token then
